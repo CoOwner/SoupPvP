@@ -1,0 +1,452 @@
+package gg.kitpvp.kitpvp.games.type;
+
+import gg.kitpvp.kitpvp.KitsPlugin;
+import gg.kitpvp.kitpvp.games.Game;
+import gg.kitpvp.kitpvp.games.GameHandler;
+import gg.kitpvp.kitpvp.games.GamePlayerState;
+import gg.kitpvp.kitpvp.games.GameState;
+
+import gg.kitpvp.kitpvp.scoreboard.constants.TimerSidebarProvider;
+import gg.kitpvp.kitpvp.timers.Timer;
+import gg.kitpvp.kitpvp.util.SimpleOfflinePlayer;
+import net.minecraft.server.v1_8_R3.EntityLightning;
+import net.minecraft.server.v1_8_R3.PacketPlayOutSpawnEntityWeather;
+import org.bukkit.*;
+import org.bukkit.block.BlockFace;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerToggleSneakEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.TimeUtil;
+import rip.mine.spartan.util.PlayerUtils;
+import rip.mine.spartan.util.TimeUtils;
+
+import java.util.*;
+import java.util.Map.Entry;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
+
+public class OITCGame extends Game {
+	{
+		this.setRandomLocations(true);
+		this.setRewards(Arrays.asList("250 coins"));
+		this.setLocationsNeeded(Arrays.asList("SpectatorLobby", "Lobby"));
+		this.setCoins(250);
+	}
+
+	private HashMap<UUID, Integer> killsMap;
+	
+	public OITCGame() {
+		super("OITC", "One In The Chamber");
+	}
+
+	@Override
+	public void start() {
+		this.setLocation(this.getLocation("SpectatorLobby"));
+		state = GameState.STARTING;
+		this.killsMap = new HashMap<>();
+		this.clearInventory(false);
+
+		for(UUID uuid : this.players.keySet()) {
+			Player player = Bukkit.getPlayer(uuid);
+			if(player != null && this.players.get(uuid) == GamePlayerState.ALIVE) {
+				player.teleport(getLocation());
+			}
+		}
+		this.setTimer(5);
+		this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "This event supports " + ChatColor.GOLD + "Avatar Jump" + ChatColor.YELLOW + ", you can use this ability by Jumping and Shifting.");
+		startTimer();
+	}
+	
+	
+	public void respawn(UUID uuid, boolean teleport) {
+		if(this.state == GameState.STARTED) {
+			if(this.players.get(uuid) == GamePlayerState.ALIVE) {
+				Player player = Bukkit.getPlayer(uuid);
+				if(player != null) {
+					if(teleport) {
+						player.teleport(this.getLocation());
+					}
+					Timer.addTimer(player, "Invincibility", TimeUnit.SECONDS.toMillis(3L), false);
+					Bukkit.getScheduler().runTaskLater(KitsPlugin.getInstance(), () -> {
+						player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 64, 0));
+					}, 4L);
+					Bukkit.getScheduler().runTaskLater(KitsPlugin.getInstance(), () -> {
+						this.apply(player);
+					}, 60L);
+				}
+			}
+		}
+	}
+	
+	public void apply(Player player) {
+		PlayerUtils.resetInventory(player, GameMode.SURVIVAL);
+		ItemStack item = new ItemStack(Material.BOW);
+		ItemMeta meta = item.getItemMeta();
+		
+		meta.spigot().setUnbreakable(true);
+		item.setItemMeta(meta);
+		player.getInventory().addItem(item);
+		
+		item = new ItemStack(Material.WOOD_PICKAXE);
+		meta = item.getItemMeta();
+		meta.spigot().setUnbreakable(true);
+		item.setItemMeta(meta);
+		player.getInventory().addItem(item);
+		((CraftPlayer) player).getHandle().getDataWatcher().watch(9, (byte) 0);
+		player.getInventory().addItem(new ItemStack(Material.ARROW, 1));
+		player.updateInventory();
+	}
+	
+	public void startTimer() {
+		state = GameState.STARTING;
+		
+		
+		new BukkitRunnable() {
+			public void run() {
+				if (getTimer() == 0) {
+					setup();
+					setTimer(-1);
+					this.cancel();
+					return;
+				}
+				switch (getTimer()) {
+				case 5:
+				case 4:
+				case 3:
+				case 2:
+				case 1:
+	
+					playSound(Sound.NOTE_PIANO, 1L, 1L);
+					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + getName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
+					break;
+				default:
+					break;
+				}
+
+				setTimer(getTimer() - 1);
+			}
+		}.runTaskTimerAsynchronously(KitsPlugin.getInstance(), 20L, 20L);
+		
+		
+		
+	}
+	
+	public void setup() {
+		state = GameState.STARTED;
+		playSound(Sound.NOTE_PIANO, 1L, 20L);
+		for(UUID uuid : this.players.keySet()) {
+			if(this.players.get(uuid) == GamePlayerState.ALIVE) {
+				Player player = Bukkit.getPlayer(uuid);
+				if(player != null) {
+					killsMap.put(uuid, 0);
+					this.apply(player);
+				}
+			}
+		}
+		broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has now started.");				
+		
+	}
+
+	public boolean isWinner() {
+		int players = (this.isTeamsEnabled() ? getTeams(GamePlayerState.ALIVE).size() : getPlayers(GamePlayerState.ALIVE).size());
+		if(players <= 1) {
+			this.winners.clear();
+			UUID opp = this.players.keySet().stream().filter(u -> this.players.get(u) == GamePlayerState.ALIVE).findAny().orElse(null);
+			if(opp != null) {
+				if(!this.winners.contains(opp)) {
+					this.winners.add(opp);
+				}
+				
+			}
+			finish();
+			return true;
+		}
+		for(Entry<UUID, Integer> entry : this.killsMap.entrySet()) {
+			
+			UUID entryPlayer = entry.getKey();
+			Integer entryKills = entry.getValue();
+			
+			if(entryKills >= 20) {
+				if(!this.winners.contains(entryPlayer)) {
+					this.winners.add(entryPlayer);
+				}
+				finish();
+				return true;
+			}
+			
+		}
+		return false;
+	}
+	
+	@Override
+	public void eliminate(UUID uuid) {
+		if(this.state == GameState.ENDED || this.state == GameState.FINISHED) return;
+		
+		if(this.getPlayers(GamePlayerState.ALIVE).contains(uuid)) {
+				this.players.put(uuid, GamePlayerState.DEAD);
+			
+			
+			if(this.isWinner()) {
+				UUID opp = this.players.keySet().stream().filter(u -> this.players.get(u) == GamePlayerState.ALIVE).findAny().orElse(null);
+				if(opp != null) {
+					if(!this.winners.contains(opp)) {
+						this.winners.add(opp);
+					}
+					if(this.winners.contains(uuid)) {
+						this.winners.remove(uuid);
+					}
+				}
+				this.finish();
+			} else {
+				Player player = Bukkit.getPlayer(uuid);
+				this.eliminated(uuid);
+				if(player != null) {
+					player.teleport(this.getLocation("SpectatorLobby"));
+				}
+			}
+		}
+	}
+
+	@Override
+	public List<String> getSidebar(Player player) {
+		List<String> lines = new ArrayList<>();
+
+		lines.add(ChatColor.GOLD + "Event: " + ChatColor.WHITE + getName());
+		lines.add(ChatColor.GOLD + "Players: " + ChatColor.WHITE + this.getPlayers(GamePlayerState.ALIVE).size() + "/" + this.getTotalPlayers());
+
+		if(this.state == GameState.STARTED) {
+
+			LinkedHashMap<UUID, Integer> sortedPlayerCount = sortByValues(killsMap);
+			int index = 0;
+			lines.add(ChatColor.GRAY + ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + TimerSidebarProvider.STRAIGHT_LINE + TimerSidebarProvider.STRAIGHT_LINE);
+			for (Map.Entry<UUID, Integer> entry : sortedPlayerCount.entrySet()) {
+				index++;
+				if (index > 5) {
+					break;
+				}
+				Player playerE = Bukkit.getPlayer(entry.getKey());
+				String text = (playerE == null ? SimpleOfflinePlayer.getByUuid(entry.getKey()).getName() : playerE.getName());
+				int textLength = text.length();
+				String firsthalf = text.substring(0 + textLength / 3);
+				String secondhalf = text.substring(textLength / 3 + text.length() / 3 * 2);
+				String thirdhalf = text.substring(text.length() / 3 * 2);
+				lines.add(ChatColor.GOLD.toString() + index + ". " + ChatColor.WHITE + firsthalf + secondhalf + thirdhalf + ": " + ChatColor.GOLD + entry.getValue());
+			}
+			if(gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Avatar Jump") || gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Invincibility")) {
+				lines.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH.toString() + ChatColor.STRIKETHROUGH + TimerSidebarProvider.STRAIGHT_LINE + TimerSidebarProvider.STRAIGHT_LINE);
+				if(gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Avatar Jump")) {
+					lines.add(ChatColor.GOLD + "Avatar Jump: " + ChatColor.WHITE + TimeUtil.niceTime(gg.kitpvp.kitpvp.timers.Timer.getRemaining(player.getUniqueId(), "Avatar Jump"), true));
+				}
+				if(gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Invincibility")) {
+					lines.add(ChatColor.GOLD + "Grace Period: " + ChatColor.WHITE + TimeUtil.niceTime(Timer.getRemaining(player.getUniqueId(), "Invincibility"), true));
+				}
+			}
+		} else if(this.state == GameState.STARTING) {
+			lines.add(ChatColor.GRAY + ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + TimerSidebarProvider.STRAIGHT_LINE + TimerSidebarProvider.STRAIGHT_LINE);
+			lines.add(ChatColor.GOLD + "Starting in " + ChatColor.WHITE + getTimer() + "s");
+		} else if(this.state == GameState.FINISHED && !this.winners.isEmpty()) {
+			Player winner = Bukkit.getPlayer(this.winners.get(0));
+			lines.add(ChatColor.GRAY + ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + TimerSidebarProvider.STRAIGHT_LINE + TimerSidebarProvider.STRAIGHT_LINE);
+			lines.add(ChatColor.GOLD + "Winner: " + ChatColor.WHITE + (this.winners.get(0) == null ? "None" : (winner == null ? SimpleOfflinePlayer.getByUuid(winners.get(0)).getName() : winner.getName())));
+		}
+		return lines;
+	}
+
+    @EventHandler(ignoreCancelled = true)
+    public void onDamageByEntity(EntityDamageByEntityEvent event) {
+        if (event.getEntity() instanceof Player) {
+        	Game game = KitsPlugin.getInstance().getGameHandler().getActiveGame();
+    		if (game != null && game instanceof OITCGame) {
+	            Player damaged = (Player) event.getEntity();
+	            Player damager;
+	
+	            if (event.getDamager() instanceof Player) {
+	                damager = (Player) event.getDamager();
+	            }
+	            else if (event.getDamager() instanceof Projectile) {
+	                Projectile projectile = (Projectile) event.getDamager();
+	
+	                if (projectile.getShooter() instanceof Player) {
+	                    damager = (Player) projectile.getShooter();
+	                }
+	                else {
+	                    return;
+	                }
+	            }
+	            else {
+	                return;
+	            }
+
+	            if(this.players.containsKey(damager.getUniqueId()) && this.players.containsKey(damaged.getUniqueId())) {
+	            	if (damager == damaged) {
+	            		event.setCancelled(true);
+	            		return;
+	            	}
+	            	
+	            	if(this.state != GameState.STARTED) {
+	            		event.setCancelled(true);
+	            	} else if(event.getCause() == DamageCause.FALL) {
+	            		event.setCancelled(true);
+	            	} else if(Timer.hasTimer(damaged, "Invincibility")) {
+	            		event.setCancelled(true);
+	            		damager.sendMessage(ChatColor.RED + damaged.getName() + " still has invincibility!");
+	            	} else if(Timer.hasTimer(damager, "Invincibility")) {
+	            		damager.sendMessage(ChatColor.RED + "You still have your invincibility timer!");
+	            		event.setCancelled(true);
+	            	} else if (event.getDamager() instanceof Projectile) {
+	            		event.setDamage(100);
+	            	}
+	            	
+	            }
+    		}
+        }
+    }
+	
+    @EventHandler
+    public void onSneak(PlayerToggleSneakEvent event) {
+    	Player player = event.getPlayer();
+    	Game game = KitsPlugin.getInstance().getGameHandler().getActiveGame();
+		if (game != null && game instanceof OITCGame) {
+	    	if(event.isSneaking() && this.players.containsKey(player.getUniqueId()) && this.players.get(player.getUniqueId()) == GamePlayerState.ALIVE) {
+	    		if(player.getLocation().getBlock().getRelative(BlockFace.DOWN).getType() == Material.AIR) {
+	    			if(Timer.hasTimer(player, "Avatar Jump")) {
+	                	player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + TimeUtil.niceTime(Timer.getRemaining(player.getUniqueId(), "Avatar Jump"), true) + ChatColor.RED + " before using this again!");
+	                	return;
+		        	}
+	    			Timer.addTimer(player.getUniqueId(), "Avatar Jump", TimeUnit.SECONDS.toMillis(15), true);
+	    			player.setMetadata("avatar", new FixedMetadataValue(KitsPlugin.getInstance(), TimeUnit.SECONDS.toMillis(15)));
+	    			player.setVelocity(event.getPlayer().getEyeLocation().getDirection().multiply(2));
+	    			player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 1.0F, 1.0F);
+	    		}
+	    	}
+		}
+    }
+    
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onPlayerDeath(PlayerDeathEvent event) {
+    	Game game = KitsPlugin.getInstance().getGameHandler().getActiveGame();
+		if (game != null && game instanceof OITCGame) {
+			if(this.players.containsKey(event.getEntity().getUniqueId()) && this.players.get(event.getEntity().getUniqueId()) == GamePlayerState.ALIVE) {
+				event.setDroppedExp(0);
+				event.getDrops().clear();
+				if(event.getEntity().getKiller() != null) {
+					this.addKill(event.getEntity().getKiller().getUniqueId());
+					event.getEntity().getKiller().getInventory().addItem(new ItemStack(Material.ARROW));
+    				event.getEntity().getKiller().updateInventory();
+					if (event.getEntity() instanceof CraftPlayer) {
+    		            PacketPlayOutSpawnEntityWeather entityWeather = new PacketPlayOutSpawnEntityWeather(new EntityLightning(((CraftPlayer)event.getEntity()).getHandle().getWorld(), event.getEntity().getLocation().getX(), event.getEntity().getLocation().getY(), event.getEntity().getLocation().getZ(), true));
+    		      
+    		            KitsPlugin.getInstance().getServer().getOnlinePlayers().stream().filter(p -> this.getPlayers().containsKey(p.getUniqueId()) && !this.getPlayers(GamePlayerState.REMOVED).contains(p.getUniqueId())).forEach(p -> {
+    		
+    		                if(p instanceof CraftPlayer) {
+    		                    CraftPlayer otherCraftPlayer = (CraftPlayer) p;
+    		                    otherCraftPlayer.getHandle().playerConnection.sendPacket(entityWeather);
+    		
+    		                }
+    		            });
+    		    	}
+					event.getEntity().getKiller().addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 40, 2));
+					this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + event.getEntity().getName() + ChatColor.GRAY + "[" + getKills(event.getEntity().getUniqueId()) + ChatColor.GRAY + "]" + ChatColor.YELLOW + " killed by " + ChatColor.WHITE + event.getEntity().getKiller().getName() + ChatColor.GRAY + "[" + getKills(event.getEntity().getKiller().getUniqueId()) + ChatColor.GRAY + "]" + ChatColor.YELLOW + ".");
+				}
+				this.respawn(event.getEntity().getUniqueId(), false);
+			}
+		}
+    }
+	
+    @EventHandler
+	public void onWater(PlayerMoveEvent event) {
+		GameHandler gh = KitsPlugin.getInstance().getGameHandler();
+		
+		if(gh.getActiveGame() != null && gh.getActiveGame() instanceof OITCGame) {
+			
+			if(this.getPlayers(GamePlayerState.ALIVE).contains(event.getPlayer().getUniqueId())) {
+				if(this.state == GameState.STARTED) {
+						
+					if(event.getTo().getBlock().isLiquid()) {	
+						if(!Timer.hasTimer(event.getPlayer(), "Invincibility")) {
+							event.getPlayer().sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "You have lost a kill because you had fell in water.");
+							PlayerUtils.resetInventory(event.getPlayer());
+							this.removeKill(event.getPlayer().getUniqueId());
+							this.respawn(event.getPlayer().getUniqueId(), true);
+						}
+					}
+						
+				}
+					
+			}
+		}
+			
+    }
+    
+    public void addKill(UUID uuid) {
+    	this.killsMap.put(uuid, (this.killsMap.get(uuid) != null ? this.killsMap.get(uuid) : 0) + 1);
+    	if(this.killsMap.get(uuid) == 20) {
+    		this.isWinner();
+    	}
+    	if(this.killsMap.get(uuid) == 19) {
+    		this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " needs " + ChatColor.GOLD + "1" + ChatColor.YELLOW + " more kill to win!");
+    		this.playSound(Sound.FIREWORK_TWINKLE, 1.0F, 1.0F);
+    	}
+    	
+    }
+    
+    public void removeKill(UUID uuid) {
+    	this.killsMap.put(uuid, (this.killsMap.get(uuid) > 0 ? this.killsMap.get(uuid) - 1 : 0));
+    }
+    
+    public int getKills(UUID uuid) {
+    	return (this.killsMap.get(uuid) != null ? this.killsMap.get(uuid): 0);
+    }
+    
+	public Location getLocation() {
+        return (map == null ? this.getLocation("Lobby") : new ArrayList<>(this.map.getLocations().values()).get(ThreadLocalRandom.current().nextInt(this.map.getLocations().size())));
+	}
+	
+	@Override
+	public String getDescription() {
+		return "Sniper. One shot, one kill! Last man standing wins!";
+	}
+
+	@Override
+	public Material getIcon() {
+		return Material.BOW;
+	}
+
+	@Override
+	public Rank getRank() {
+		return Rank.VIP;
+	}
+
+	@Override
+	public void addSpectator(UUID uuid) {
+		Player player = Bukkit.getPlayer(uuid);
+		if(player != null) {
+			player.teleport(this.getLocation("SpectatorLobby"));
+		}
+	}
+
+	@Override
+	public Integer getMinPlayers() {
+		return 1;
+	}
+
+	@Override
+	public Integer getMaxPlayers() {
+		return 50;
+	}
+
+}

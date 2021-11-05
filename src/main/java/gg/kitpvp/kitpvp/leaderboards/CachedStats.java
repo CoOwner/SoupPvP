@@ -1,0 +1,10 @@
+package gg.kitpvp.kitpvp.leaderboards;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class CachedStats extends Stats {
+    private long timeToLive;
+}

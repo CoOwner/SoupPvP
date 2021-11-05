@@ -1,0 +1,82 @@
+package gg.kitpvp.kitpvp.listener;
+
+import com.lunarclient.bukkitapi.LunarClientAPI;
+import com.lunarclient.bukkitapi.object.LCNotification;
+import com.lunarclient.bukkitapi.object.MinimapStatus;
+import com.lunarclient.bukkitapi.object.TitleType;
+import gg.kitpvp.kitpvp.KitsConstants;
+import gg.kitpvp.kitpvp.leaderboards.StatSlot;
+import gg.kitpvp.kitpvp.profile.Profile;
+import gg.kitpvp.kitpvp.timers.PlayerTimer;
+import gg.kitpvp.kitpvp.util.CC_SOUP;
+import gg.kitpvp.kitpvp.util.XPBarTimer;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import rip.mine.pivot.PivotConstants;
+import rip.mine.pivot.util.CC;
+
+import java.time.Duration;
+
+/**
+ * Created by Chris
+ * Date: 22/03/2020
+ * Time: 14:08
+ */
+public class ConnectListener implements Listener {
+
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent e) {
+        Player p = e.getPlayer();
+        e.setJoinMessage(null);
+
+        p.sendMessage(CC.GRAY + PivotConstants.CHAT_BAR);
+        p.sendMessage(CC.YELLOW + "Welcome to" + CC.B_GOLD + " Mine RIP " + CC.YELLOW + "KitsPlugin // SoupPvP");
+        p.sendMessage("");
+        p.sendMessage(CC.YELLOW + "Current Season: " + KitsConstants.SOUP_SEASON + CC.GRAY + " (Started October 10th)");
+        p.sendMessage(CC.B_RED + "Remember! " + CC.GRAY + "If you find any issues, report it to a staff member.");
+        p.sendMessage("");
+        p.sendMessage(CC.B_AQUA + "NEW" + CC.YELLOW + " Features:");
+        p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "1v1 Warps " + CC.GRAY + "(/warps)");
+        p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "Chests " + CC.GRAY + "(/chest)");
+//        p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "New Killstreak items " + CC.D_AQUA + "(/killstreaks)");
+        p.sendMessage("");
+        p.sendMessage(CC.GRAY + "TIP: Like us on NameMC to receive a free death effect and receive a pretty prefix with aqua color! " + CC.AQUA + "https://namemc.com/server/mine.rip/");
+        p.sendMessage(CC.GRAY + PivotConstants.CHAT_BAR);
+        Profile kitPvPProfile = Profile.getByUuid(e.getPlayer().getUniqueId());
+
+        p.getActivePotionEffects().clear();
+        kitPvPProfile.setLastKit(kitPvPProfile.getSelectedKit());
+//        p.sendMessage(CC.translate("&7&o*This is a beta, report bugs*"));
+        LunarClientAPI.getInstance().sendTitle(p, TitleType.TITLE, CC_SOUP.translate("&6&lMine.RIP &e&lSoupPvP"), Duration.ofMillis(5000));
+        LunarClientAPI.getInstance().sendTitle(p, TitleType.SUBTITLE, CC_SOUP.translate("&7&oSeason 1"), Duration.ofMillis(5700));
+        LunarClientAPI.getInstance().setCompetitiveGame(p, true);
+        LunarClientAPI.getInstance().setMinimapStatus(p, MinimapStatus.NEUTRAL);
+        LunarClientAPI.getInstance().sendNotification(p, new LCNotification("Welcome to MineRIP", Duration.ofSeconds(3L)));
+//        LunarClientAPI.getInstance().sendWaypoint(p, new LCWaypoint("Spawn", Bukkit.getWorld("world").getSpawnLocation(), 22000, true));
+
+        if (kitPvPProfile.getBounty() >= 50) {
+            p.sendMessage(CC_SOUP.translate("&c&lCAUTION! &eYou have a bounty of " + kitPvPProfile.getBounty()));
+        }
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent e) {
+        e.setQuitMessage(null);
+        Player p = e.getPlayer();
+        Profile kitPvPProfile = Profile.getByUuid(p.getUniqueId());
+
+        XPBarTimer.remove(p);
+
+        if (PlayerTimer.isOnCooldown("pvpTag", p)) {
+            p.setHealth(0);
+            kitPvPProfile.getStats().inc(StatSlot.DEATHS, 1);
+
+            System.out.println(p.getName() + " has combat logged and killed.");
+        } else if (PlayerTimer.isOnCooldown("pvpTag", p) && e.getPlayer().hasMetadata("frozen")) { // If they're frozen or the server is
+            System.out.println(p.getName() + " has combat logged but the server is frozen so player is still alive.");
+        }
+    }
+}

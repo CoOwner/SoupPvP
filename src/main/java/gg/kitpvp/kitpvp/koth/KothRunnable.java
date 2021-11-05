@@ -1,0 +1,39 @@
+package gg.kitpvp.kitpvp.koth;
+
+import gg.kitpvp.kitpvp.KitsPlugin;
+
+import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
+import org.bukkit.scheduler.BukkitRunnable;
+
+	
+public class KothRunnable extends BukkitRunnable {
+
+    private KitsPlugin plugin;
+    public KothRunnable(KitsPlugin plugin) {
+        this.plugin = plugin;
+        plugin.getServer().getScheduler().runTaskTimerAsynchronously(plugin, this, 20L, 20L);
+    }
+
+    @Override
+    public void run() {
+    	Koth koth = plugin.getActiveKoth();
+    	if(koth != null) {
+    		if(koth.getContestingPlayer() == null) {
+    			koth.getRandomKothParticipant();
+    		}
+    		if(koth.getAnnouncementTime().contains(koth.getContestingTime())) {
+    			Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[KOTH] " + ChatColor.WHITE + ChatColor.WHITE + "Someone" + ChatColor.YELLOW + " is contesting " + ChatColor.GOLD + koth.getKothName() + ChatColor.YELLOW + "." + ChatColor.RED + " (" + koth.getScoreboardTime() + ")");
+    		}
+    		if(System.currentTimeMillis() - koth.getContestingTime() >= koth.getLength()) {
+    			if(koth.getContestingPlayer() == null && koth.getContestingTime() == 0L) return;
+    			Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[KOTH] " + ChatColor.WHITE + koth.getContestingPlayer().getName() + ChatColor.YELLOW + " has captured koth " + ChatColor.GOLD + koth.getKothName() + ChatColor.YELLOW + ".");
+    			Bukkit.broadcastMessage(ChatColor.GRAY + "This koth has been active for " + ChatColor.WHITE + koth.getStartTime() + ChatColor.GRAY + ".");
+
+    			plugin.setActiveKoth(null);
+    			this.cancel();
+    		}
+    	}
+    }
+
+}

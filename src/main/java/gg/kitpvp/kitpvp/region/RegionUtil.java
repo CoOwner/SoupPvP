@@ -1,0 +1,32 @@
+package gg.kitpvp.kitpvp.region;
+
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+
+/**
+ * Created by Chris
+ * Date: 08/10/2020
+ * Time: 22:42
+ */
+public class RegionUtil {
+
+    public static boolean inSpawn(Player player) {
+        boolean check = false;
+
+        if (Tag.SPAWN.isTagged(player.getLocation())) {
+            check = true;
+        }
+
+        return check;
+    }
+
+    public static boolean inSpawn(Location loc) {
+        boolean check = false;
+
+        if (Tag.SPAWN.isTagged(loc)) {
+            check = true;
+        }
+
+        return check;
+    }
+}

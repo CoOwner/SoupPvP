@@ -1,0 +1,23 @@
+package gg.kitpvp.kitpvp.match.loadouts.defaults;
+
+import gg.kitpvp.kitpvp.match.loadouts.MatchLoadout;
+
+import java.util.HashMap;
+
+import org.bukkit.Material;
+
+public class SumoLoadout extends MatchLoadout {
+	
+
+    public SumoLoadout() {
+        super("Sumo",
+        		Material.LEASH,
+                null, null, null,
+                0, false, true, true, false, -1L, 1, 3, new HashMap<>(), true);
+    }
+
+    @Override
+    public int getWeight() {
+        return 1;
+    }
+}

@@ -1,0 +1,58 @@
+package gg.kitpvp.kitpvp.settings.buttons;
+
+import com.google.common.base.Strings;
+import gg.kitpvp.kitpvp.profile.Profile;
+import gg.kitpvp.kitpvp.util.ItemBuilder;
+import org.bukkit.ChatColor;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+import rip.mine.spartan.menu.Button;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class AllowSpectatorButton extends Button {
+
+	@Override
+	public String getName(Player player) {
+		return ChatColor.GOLD + "Allow Spectators";
+	}
+
+	@Override
+	public List<String> getDescription(Player player) {
+		List<String> data = new ArrayList<String>();
+		Profile profile = Profile.getByUuid(player.getUniqueId());
+		
+        data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 30));
+		data.addAll(ItemBuilder.wrap("If enabled, players can spectate your match.", ChatColor.GRAY.toString()));
+        data.add("");
+        if(profile.isAllowSpectators()) {
+        	data.add(ChatColor.GOLD + "  \u00bb " + ChatColor.WHITE + "Allow player to spectate");
+        	data.add(ChatColor.GOLD + "    " + ChatColor.WHITE + "Don't allow players to spectate");
+        } else {
+        	data.add(ChatColor.GOLD + "    " + ChatColor.WHITE + "Allow player to spectate");
+        	data.add(ChatColor.GOLD + "  \u00bb " + ChatColor.WHITE + "Don't allow players to spectate");
+        }
+        data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 30));
+		
+		return data;
+	}
+
+	@Override
+	public Material getMaterial(Player player) {
+		return Material.REDSTONE_TORCH_ON;
+	}
+
+	@Override
+	public byte getDamageValue(Player player) {
+		return 0;
+	}
+
+	@Override
+	public void clicked(Player player, int slot, ClickType clickType) {
+		Profile profile = Profile.getByUuid(player.getUniqueId());
+		profile.setAllowSpectators(!profile.isAllowSpectators());
+	}
+
+}

@@ -1,0 +1,15 @@
+DATABASE:
+  MONGO:
+    DATABASE: local_developments
+    HOST: 127.0.0.1
+    PORT: 27017
+    AUTHENTICATION:
+      ENABLED: false
+      DATABASE: admin
+      USER: user
+      PASSWORD: password
+arenas: []
+allowed-commands:
+  - "tp"
+  - "tphere"
+  - "ban"
