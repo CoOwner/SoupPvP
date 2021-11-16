@@ -1,5 +1,7 @@
 package gg.kitpvp.kitpvp.games.type;
 
+import com.lunarclient.bukkitapi.LunarClientAPI;
+import com.lunarclient.bukkitapi.object.LCCooldown;
 import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.games.Game;
 import gg.kitpvp.kitpvp.games.GameHandler;
@@ -29,7 +31,9 @@ import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.CC;
 import rip.mine.pivot.util.TimeUtil;
 import rip.mine.spartan.util.PlayerUtils;
 import rip.mine.spartan.util.TimeUtils;
@@ -67,7 +71,7 @@ public class OITCGame extends Game {
 			}
 		}
 		this.setTimer(5);
-		this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "This event supports " + ChatColor.GOLD + "Avatar Jump" + ChatColor.YELLOW + ", you can use this ability by Jumping and Shifting.");
+		this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "This event supports " + ChatColor.GOLD + "Boost Jump" + ChatColor.YELLOW + ", you can use this ability by Jumping and Shifting.");
 		startTimer();
 	}
 	
@@ -131,7 +135,7 @@ public class OITCGame extends Game {
 				case 1:
 	
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + getName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getLongName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
 					break;
 				default:
 					break;
@@ -157,7 +161,7 @@ public class OITCGame extends Game {
 				}
 			}
 		}
-		broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has now started.");				
+		broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has now started.");				
 		
 	}
 
@@ -239,17 +243,14 @@ public class OITCGame extends Game {
 					break;
 				}
 				Player playerE = Bukkit.getPlayer(entry.getKey());
-				String text = (playerE == null ? SimpleOfflinePlayer.getByUuid(entry.getKey()).getName() : playerE.getName());
+				String text = (playerE.getName());
 				int textLength = text.length();
-				String firsthalf = text.substring(0 + textLength / 3);
-				String secondhalf = text.substring(textLength / 3 + text.length() / 3 * 2);
-				String thirdhalf = text.substring(text.length() / 3 * 2);
-				lines.add(ChatColor.GOLD.toString() + index + ". " + ChatColor.WHITE + firsthalf + secondhalf + thirdhalf + ": " + ChatColor.GOLD + entry.getValue());
+				lines.add(ChatColor.GOLD.toString() + index + ". " + ChatColor.WHITE + text + ": " + ChatColor.GOLD + entry.getValue());
 			}
-			if(gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Avatar Jump") || gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Invincibility")) {
+			if(gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Boost Jump") || gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Invincibility")) {
 				lines.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH.toString() + ChatColor.STRIKETHROUGH + TimerSidebarProvider.STRAIGHT_LINE + TimerSidebarProvider.STRAIGHT_LINE);
-				if(gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Avatar Jump")) {
-					lines.add(ChatColor.GOLD + "Avatar Jump: " + ChatColor.WHITE + TimeUtil.niceTime(gg.kitpvp.kitpvp.timers.Timer.getRemaining(player.getUniqueId(), "Avatar Jump"), true));
+				if(gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Boost Jump")) {
+					lines.add(ChatColor.GOLD + "Boost Jump: " + ChatColor.WHITE + TimeUtil.niceTime(gg.kitpvp.kitpvp.timers.Timer.getRemaining(player.getUniqueId(), "Boost Jump"), true));
 				}
 				if(gg.kitpvp.kitpvp.timers.Timer.hasTimer(player, "Invincibility")) {
 					lines.add(ChatColor.GOLD + "Grace Period: " + ChatColor.WHITE + TimeUtil.niceTime(Timer.getRemaining(player.getUniqueId(), "Invincibility"), true));
@@ -322,15 +323,16 @@ public class OITCGame extends Game {
     	Game game = KitsPlugin.getInstance().getGameHandler().getActiveGame();
 		if (game != null && game instanceof OITCGame) {
 	    	if(event.isSneaking() && this.players.containsKey(player.getUniqueId()) && this.players.get(player.getUniqueId()) == GamePlayerState.ALIVE) {
-	    		if(player.getLocation().getBlock().getRelative(BlockFace.DOWN).getType() == Material.AIR) {
-	    			if(Timer.hasTimer(player, "Avatar Jump")) {
-	                	player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + TimeUtil.niceTime(Timer.getRemaining(player.getUniqueId(), "Avatar Jump"), true) + ChatColor.RED + " before using this again!");
+	    		if (!player.isOnGround()) {
+	    		if(Timer.hasTimer(player, "Boost Jump")) {
+	                	player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + TimeUtil.niceTime(Timer.getRemaining(player.getUniqueId(), "Boost Jump"), true) + ChatColor.RED + " before using this again!");
 	                	return;
 		        	}
-	    			Timer.addTimer(player.getUniqueId(), "Avatar Jump", TimeUnit.SECONDS.toMillis(15), true);
-	    			player.setMetadata("avatar", new FixedMetadataValue(KitsPlugin.getInstance(), TimeUnit.SECONDS.toMillis(15)));
-	    			player.setVelocity(event.getPlayer().getEyeLocation().getDirection().multiply(2));
-	    			player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 1.0F, 1.0F);
+					Timer.addTimer(player.getUniqueId(), "Boost Jump", TimeUnit.SECONDS.toMillis(15), true);
+					LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Boost Jump", 15L, TimeUnit.SECONDS, Material.FEATHER));
+					player.setVelocity(event.getPlayer().getEyeLocation().getDirection().multiply(1.9));
+//            player.playSound(player.getLocation(), Sound.FIREWORK_LARGE_BLAST2, 5F, 1F);
+					player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 1F, 1F);
 	    		}
 	    	}
 		}
@@ -360,7 +362,7 @@ public class OITCGame extends Game {
     		            });
     		    	}
 					event.getEntity().getKiller().addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 40, 2));
-					this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + event.getEntity().getName() + ChatColor.GRAY + "[" + getKills(event.getEntity().getUniqueId()) + ChatColor.GRAY + "]" + ChatColor.YELLOW + " killed by " + ChatColor.WHITE + event.getEntity().getKiller().getName() + ChatColor.GRAY + "[" + getKills(event.getEntity().getKiller().getUniqueId()) + ChatColor.GRAY + "]" + ChatColor.YELLOW + ".");
+					this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + event.getEntity().getName() + ChatColor.GRAY + "[" + getKills(event.getEntity().getUniqueId()) + ChatColor.GRAY + "]" + ChatColor.YELLOW + " killed by " + ChatColor.WHITE + event.getEntity().getKiller().getName() + ChatColor.GRAY + "[" + getKills(event.getEntity().getKiller().getUniqueId()) + ChatColor.GRAY + "]" + ChatColor.YELLOW + ".");
 				}
 				this.respawn(event.getEntity().getUniqueId(), false);
 			}
@@ -378,7 +380,7 @@ public class OITCGame extends Game {
 						
 					if(event.getTo().getBlock().isLiquid()) {	
 						if(!Timer.hasTimer(event.getPlayer(), "Invincibility")) {
-							event.getPlayer().sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "You have lost a kill because you had fell in water.");
+							event.getPlayer().sendMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "You have lost a kill because you had fell in water.");
 							PlayerUtils.resetInventory(event.getPlayer());
 							this.removeKill(event.getPlayer().getUniqueId());
 							this.respawn(event.getPlayer().getUniqueId(), true);
@@ -398,7 +400,8 @@ public class OITCGame extends Game {
     		this.isWinner();
     	}
     	if(this.killsMap.get(uuid) == 19) {
-    		this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " needs " + ChatColor.GOLD + "1" + ChatColor.YELLOW + " more kill to win!");
+//    		this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " needs " + ChatColor.GOLD + "1" + ChatColor.YELLOW + " more kill to win!");
+    		this.broadcast(CC.BD_RED + "Match Point! - " + CC.YELLOW + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " needs " + ChatColor.GOLD + "1" + ChatColor.YELLOW + " more kill to win!");
     		this.playSound(Sound.FIREWORK_TWINKLE, 1.0F, 1.0F);
     	}
     	

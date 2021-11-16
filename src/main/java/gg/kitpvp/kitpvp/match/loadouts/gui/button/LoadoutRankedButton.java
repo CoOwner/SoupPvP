@@ -33,14 +33,15 @@ public class LoadoutRankedButton extends Button {
     public List<String> getDescription(Player player) {
         List<String> data = new ArrayList<String>();
         if (callback == null && queue && !loadout.isCustom()) {
-        	  data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat('-', 30));
-        	  data.add(ChatColor.GOLD + "In Game: " + ChatColor.WHITE + this.getInGame(loadout));
-        	  data.add(ChatColor.GOLD + "In Queue: " + ChatColor.WHITE + (KitsPlugin.getInstance().getMatchHandler().getRankedQueue(loadout).size()));
+//        	  data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat('-', 30));
+              data.add("");
+              data.add(ChatColor.AQUA.toString() + ChatColor.BOLD + ChatColor.UNDERLINE + loadout.getName() + ':');
+        	  data.add(ChatColor.GREEN + "  In game: " + ChatColor.WHITE + this.getInGame(loadout));
+        	  data.add(ChatColor.GREEN + "  In queue: " + ChatColor.WHITE + (KitsPlugin.getInstance().getMatchHandler().getRankedQueue(loadout).size()));
+        	  data.add(ChatColor.GOLD + "   Your elo: " + ChatColor.WHITE + Profile.getByUuid(player.getUniqueId()).getRegularElo().get(loadout.getName()));
         	  data.add("");
-        	  data.add(ChatColor.GOLD + "Your ELO: " + ChatColor.WHITE + Profile.getByUuid(player.getUniqueId()).getRegularElo().get(loadout.getName()));
-        	  data.add("");
-        	  data.add(ChatColor.GRAY + "Click to join " + ChatColor.WHITE + "Ranked " + loadout.getName() + ChatColor.GRAY + ".");
-        	  data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat('-', 30));
+        	  data.add(ChatColor.YELLOW + "Click here to select " + ChatColor.DARK_AQUA + loadout.getName() + ChatColor.YELLOW + ".");
+//        	  data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat('-', 30));
         }
 
         return data;
@@ -74,7 +75,7 @@ public class LoadoutRankedButton extends Button {
 
             if (KitsPlugin.getInstance().getMatchHandler().getRankedQueue(loadout).contains(player.getUniqueId())) {
                 KitsPlugin.getInstance().getMatchHandler().removeFromRankedQueue(player.getUniqueId());
-                player.sendMessage(String.format("§eYou have been removed from the §6%s§e queue.", loadout.getName()));
+                player.sendMessage(String.format("§cYou have left the §6%s§e queue.", loadout.getName()));
             } else {
                 KitsPlugin.getInstance().getMatchHandler().queueRanked(player, loadout);
             }

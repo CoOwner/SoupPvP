@@ -61,9 +61,11 @@ public class ProtectListener implements Listener {
         Profile pd = Profile.getByPlayer(event.getPlayer());
     	Game game = KitsPlugin.getInstance().getGameHandler().getActiveGame();
 
-        if (pd.isBuild() || game != null && game.getPlayers(GamePlayerState.ALIVE).contains(event.getPlayer().getUniqueId()) && game.getState() == GameState.STARTED) return;
+    	Player player = event.getPlayer();
 
-        if (event.getClickedBlock() != null && !pd.isBuild()) {
+        if (player.hasMetadata("build") || game != null && game.getPlayers(GamePlayerState.ALIVE).contains(event.getPlayer().getUniqueId()) && game.getState() == GameState.STARTED) return;
+
+        if (event.getClickedBlock() != null && !player.hasMetadata("build")) {
         
             if (event.getItem() != null && (event.getItem().getType() == Material.CHEST || event.getItem().getType() == Material.TRAPPED_CHEST)) {
 
@@ -99,9 +101,11 @@ public class ProtectListener implements Listener {
     }
 
     @EventHandler
-    public void onBlockBreak(final BlockPlaceEvent event) {
+    public void onBlockBreak(BlockPlaceEvent event) {
     	Profile pd = Profile.getByPlayer(event.getPlayer());
  		Game game = KitsPlugin.getInstance().getGameHandler().getActiveGame();
+
+ 		Player player = event.getPlayer();
 
  		if(game != null && game.isPlaceBlocks() && game.getBlocks().contains(event.getBlock().getType()) && game.getPlayers(GamePlayerState.ALIVE).contains(event.getPlayer().getUniqueId()) && game.getState() == GameState.STARTED) {
  			if(game.isLogBlocks()) {
@@ -109,7 +113,7 @@ public class ProtectListener implements Listener {
  			}
  			return;
  		}
-        if (pd.isBuild()) return;
+        if (player.hasMetadata("build") ) return;
         
         event.setBuild(false);
         event.setCancelled(true);
@@ -125,7 +129,7 @@ public class ProtectListener implements Listener {
 
         Profile pd = Profile.getByPlayer((Player) event.getRemover());
 
-        if (!pd.isBuild()) {
+        if (!event.getRemover().hasMetadata("build")) {
 
             event.setCancelled(true);
             return;
@@ -139,8 +143,9 @@ public class ProtectListener implements Listener {
         }
         Profile pd = Profile.getByPlayer(event.getPlayer());
 
+        Player player = event.getPlayer();
 
-        if (!pd.isBuild()) {
+        if (!player.hasMetadata("build")) {
 
             event.setCancelled(true);
             return;
@@ -165,6 +170,8 @@ public class ProtectListener implements Listener {
     	Profile pd = Profile.getByPlayer(event.getPlayer());
     	Game game = KitsPlugin.getInstance().getGameHandler().getActiveGame();
 
+    	Player player = event.getPlayer();
+
     	 if(game != null && game.isBreakBlocks() && game.getBlocks().contains(event.getBlock().getType()) && game.getPlayers(GamePlayerState.ALIVE).contains(event.getPlayer().getUniqueId()) && game.getState() == GameState.STARTED) {
   			if(game.isLogBlocks()) {
   				game.getBlockData().put(event.getBlock().getLocation(), event.getBlock().getState());
@@ -179,7 +186,9 @@ public class ProtectListener implements Listener {
   			}
   			return;
   		}
-        if (pd.isBuild()) return;
+        if (player.hasMetadata("build")) {
+            return;
+        }
         
         
         event.setCancelled(true);

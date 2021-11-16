@@ -1,6 +1,9 @@
 package gg.kitpvp.kitpvp.killstreak.impl;
 
 import com.google.common.collect.Lists;
+import gg.kitpvp.kitpvp.KitsPlugin;
+import gg.kitpvp.kitpvp.killstreak.KillStreak;
+import gg.kitpvp.kitpvp.region.RegionUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -16,9 +19,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.scheduler.BukkitRunnable;
-import gg.kitpvp.kitpvp.KitsPlugin;
-import gg.kitpvp.kitpvp.killstreak.KillStreak;
-import gg.kitpvp.kitpvp.region.RegionUtil;
+
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.List;

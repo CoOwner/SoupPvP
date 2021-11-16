@@ -28,7 +28,7 @@ public class KitCommands {
         sender.sendMessage("set b");
     }
 
-    @Command(names = "kit", permission = "")
+    @Command(names = {"kit", "kits"}, permission = "")
     public static void kit(Player sender, @Param(name = "kit") Kit kit) {
     	
     	Profile profile = Profile.getByUuid(sender.getUniqueId());
@@ -48,7 +48,7 @@ public class KitCommands {
     	kit.applyKit(sender);
     }
 
-    @Command(names = {"clearkit", "nokit", "removekit", "ck", "rk"}, permission = "")
+    @Command(names = {"clearkit", "nokit", "removekit", "resetkit", "ck", "rk"}, permission = "")
     public static void clearKit(Player sender) {
     	
     	Profile profile = Profile.getByUuid(sender.getUniqueId());

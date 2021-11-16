@@ -10,6 +10,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.util.TimeUtils;
 
@@ -34,8 +35,10 @@ public class GameButton extends Button {
         data.add(0, ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 30));
         if(game.isDisabled() || KitsPlugin.getInstance().getMapHandler().getMap(game) == null) {
         	data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 30));
-        	data.add(ChatColor.RED + "This event has been disabled or");
-        	data.add(ChatColor.RED + "has no maps loaded for it.");
+        	data.add(ChatColor.RED + "This event has been disabled");
+        	if (player.hasPermission("kitpvp.admin")) {
+				data.add(ChatColor.RED + "has no maps loaded for it.");
+			}
         } else {
         	data.add(" ");
         	data.add(ChatColor.GRAY + "Required Rank: " + ChatColor.WHITE + game.getRank().getColor() + game.getRank().getName());
@@ -43,7 +46,7 @@ public class GameButton extends Button {
         if(KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) != null) {
         	if(KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) > 0L) {
         		if(KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) > System.currentTimeMillis()) {
-        			data.add(ChatColor.GRAY + "Cooldown: " + ChatColor.RED + TimeUtils.formatIntoDetailedString((int) TimeUnit.MILLISECONDS.toSeconds(KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) - System.currentTimeMillis())));
+        			data.add(ChatColor.RED + "You must wait " + ChatColor.BOLD + TimeUtils.formatIntoDetailedString((int) TimeUnit.MILLISECONDS.toSeconds(KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) - System.currentTimeMillis())) + ChatColor.RED + " to host this event");
         		}
         	}
         }
@@ -64,14 +67,22 @@ public class GameButton extends Button {
 
     @Override
     public void clicked(Player player, int i, ClickType clickType) {
-    	if(game.isDisabled() || KitsPlugin.getInstance().getMapHandler().getMap(game) == null) {
-    		player.sendMessage(ChatColor.RED + "Event has been disabled or has no maps loaded for it.");
+
+		if(game.isDisabled()) {
+			player.sendMessage(ChatColor.RED + "Event has been disabled");
+			return;
+		}
+
+    	if(KitsPlugin.getInstance().getMapHandler().getMap(game) == null) {
+    		player.sendMessage(ChatColor.RED + "This event has no maps loaded for it.");
     		return;
     	}
-    	if(KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) != null && KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) > System.currentTimeMillis()) {
-    		player.sendMessage(ChatColor.RED + "Event is on cooldown. Please wait " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString((int) TimeUnit.MILLISECONDS.toSeconds(KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) - System.currentTimeMillis())) + ChatColor.RED + " before activating this event!");
-    		return;
-    	}
+
+		if(KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) != null && KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) > System.currentTimeMillis()) {
+			player.sendMessage(CC.YELLOW + "You have access to this game-event, it's currently on " + CC.B_RED + "cooldown" + CC.YELLOW + "!");
+			player.sendMessage(CC.YELLOW + "Please wait another " + CC.B_RED + TimeUtils.formatIntoDetailedString((int) TimeUnit.MILLISECONDS.toSeconds(KitsPlugin.getInstance().getGameHandler().getCooldown().get(game) - System.currentTimeMillis())) + CC.YELLOW + "before hosting it again!");
+			return;
+		}
     	
     	Profile profile = Profile.getByUuid(player.getUniqueId());
     	if(profile.ownsGame(game)) {

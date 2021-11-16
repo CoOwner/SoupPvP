@@ -18,6 +18,8 @@ public class StatModifyCommands {
 
         sender.sendMessage(ChatColor.GREEN + "You've set your own kills to: " + kills);
         sender.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "NOTE: " + ChatColor.YELLOW + "Your killstreak does not update.");
+
+        profile.save();
     }
 
     @Command(names = "sm setdeaths", permission = "op")
@@ -27,6 +29,8 @@ public class StatModifyCommands {
         profile.getStats().set(StatSlot.DEATHS, deaths);
 
         sender.sendMessage(ChatColor.GREEN + "You've set your own deaths to: " + deaths);
+
+        profile.save();
     }
 
     @Command(names = "sm setbounty", permission = "op")
@@ -37,6 +41,8 @@ public class StatModifyCommands {
 
         sender.sendMessage(ChatColor.GREEN + "You've set your own bounty to: " + bounty);
         sender.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "NOTE: " + ChatColor.YELLOW + "It has overridden your past placed bounty.");
+
+        profile.save();
     }
 }
 

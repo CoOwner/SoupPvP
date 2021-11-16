@@ -49,38 +49,27 @@ public class GameListener implements Listener {
 		GameHandler gh = KitsPlugin.getInstance().getGameHandler();
 		Game game = gh.getActiveGame();
 		if(game != null) {
-			
 			if(game.isEliminateOnWater()) {
 				if(game.getPlayers(GamePlayerState.ALIVE).contains(event.getPlayer().getUniqueId())) {
 					if(game.getState() == GameState.STARTED) {
-					
-						if(event.getTo().getBlock().isLiquid()) {	
-						
+						if(event.getTo().getBlock().isLiquid()) {
 							game.eliminate(event.getPlayer().getUniqueId());
-							
 						}
-						
 					}
-					
 				}
 			}
-			
 		}
 	}
 	
-	
-	
-	
-
-	
 	@EventHandler
-	public void onPlayerChat(PlayerCommandPreprocessEvent event) {
+	public void onPlayerCommand(PlayerCommandPreprocessEvent event) {
 		Player player = event.getPlayer();
-		if(player.isOp()) return;
+		if(player.hasPermission("kitpvp.admin"))
+			return;
 		if(KitsPlugin.getInstance().getGameHandler().getPlayers().contains(player.getUniqueId())) {
 			String split[] = event.getMessage().split(" ");
 			if(!KitsPlugin.getInstance().getConfig().getStringList("allowed-commands").contains(split[0].toLowerCase())) {
-				player.sendMessage(ChatColor.RED + "You cannot execute commands while in a event.");
+				player.sendMessage(ChatColor.RED + "You cannot execute this command while in a event.");
 				event.setCancelled(true);
 				return;
 			}
@@ -90,10 +79,9 @@ public class GameListener implements Listener {
 		if(KitsPlugin.getInstance().getGameHandler().getActiveGame() != null) {
 			if(KitsPlugin.getInstance().getGameHandler().getActiveGame().getPlayers() != null) {
 				if(KitsPlugin.getInstance().getGameHandler().getActiveGame().getPlayers(GamePlayerState.ALIVE).contains(player.getUniqueId())) {
-				
 					String[] split = event.getMessage().split(" ");
 					if(!KitsPlugin.getInstance().getConfig().getStringList("allowed-commands").contains(split[0].toLowerCase())) {
-						player.sendMessage(ChatColor.RED + "You cannot execute commands while in a event.");
+						player.sendMessage(ChatColor.RED + "You cannot execute this command while in a event.");
 						event.setCancelled(true);
 						return;
 					}

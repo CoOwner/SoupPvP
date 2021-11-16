@@ -1,6 +1,6 @@
 DATABASE:
   MONGO:
-    DATABASE: local_developments
+    DATABASE: SoupPvP-DEV
     HOST: 127.0.0.1
     PORT: 27017
     AUTHENTICATION:
@@ -10,6 +10,29 @@ DATABASE:
       PASSWORD: password
 arenas: []
 allowed-commands:
-  - "tp"
-  - "tphere"
-  - "ban"
+  - "/tp"
+  - "/tphere"
+  - "/ban"
+  - "/gmc"
+  - "/gms"
+  - "/gma"
+  - "/gmsp"
+  - "/msg"
+  - "gamemode"
+  - "/m"
+  - "/w"
+  - "/message"
+  - "/who"
+  - "/list"
+  - "/r"
+  - "/reply"
+  - "/blacklist"
+  - "/unblacklist"
+  - "/unban"
+  - "/tempmute"
+  - "/mute"
+  - "/togglechat"
+  - "/mutechat"
+  - "/slowchat"
+  - "/unmute"
+  - "/tempban"

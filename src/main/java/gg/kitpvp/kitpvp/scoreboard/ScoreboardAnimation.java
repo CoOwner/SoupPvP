@@ -40,13 +40,13 @@ public class ScoreboardAnimation implements Runnable {
                 "mine.rip",
                 "mine.rip/discord",
                 "@PlayMineRIP",
-                "buy.mine.rip"
+                "store.mine.rip"
         };
 
         this.mediaShow = this.mediaUrls[0];
 
         // times
-        this.mainNameTime = 10_000L; // 10 seconds
+        this.mainNameTime = 8_000L; // 10 seconds
         this.fastAnimationTime = 700L; // 0.7 second
         this.mediaChangeTime = 5_000L; // 5 seconds
         this.mediaTime = System.currentTimeMillis() + this.mediaChangeTime;

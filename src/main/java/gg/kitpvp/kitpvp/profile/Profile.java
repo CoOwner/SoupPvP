@@ -32,6 +32,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
+import rip.mine.pivot.player.PlayerData;
 
 import java.util.*;
 import java.util.Map.Entry;
@@ -176,6 +177,8 @@ public class Profile {
         List<String> assisters = new ArrayList<>();
         for (UUID uuid : damageReceived.keySet()) {
             Player damager = Bukkit.getPlayer(uuid);
+            Profile profile = Profile.getByUuid(damager.getUniqueId());
+            PlayerData playerData = PlayerData.getByUuid(damager.getUniqueId());
 
             if (damager != null && damager != killer) {
                 double pct = getPctDamaged(damager);
@@ -183,8 +186,11 @@ public class Profile {
                     double tokens = pct * finalTokens;
                     String tok = Style.DOUBLE_FORMAT.format(tokens);
                     String percent = Style.DOUBLE_FORMAT.format(pct * 100D);
-                    damager.sendMessage(ChatColor.YELLOW + "You have earned " + ChatColor.GOLD + tok + ChatColor.YELLOW + " for dealing " + ChatColor.BOLD + percent + "%" + ChatColor.YELLOW + " damage to " + ChatColor.GOLD + getPlayer() + ChatColor.YELLOW + ".");
+                    damager.sendMessage(ChatColor.YELLOW + "You received " + ChatColor.AQUA + tok + " credits " + ChatColor.YELLOW + "and " + ChatColor.AQUA + "1 coin " + ChatColor.YELLOW +
+                            "for dealing " + ChatColor.AQUA + ChatColor.BOLD + percent + "%" + ChatColor.YELLOW + " of the damage to " + ChatColor.GOLD + getPlayer().getDisplayName() + ChatColor.YELLOW + ".");
                     assisters.add(damager.getName());
+                    playerData.setCoins(playerData.getCoins() + 1);
+                    profile.setCoins(profile.getCoins() + finalTokens);
                 }
             }
         }

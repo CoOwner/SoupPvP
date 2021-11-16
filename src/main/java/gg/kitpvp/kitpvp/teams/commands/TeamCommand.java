@@ -9,7 +9,7 @@ import com.google.common.base.Strings;
 
 public class TeamCommand {
 
-	@Command(names = { "team", "t", "f", "faction", "fac" }, permission = "")
+	/*@Command(names = { "team", "t", "f", "faction", "fac" }, permission = "")
 	public static void team(Player sender) {
 		String circle = "\u25CF";
 		sender.sendMessage(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 50));
@@ -37,6 +37,6 @@ public class TeamCommand {
 		sender.sendMessage(ChatColor.WHITE + " /t rename <newName>" + ChatColor.GRAY + " (Rename your team)");
 		sender.sendMessage(ChatColor.WHITE + " /t disband" + ChatColor.GRAY + " (Disband your team -- CANNOT BE REVERSED!)");
 		sender.sendMessage(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 50));
-	}
+	}*/
 
 }

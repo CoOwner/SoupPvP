@@ -14,7 +14,7 @@ public class HGLoadout extends MatchLoadout {
 	public HGLoadout() {
 		super(
 				"HG", 
-				Material.RED_MUSHROOM, 
+				Material.BOWL,
 				Armor.of(Material.AIR, Material.AIR, Material.LEATHER_LEGGINGS, Material.LEATHER_BOOTS),
 				new Items(new ItemBuilder().withMaterial(Material.STONE_SWORD).create(), new ItemBuilder().withMaterial(Material.BOWL).withAmount(64).create(), new ItemBuilder().withMaterial(Material.RED_MUSHROOM).withAmount(64).create(), new ItemBuilder().withMaterial(Material.BROWN_MUSHROOM).withAmount(64).create()), 
 				null,

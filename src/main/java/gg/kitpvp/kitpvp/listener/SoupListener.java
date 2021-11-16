@@ -47,26 +47,26 @@ public class SoupListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPlayerInteract(PlayerInteractEvent event) {
 
-        if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
+//        if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
+//
+//            double h = ((Damageable)event.getPlayer()).getHealth();
+//
+//            if (event.getPlayer().getItemInHand().getTypeId() == 282 && h < 20D) {
+//
+//                event.setCancelled(true);
+//                Player player = event.getPlayer();
+//                player.setHealth((((Damageable)player).getHealth() + 7) > 20D ? 20 : ((Damageable)player).getHealth() + 7);
+//                player.getItemInHand().setType(Material.BOWL);
+//
+//            } else if (event.getPlayer().getItemInHand().getTypeId() == 282 && event.getPlayer().getFoodLevel() < 20) {
+//
+//                event.setCancelled(true);
+//                Player player = event.getPlayer();
+//                player.setFoodLevel((player.getFoodLevel() + 7) > 20D ? 20 : player.getFoodLevel() + 7);
+//                player.getItemInHand().setType(Material.BOWL);
+//            }
+//        }
 
-            double h = ((Damageable)event.getPlayer()).getHealth();
-
-            if (event.getPlayer().getItemInHand().getTypeId() == 282 && h < 20D) {
-
-                event.setCancelled(true);
-                Player player = event.getPlayer();
-                player.setHealth((((Damageable)player).getHealth() + 7) > 20D ? 20 : ((Damageable)player).getHealth() + 7);
-                player.getItemInHand().setType(Material.BOWL);
-
-            } else if (event.getPlayer().getItemInHand().getTypeId() == 282 && event.getPlayer().getFoodLevel() < 20) {
-
-                event.setCancelled(true);
-                Player player = event.getPlayer();
-                player.setFoodLevel((player.getFoodLevel() + 7) > 20D ? 20 : player.getFoodLevel() + 7);
-                player.getItemInHand().setType(Material.BOWL);
-            }
-        }
-        
         if (event.getAction() == Action.RIGHT_CLICK_BLOCK) {
         	if (event.getClickedBlock().getState() instanceof Sign) {
         		Sign sign = (Sign) event.getClickedBlock().getState();

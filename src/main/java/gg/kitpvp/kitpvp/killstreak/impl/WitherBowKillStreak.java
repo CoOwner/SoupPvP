@@ -1,5 +1,6 @@
 package gg.kitpvp.kitpvp.killstreak.impl;
 
+import gg.kitpvp.kitpvp.killstreak.KillStreak;
 import org.bukkit.ChatColor;
 import org.bukkit.Effect;
 import org.bukkit.Material;
@@ -12,7 +13,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
-import gg.kitpvp.kitpvp.killstreak.KillStreak;
 import rip.mine.spartan.util.ItemBuilder;
 
 public class WitherBowKillStreak extends KillStreak implements Listener {

@@ -18,7 +18,9 @@ import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.TimeUtils;
 
 import java.util.*;
@@ -93,7 +95,7 @@ public class DuoBracketsGame extends Game {
 		
 		GameTeam[] teams = createMatch();
 		for(GameTeam team : teams) {
-			team.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "Your opponent is " + ChatColor.GOLD + this.getOpposite(team).formatTeam(false) + ChatColor.YELLOW + ".");
+			team.sendMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "Your opponent is " + ChatColor.GOLD + this.getOpposite(team).formatTeam(false) + ChatColor.YELLOW + ".");
 			team.playSound(Sound.FIREWORK_TWINKLE, 1.0F, 1.0F);
 		}
 		this.setTimer(3);
@@ -112,7 +114,7 @@ public class DuoBracketsGame extends Game {
 				case 1:
 	
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
 					break;
 				default:
 					break;
@@ -129,7 +131,7 @@ public class DuoBracketsGame extends Game {
 	public void startMatch() {
 		this.state = GameState.STARTED;
 		
-		this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + this.getMatch()[0].formatTeam(false) + ChatColor.YELLOW + " vs " + ChatColor.GOLD + this.getMatch()[1].formatTeam(false));
+		this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + this.getMatch()[0].formatTeam(false) + ChatColor.YELLOW + " vs " + ChatColor.GOLD + this.getMatch()[1].formatTeam(false));
 		if(getMatch()[0] == null || team1.isEliminated()) {
 			for(UUID uuid : team1.getPlayers().keySet()) {
 				if(team1.getPlayers().get(uuid) == GamePlayerState.ALIVE) continue;
@@ -218,7 +220,7 @@ public class DuoBracketsGame extends Game {
 			if(this.contains(team)) {
 				if(team.isEliminated()) {
 					this.state = GameState.ENDED;
-					this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + team.formatTeam(false) + ChatColor.YELLOW + (team.getPlayers(GamePlayerState.ALIVE).size() + team.getPlayers(GamePlayerState.DEAD).size() >= 2 ? " have" : " has") + " been eliminated.");
+					this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + team.formatTeam(false) + ChatColor.YELLOW + (team.getPlayers(GamePlayerState.ALIVE).size() + team.getPlayers(GamePlayerState.DEAD).size() >= 2 ? " have" : " has") + " been eliminated.");
 					for(GameTeam gameTeam : this.getMatch()) {
 						this.alreadyPlayed.add(gameTeam);
 					}
@@ -230,7 +232,7 @@ public class DuoBracketsGame extends Game {
 					
 				}
 			} else {
-				this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + team.formatTeam(false) + ChatColor.YELLOW + (team.getPlayers(GamePlayerState.ALIVE).size() + team.getPlayers(GamePlayerState.DEAD).size() >= 2 ? " have" : " has") + " been eliminated.");
+				this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + team.formatTeam(false) + ChatColor.YELLOW + (team.getPlayers(GamePlayerState.ALIVE).size() + team.getPlayers(GamePlayerState.DEAD).size() >= 2 ? " have" : " has") + " been eliminated.");
 
 				for(Entry<UUID, GamePlayerState> entry : team.getPlayers().entrySet()) {
 					team.getPlayers().put(entry.getKey(), GamePlayerState.DEAD);
@@ -406,7 +408,7 @@ public class DuoBracketsGame extends Game {
 
 	@Override
 	public Material getIcon() {
-		return Material.MUSHROOM_SOUP;
+		return Material.IRON_SWORD;
 	}
 
 	@Override

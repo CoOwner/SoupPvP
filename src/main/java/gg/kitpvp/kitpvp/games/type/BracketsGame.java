@@ -15,7 +15,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.PlayerUtils;
 import rip.mine.spartan.util.TimeUtils;
 
@@ -73,7 +75,7 @@ public class BracketsGame extends Game {
 		
 		Player[] players = createMatch();
 		for(Player player : players) {
-			player.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "Your opponent is " + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(this.getOpposite(player.getUniqueId())).getName() + ChatColor.YELLOW + ".");
+			player.sendMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "Your opponent is " + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(this.getOpposite(player.getUniqueId())).getName() + ChatColor.YELLOW + ".");
 			player.playSound(player.getLocation(), Sound.FIREWORK_TWINKLE, 1.0F, 1.0F);
 		}
 		this.setTimer(3);
@@ -92,7 +94,7 @@ public class BracketsGame extends Game {
 				case 1:
 	
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + (round == 1 ? "First Round" : (getPlayers(GamePlayerState.ALIVE).size() < 2 ? "Final Round" : "Round #" + round)) + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + (round == 1 ? "First Round" : (getPlayers(GamePlayerState.ALIVE).size() < 2 ? "Final Round" : "Round #" + round)) + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
 					break;
 				default:
 					break;
@@ -109,7 +111,7 @@ public class BracketsGame extends Game {
 	public void startMatch() {
 		this.state = GameState.STARTED;
 		
-		this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + this.getMatch()[0].getName() + ChatColor.YELLOW + " vs " + ChatColor.GOLD + this.getMatch()[1].getName());
+		this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + this.getMatch()[0].getName() + ChatColor.YELLOW + " vs " + ChatColor.GOLD + this.getMatch()[1].getName());
 		
 		if(getMatch()[0] == null || this.getPlayers().get(player1) == GamePlayerState.REMOVED) {
 			this.eliminate(player1);
@@ -177,12 +179,12 @@ public class BracketsGame extends Game {
 			
 			if(this.contains(uuid)) {
 				this.state = GameState.ENDED;
-				this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
+				this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
 				for(Player player : this.getMatch()) {
 					this.alreadyPlayed.add(player.getUniqueId());
 				}
 			} else {
-				this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
+				this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
 				Player player = Bukkit.getPlayer(uuid);
 				this.eliminated(uuid);
 				if(player != null) {
@@ -261,12 +263,12 @@ public class BracketsGame extends Game {
 	
 	@Override
 	public String getDescription() {
-		return "Fight opponents. Last man standing wins.";
+		return "Fight in a 1v1 tournament style. Last man standing wins.";
 	}
 
 	@Override
 	public Material getIcon() {
-		return Material.MUSHROOM_SOUP;
+		return Material.IRON_SWORD;
 	}
 
 	@Override

@@ -18,7 +18,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.TimeUtils;
 
 import java.util.ArrayList;
@@ -82,7 +84,7 @@ public class BlockPartyGame extends Game {
 				case 1:
 	
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + getName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
 					break;
 				default:
 					break;
@@ -103,7 +105,7 @@ public class BlockPartyGame extends Game {
 		this.setBreakBlocks(true);
 		this.setPickupDrops(true);
 		this.setBlocks(Arrays.asList(Material.SNOW_BLOCK));
-		broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has now started.");				
+		broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has now started.");
 		
 	}
 
@@ -113,7 +115,7 @@ public class BlockPartyGame extends Game {
 		
 		if(this.getPlayers(GamePlayerState.ALIVE).contains(uuid)) {
 			this.players.put(uuid, GamePlayerState.DEAD);
-			this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
+			this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
 			
 			if(this.isWinner()) {
 				UUID opp = this.players.keySet().stream().filter(u -> this.players.get(u) == GamePlayerState.ALIVE).findAny().orElse(null);
@@ -198,7 +200,7 @@ public class BlockPartyGame extends Game {
 
 	@Override
 	public Integer getMaxPlayers() {
-		return 50;
+		return 30;
 	}
 
 }

@@ -1,9 +1,8 @@
 package gg.kitpvp.kitpvp.killstreak.impl;
 
+import gg.kitpvp.kitpvp.killstreak.KillStreak;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import gg.kitpvp.kitpvp.killstreak.KillStreak;
-
 public class GappleKillStreak extends KillStreak {
 
     @Override

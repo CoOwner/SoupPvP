@@ -36,7 +36,7 @@ public class MatchRestrictionListener implements Listener {
         	String split[] = event.getMessage().split(" ");
 			if(player.isOp()) return;
         	if(!(KitsPlugin.getInstance().getConfig().getStringList("allowed-commands").contains(split[0].toLowerCase())) ) {
-				player.sendMessage(ChatColor.RED + "You cannot execute commands while in a match!");
+				player.sendMessage(ChatColor.RED + "You may not execute commands while in a match!");
 				event.setCancelled(true);
 			}
         }
@@ -103,7 +103,7 @@ public class MatchRestrictionListener implements Listener {
         if (match != null) {
             if (!Tag.ARENA.isTagged(event.getTo()) && match.getState() == MatchState.FIGHTING) {
             	if(event.getCause() == PlayerTeleportEvent.TeleportCause.ENDER_PEARL) return;
-                player.sendMessage(ChatColor.RED + "You have been eliminated because you were teleported!");
+                player.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "You have been eliminated because you teleported.");
                 match.eliminated(player);
 
             }
@@ -141,7 +141,7 @@ public class MatchRestrictionListener implements Listener {
 
                 if (item.getType() == Material.GOLD_AXE && item.getItemMeta().getDisplayName().contains("Duel Player")) {
                 	Profile profile = Profile.getByUuid(clicker.getUniqueId());
-                	Profile profile2 = Profile.getByUuid(((Player)rightClicked).getUniqueId());
+                	Profile profile2 = Profile.getByUuid((rightClicked).getUniqueId());
                 	 
                 	if (!profile2.isDuelMode() || KitsPlugin.getInstance().getMatchHandler().isInMatch(((Player)rightClicked))) {
                 		clicker.sendMessage(ChatColor.RED + "That player is not in the duel arena.");
@@ -149,7 +149,7 @@ public class MatchRestrictionListener implements Listener {
                 	}
                 	 
                 	if(!profile2.isToggleDuels()) {
-                		clicker.sendMessage(((Player)rightClicked).getDisplayName() + ChatColor.RED + " has disabled duel requests.");
+                		clicker.sendMessage((rightClicked).getDisplayName() + ChatColor.RED + " has disabled duel requests.");
                 		return;
                 	}
                 	if(profile.isDuelMode()) {

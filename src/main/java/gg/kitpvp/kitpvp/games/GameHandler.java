@@ -5,6 +5,7 @@ import gg.kitpvp.kitpvp.profile.Profile;
 import gg.kitpvp.kitpvp.region.Region;
 import gg.kitpvp.kitpvp.region.Tag;
 import gg.kitpvp.kitpvp.util.BukkitUtils;
+import gg.kitpvp.kitpvp.util.CC_SOUP;
 import gg.kitpvp.kitpvp.util.ItemBuilder;
 import lombok.Data;
 import mkremins.fanciful.FancyMessage;
@@ -12,6 +13,8 @@ import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.ClassUtils;
 import rip.mine.spartan.util.PlayerUtils;
 import rip.mine.spartan.util.TimeUtils;
@@ -54,7 +57,7 @@ public class GameHandler {
     	this.leaveItem = new ItemBuilder().withMaterial(Material.INK_SACK).withData((byte)1).withDisplayName(ChatColor.RED + "Leave " + ChatColor.BOLD + "Event" + ChatColor.GRAY + " (Right Click)").create();
     	this.load();
     }
-    
+
 	public void startGame(Game game, Integer startTime, UUID uuid) {
 		this.upcomingGame = game;
 		this.upcomingGame.setHost(uuid);
@@ -63,8 +66,15 @@ public class GameHandler {
 		players.clear();
 		this.teams.clear();
 		this.invites.clear();
-		
-		Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + (uuid == null ? "Someone" : Bukkit.getPlayer(uuid).getDisplayName()) + ChatColor.YELLOW + " is hosting the " + ChatColor.GOLD + game.getName() + ChatColor.YELLOW + " event for a prize of " + ChatColor.GOLD + BukkitUtils.andJoin(game.getRewards(), false) + ChatColor.YELLOW + ".");
+
+//		Bukkit.broadcastMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + (uuid == null ? "Someone" : Bukkit.getPlayer(uuid).getDisplayName()) + ChatColor.YELLOW + " is hosting the " + ChatColor.GOLD + game.getName() + ChatColor.YELLOW + " event for a prize of " + ChatColor.GOLD + BukkitUtils.andJoin(game.getRewards(), false) + ChatColor.YELLOW + ".");
+		Bukkit.broadcastMessage(CC_SOUP.translate("&7███████"));
+		Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6███&7██"));
+		Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6█&7████ &e&l[" + game.getName() + " Event]"));
+		Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6███&7██ " + (uuid == null ? "Someone" : Bukkit.getPlayer(uuid).getDisplayName()) + " &eis hosting an event"));
+		Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6█&7████ " + CC.AQUA + "for a prize of " + BukkitUtils.andJoin(game.getRewards(), false) + '!'));
+		Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6███&7██"));
+		Bukkit.broadcastMessage(CC_SOUP.translate("&7███████"));
 	}
 	
 //	public void addSpectator(UUID uuid) {
@@ -91,7 +101,7 @@ public class GameHandler {
 		KitsPlugin.getInstance().getMatchHandler().cleanup(uuid);
 		if(player != null) {
 			player.teleport(this.getLobbyLocation());
-			this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + player.getDisplayName() + ChatColor.YELLOW + " has joined the event." + ChatColor.GRAY + " (" + KitsPlugin.getInstance().getGameHandler().getPlayers().size() + "/" + this.upcomingGame.getMaxPlayers() + ")");
+			this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + player.getDisplayName() + ChatColor.YELLOW + " has joined the event." + ChatColor.GRAY + " (" + KitsPlugin.getInstance().getGameHandler().getPlayers().size() + "/" + this.upcomingGame.getMaxPlayers() + ")");
 		    Profile profile = Profile.getByUuid(player.getUniqueId());
 		    profile.setDuelMode(false);
 		    profile.setSpawnProt(false);
@@ -130,7 +140,7 @@ public class GameHandler {
 				this.leave(uuid);
 			}
 			this.players.clear();
-			Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + activeGame.getLongName() + ChatColor.YELLOW + " was unable to load a map.");
+			Bukkit.broadcastMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + activeGame.getLongName() + ChatColor.YELLOW + " was unable to load a map.");
 			this.destroy();
 			return;
 		}
@@ -139,12 +149,12 @@ public class GameHandler {
 				this.leave(uuid);
 			}
 			this.players.clear();
-			Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + activeGame.getLongName() + ChatColor.YELLOW + " was ended as it did not reach its minimum amount.");
+			Bukkit.broadcastMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + activeGame.getLongName() + ChatColor.YELLOW + " was ended as it did not reach its minimum amount.");
 			this.destroy();
 			return;
 		}
 		
-		Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + activeGame.getName() + ChatColor.YELLOW + " has started." + ChatColor.GRAY + " (" + getPlayers().size() + "/" + activeGame.getMaxPlayers() + ")"); 
+		Bukkit.broadcastMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + activeGame.getName() + ChatColor.YELLOW + " has started." + ChatColor.GRAY + " (" + getPlayers().size() + "/" + activeGame.getMaxPlayers() + ")");
 		if(activeGame != null) {
 			for(Player g : Bukkit.getOnlinePlayers()) {
 				Profile profile = Profile.getByUuid(g.getUniqueId());
@@ -189,7 +199,7 @@ public class GameHandler {
 			}
 		}
 		if(this.activeGame != null) {
-			this.cooldown.put(this.activeGame, System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(60L));
+			this.cooldown.put(this.activeGame, System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(300L));
 			this.activeGame.getWinners().clear();
 			this.activeGame = null; 
 			this.upcomingGame = null;
@@ -234,7 +244,7 @@ public class GameHandler {
 				case 2:
 				case 1:
 					for(Player player : Bukkit.getOnlinePlayers()) {
-						new FancyMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + upcomingGame.getLongName() + ChatColor.YELLOW + " will be starting in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(startTime) + ChatColor.YELLOW + "." + ChatColor.GRAY + " (Click to join)").tooltip(Arrays.asList(ChatColor.YELLOW + "Click to join " + ChatColor.GOLD + upcomingGame.getName() + ChatColor.YELLOW + ".")).command("/join").send(player);
+						new FancyMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + upcomingGame.getLongName() + ChatColor.YELLOW + " will begin in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(startTime) + ChatColor.YELLOW + "." + ChatColor.GRAY + " (Click to join)").tooltip(Arrays.asList(ChatColor.YELLOW + "Click to join " + ChatColor.GOLD + upcomingGame.getName() + ChatColor.YELLOW + ".")).command("/join").send(player);
 					}
 					break;
 				default:

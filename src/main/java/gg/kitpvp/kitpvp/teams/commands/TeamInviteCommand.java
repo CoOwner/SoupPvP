@@ -14,7 +14,7 @@ import java.util.UUID;
 
 public class TeamInviteCommand {
 
-    @Command(names = { "team invite", "t invite", "f invite", "faction invite", "fac invite" }, permission = "")
+    /*@Command(names = { "team invite", "t invite", "f invite", "faction invite", "fac invite" }, permission = "")
     public static void teamInvite(Player sender, @Param(name = "player") String targetString) {
     		
     	Profile profile = Profile.getByPlayer(sender);
@@ -76,5 +76,5 @@ public class TeamInviteCommand {
     	} else {
     		sender.sendMessage(ChatColor.RED + "You must be a team captain or above to invite players!");
     	}
-    }
+    }*/
 }

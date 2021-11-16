@@ -10,6 +10,7 @@ import org.bukkit.entity.Player;
 import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.match.gui.button.LoadoutDuelButton;
 import gg.kitpvp.kitpvp.match.loadouts.MatchLoadout;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.menu.Menu;
 
@@ -20,7 +21,7 @@ public class DuelMenu extends Menu {
 	
 	@Override
 	public String getTitle(Player player) {
-		return "Duel " + target.getName();
+		return CC.YELLOW + "Choose Duel Kit";
 	}
 
 	@Override

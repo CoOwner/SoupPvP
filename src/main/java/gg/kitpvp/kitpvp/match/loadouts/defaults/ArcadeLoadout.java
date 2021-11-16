@@ -17,7 +17,7 @@ public class ArcadeLoadout extends MatchLoadout {
 	public ArcadeLoadout() {
 		super(
 				"Arcade", 
-				Material.FIREWORK, 
+				Material.BLAZE_POWDER,
 				Armor.of(
 
 						new ItemBuilder().withMaterial(Material.DIAMOND_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 4).create(),

@@ -5,8 +5,9 @@ import gg.kitpvp.kitpvp.KitsPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.util.CC;
 
-	
+
 public class KothRunnable extends BukkitRunnable {
 
     private KitsPlugin plugin;
@@ -23,12 +24,16 @@ public class KothRunnable extends BukkitRunnable {
     			koth.getRandomKothParticipant();
     		}
     		if(koth.getAnnouncementTime().contains(koth.getContestingTime())) {
-    			Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[KOTH] " + ChatColor.WHITE + ChatColor.WHITE + "Someone" + ChatColor.YELLOW + " is contesting " + ChatColor.GOLD + koth.getKothName() + ChatColor.YELLOW + "." + ChatColor.RED + " (" + koth.getScoreboardTime() + ")");
+    			Bukkit.broadcastMessage(ChatColor.YELLOW + "[Event] " + ChatColor.DARK_GREEN + koth.getKothName() + ChatColor.YELLOW + " is being controlled by " + ChatColor.BLUE + "someone" + ChatColor.GOLD + ".");
     		}
     		if(System.currentTimeMillis() - koth.getContestingTime() >= koth.getLength()) {
     			if(koth.getContestingPlayer() == null && koth.getContestingTime() == 0L) return;
-    			Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[KOTH] " + ChatColor.WHITE + koth.getContestingPlayer().getName() + ChatColor.YELLOW + " has captured koth " + ChatColor.GOLD + koth.getKothName() + ChatColor.YELLOW + ".");
-    			Bukkit.broadcastMessage(ChatColor.GRAY + "This koth has been active for " + ChatColor.WHITE + koth.getStartTime() + ChatColor.GRAY + ".");
+//    			Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[KOTH] " + ChatColor.WHITE + koth.getContestingPlayer().getName() + ChatColor.YELLOW + " has captured koth " + ChatColor.GOLD + koth.getKothName() + ChatColor.YELLOW + ".");
+//    			Bukkit.broadcastMessage(ChatColor.GRAY + "This koth has been active for " + ChatColor.WHITE + koth.getStartTime() + ChatColor.GRAY + ".");
+
+    			Bukkit.broadcastMessage(ChatColor.BLUE + ChatColor.BOLD.toString() + " KOTH Captured");
+    			Bukkit.broadcastMessage(ChatColor.BLUE + " " + koth.getContestingPlayer().getName() + ChatColor.YELLOW + " has been controlled by " + koth.getContestingPlayer().getDisplayName() + ChatColor.YELLOW + '!');
+    			Bukkit.broadcastMessage(ChatColor.YELLOW + " They've received 1x " + ChatColor.BLUE + "KOTH Key" + CC.YELLOW + " and 500 credits.");
 
     			plugin.setActiveKoth(null);
     			this.cancel();

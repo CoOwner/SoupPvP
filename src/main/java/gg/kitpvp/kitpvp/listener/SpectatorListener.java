@@ -93,7 +93,7 @@ public class SpectatorListener implements Listener {
 			if(player.isOp()) return;
 			if(!KitsPlugin.getInstance().getConfig().getStringList("allowed-commands").contains(split[0].toLowerCase())) {
 				event.setCancelled(true);
-				player.sendMessage(ChatColor.RED + "You cannot execute commands while in spectator mode.");
+				player.sendMessage(ChatColor.RED + "You may not execute this command while spectating.");
 				return;
 			}
 		}

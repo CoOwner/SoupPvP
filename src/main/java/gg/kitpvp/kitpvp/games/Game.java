@@ -21,7 +21,9 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.PlayerUtils;
 
 import java.util.*;
@@ -139,14 +141,14 @@ public abstract class Game implements Listener {
 					case 3:
 					case 2:
 					case 1:
-						for(UUID uuid : winners) {
-							if(players.get(uuid) != null && players.get(uuid) != GamePlayerState.REMOVED) {
-								Player winner = Bukkit.getPlayer(uuid);
-								if(winner != null) {
-									winner.getWorld().spawn(winner.getLocation(), Firework.class);
-								}
-							}
-						}
+//						for(UUID uuid : winners) {
+//							if(players.get(uuid) != null && players.get(uuid) != GamePlayerState.REMOVED) {
+//								Player winner = Bukkit.getPlayer(uuid);
+//								if(winner != null) {
+//									winner.getWorld().spawn(winner.getLocation(), Firework.class);
+//								}
+//							}
+//						}
 						break;
 					default:
 						break;
@@ -220,7 +222,7 @@ public abstract class Game implements Listener {
     		for(UUID winner : winners) {
     			winners2.add((Bukkit.getPlayer(winner) == null ? SimpleOfflinePlayer.getByUuid(winner).getName() : Bukkit.getPlayer(winner).getDisplayName()) + ChatColor.YELLOW);
     		}
-    		Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + BukkitUtils.andJoin(winners2, false, ChatColor.YELLOW + ", ") + ChatColor.YELLOW + (winners.size() <= 1 ? " has" : " have") + " won the " + ChatColor.GOLD + getName() + ChatColor.YELLOW + " event and received " + ChatColor.GOLD + BukkitUtils.andJoin(getRewards(), false) + ChatColor.YELLOW + ".");
+    		Bukkit.broadcastMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + BukkitUtils.andJoin(winners2, false, ChatColor.YELLOW + ", ") + ChatColor.YELLOW + (winners.size() <= 1 ? " has" : " have") + " won the " + ChatColor.GOLD + getName() + ChatColor.YELLOW + " event and received " + ChatColor.GOLD + BukkitUtils.andJoin(getRewards(), false) + ChatColor.YELLOW + ".");
 			
     	}
     }

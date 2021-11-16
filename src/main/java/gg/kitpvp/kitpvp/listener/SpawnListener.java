@@ -21,16 +21,16 @@ import org.bukkit.inventory.CraftingInventory;
  */
 public class SpawnListener implements Listener {
 
-    @EventHandler
-    public void onEnderchestInteract(final PlayerInteractEvent e) {
-        final Player p = e.getPlayer();
-        if (e.getAction() == Action.RIGHT_CLICK_BLOCK && e.getClickedBlock().getType() == Material.ENDER_CHEST) {
-            if (!p.hasPermission("kitpvp.enderchest")) {
-                e.setCancelled(true);
-                p.sendMessage(CC_SOUP.translate("&cPurchase the enderchest perk via /shop."));
-            }
-        }
-    }
+//    @EventHandler
+//    public void onEnderchestInteract(final PlayerInteractEvent e) {
+//        final Player p = e.getPlayer();
+//        if (e.getAction() == Action.RIGHT_CLICK_BLOCK && e.getClickedBlock().getType() == Material.ENDER_CHEST) {
+//            if (!p.hasPermission("kitpvp.enderchest")) {
+//                e.setCancelled(true);
+//                p.sendMessage(CC_SOUP.translate("&cPurchase the enderchest perk via /shop."));
+//            }
+//        }
+//    }
 
     @EventHandler
     public void onInvClick(InventoryClickEvent e) {

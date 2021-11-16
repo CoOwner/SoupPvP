@@ -15,7 +15,7 @@ import rip.mine.spartan.command.Param;
 
 public class TeamDemoteCommand {
 
-    @Command(names = { "team demote", "t demote", "f demote", "faction demote", "fac demote" }, permission = "")
+    /*@Command(names = { "team demote", "t demote", "f demote", "faction demote", "fac demote" }, permission = "")
     public static void teamKick(Player sender, @Param(name = "player") String target) {
     	 
     	Profile profile = Profile.getByPlayer(sender);
@@ -69,5 +69,6 @@ public class TeamDemoteCommand {
          } else {
         	 sender.sendMessage(ChatColor.RED + "Only leaders can promote players!");
          }
-    }
+    }*/
+
 }

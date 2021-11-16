@@ -9,7 +9,7 @@ import rip.mine.spartan.command.Command;
 
 public class TeamLeaveCommand {
 
-	@Command(names = { "team leave", "t leave", "f leave", "faction leave", "fac leave" }, permission = "")
+	/*@Command(names = { "team leave", "t leave", "f leave", "faction leave", "fac leave" }, permission = "")
     public static void teamLeave(Player sender) {
 		Profile profile = Profile.getByPlayer(sender);
 		PlayerTeam faction = profile.getFaction();
@@ -31,6 +31,6 @@ public class TeamLeaveCommand {
         faction.sendMessage(ChatColor.GOLD + sender.getName() + ChatColor.YELLOW + " has left the team.");
         sender.sendMessage(ChatColor.GREEN + "Successfully left the team.");
 
-    }
+    }*/
 	
 }

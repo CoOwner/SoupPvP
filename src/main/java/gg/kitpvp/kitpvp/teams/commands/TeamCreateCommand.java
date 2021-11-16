@@ -16,7 +16,7 @@ import rip.mine.spartan.command.Param;
 
 public class TeamCreateCommand {
 	
-    public static final Pattern ALPHA_NUMERIC;
+    /*public static final Pattern ALPHA_NUMERIC;
     
     @Command(names = { "team create", "t create", "f create", "faction create", "fac create" }, permission = "")
     public static void teamCreate(Player sender, @Param(name = "team") String name) {
@@ -60,5 +60,5 @@ public class TeamCreateCommand {
     
     static {
         ALPHA_NUMERIC = Pattern.compile("[^a-zA-Z0-9]");
-    }
+    }*/
 }

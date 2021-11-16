@@ -99,7 +99,7 @@ public class KothListener implements Listener {
 	}
 	
 	@EventHandler
-	public void onQuit(EntityDeathEvent event) {
+	public void onDeath(EntityDeathEvent event) {
 		if(event.getEntity() instanceof Player) {
 			Player player = ((Player)event.getEntity());
 			Koth koth = KitsPlugin.getInstance().getActiveKoth();

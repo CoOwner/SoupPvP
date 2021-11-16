@@ -3,7 +3,9 @@ package gg.kitpvp.kitpvp.timers.cont;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
 import gg.kitpvp.kitpvp.timers.PlayerTimer;
+import gg.kitpvp.kitpvp.timers.Timer;
 import gg.kitpvp.kitpvp.util.CC_SOUP;
+import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -11,6 +13,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import rip.mine.pivot.util.TimeUtil;
 
 import java.util.concurrent.TimeUnit;
 
@@ -32,7 +35,7 @@ public class EnderpearlTimer implements Listener {
             }
             if (e.getAction() == Action.RIGHT_CLICK_AIR && p.getGameMode() != GameMode.CREATIVE) {
                 if (PlayerTimer.isOnCooldown("enderpearl", p)) {
-                    p.sendMessage(CC_SOUP.translate("&cYou can do this in another &l" + PlayerTimer.getCooldownForPlayerInt("enderpearl", p) + "s&c."));
+                    p.sendMessage(ChatColor.RED + "Your enderpearls are locked for" + ChatColor.BOLD + TimeUtil.niceTime(PlayerTimer.getCooldownForPlayerInt("enderpearl", p)) + ChatColor.RED + " seconds");
                     e.setCancelled(true);
                     return;
                 }

@@ -1,5 +1,6 @@
 package gg.kitpvp.kitpvp.match;
 
+import com.google.common.base.Strings;
 import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.arena.Arena;
 import gg.kitpvp.kitpvp.kit.Kit;
@@ -10,6 +11,7 @@ import gg.kitpvp.kitpvp.match.loadouts.MatchLoadout;
 import gg.kitpvp.kitpvp.profile.Profile;
 import gg.kitpvp.kitpvp.util.FaceUtil;
 import gg.kitpvp.kitpvp.util.UtilElo;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.PlayerUtils;
 
 import java.util.ArrayList;
@@ -224,7 +226,7 @@ public class Match {
         state = MatchState.FINISHED;
         endedAt = System.currentTimeMillis();
      
-        this.winnerName = winner == null ? "No one" : winner.getName();
+        this.winnerName = winner == null ? "No one" : winner.getDisplayName();
         String name = winner == null ? "No one" : winner.getDisplayName();
         final AtomicBoolean again = new AtomicBoolean(false);
 
@@ -238,12 +240,10 @@ public class Match {
         }
 
         if(again.get()) {
-        	messageAll(ChatColor.WHITE + name + ChatColor.YELLOW + " has " + ChatColor.GREEN + "won" + ChatColor.YELLOW + " the round, they need " + ChatColor.GOLD + (this.getMatchAmount() - wins.get(winner.getUniqueId())) + ChatColor.YELLOW + " more to win.");
+        	messageAll(ChatColor.GOLD + name + ChatColor.YELLOW + " has " + ChatColor.GREEN + "won" + ChatColor.YELLOW + " the round, they need " + ChatColor.WHITE + (this.getMatchAmount() - wins.get(winner.getUniqueId())) + ChatColor.YELLOW + " more to win.");
         } else {
-        	messageAll(ChatColor.WHITE + name + ChatColor.YELLOW + " has " + ChatColor.GREEN + "won" + ChatColor.YELLOW + " the match.");
+        	messageAll(ChatColor.GOLD + name + ChatColor.YELLOW + " has " + ChatColor.GREEN + "won" + ChatColor.YELLOW + " the match.");
         }
-        
-
 
         boolean newMatch = again.get();
 
@@ -292,7 +292,7 @@ public class Match {
 	            int[] newElos = UtilElo.getNewRankings(currentWinnerElo, currentLoserElo, true);
 	            String winnerElo = ChatColor.GREEN + winner.getName() + " " + newElos[0] + " (+" + (newElos[0] - currentWinnerElo) + ")";
 	            String loserElo = ChatColor.RED + loser.getName() + " " + newElos[1] + " (-" + (currentLoserElo - newElos[1]) + ")";
-	            updatedElo = ChatColor.YELLOW + "Updated Elo: " + winnerElo + " " + loserElo;
+	            updatedElo = ChatColor.YELLOW + "Elo Changes: " + winnerElo + " " + loserElo;
 	            
 	            
 	            winnerData.addRegularElo(getKitType().getName(), newElos[0]);
@@ -303,8 +303,12 @@ public class Match {
             loserData.save();
             
             if(!kitType.isSumo()) {
-	            FancyMessage msg = new FancyMessage(ChatColor.YELLOW + "Inventories: ");
+//                messageAll(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 53));
+//                messageAll("");
+	            FancyMessage msg = new FancyMessage(ChatColor.GOLD + "Post-Match Summary ");
+//                messageAll("");
 	            msg.then(ChatColor.GREEN + winnerName + ChatColor.YELLOW + ", ").tooltip(ChatColor.YELLOW + "Click to view " + ChatColor.GOLD + winnerName + ChatColor.YELLOW + " inventory").command("/viewmatchinv " + winnerName);
+//                messageAll("");
 	            msg.then(ChatColor.RED + loser.getName()).tooltip(ChatColor.YELLOW + "Click to view " + ChatColor.GOLD + loser.getName() + ChatColor.YELLOW + " inventory").command("/viewmatchinv " + loser.getName());
 	
 	            for(Player player : getPlayers()) {
@@ -329,9 +333,12 @@ public class Match {
             	}
             }
             if(this.spectators.size() > 0) {
-            //	messageAll(ChatColor.AQUA + "Spectators (" + this.spectators.size() + "): " + ChatColor.WHITE + players.toString().replace("[", "").replace("]", "").replace(", ", ChatColor.WHITE + ", "));
+            	messageAll(ChatColor.AQUA + "Spectators (" + this.spectators.size() + "): " + ChatColor.WHITE + players.toString().replace("[", "").replace("]", "").replace(", ", ChatColor.WHITE + ", "));
             }
-        //    messageAll(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 53));
+            if (isArcade()) {
+                messageAll(CC.GOLD + "Kit: " + CC.DARK_PURPLE + arcadeKit.getName());
+            }
+            messageAll(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 53));
             PostMatchData data = PostMatchData.fromPlayer(winner);
             data.setTotalHits(getTotalHits().get(winner.getUniqueId()) != null ? getTotalHits().get(winner.getUniqueId()) : 0);
         	data.setOpponent(loser.getUniqueId());
@@ -340,7 +347,7 @@ public class Match {
             for(UUID uuid : this.inventories.keySet()) {
             	KitsPlugin.getInstance().getMatchHandler().addInventory(uuid, this.inventories.get(uuid));
             }
-            KitsPlugin.getInstance().getMatchHandler().registerRematch(PlayerRematchInvite.createrRematchInvite(player1, player2, kitType));
+            KitsPlugin.getInstance().getMatchHandler().registerRematch(PlayerRematchInvite.createRematchInvite(player1, player2, kitType));
         }
         
     }

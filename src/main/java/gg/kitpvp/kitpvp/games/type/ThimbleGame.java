@@ -1,15 +1,18 @@
 package gg.kitpvp.kitpvp.games.type;
 
+import com.sk89q.worldedit.*;
+import com.sk89q.worldedit.blocks.BaseBlock;
+import com.sk89q.worldedit.bukkit.BukkitUtil;
+import com.sk89q.worldedit.bukkit.selections.CuboidSelection;
+import com.sk89q.worldedit.patterns.SingleBlockPattern;
+import com.sk89q.worldedit.regions.Region;
 import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.games.Game;
 import gg.kitpvp.kitpvp.games.GamePlayerState;
 import gg.kitpvp.kitpvp.games.GameState;
 import gg.kitpvp.kitpvp.scoreboard.constants.TimerSidebarProvider;
 import gg.kitpvp.kitpvp.util.SimpleOfflinePlayer;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.Material;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Firework;
@@ -20,7 +23,9 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.TimeUtils;
 
 import java.util.ArrayList;
@@ -53,7 +58,7 @@ public class ThimbleGame extends Game {
 		this.alreadyPlayed = new ArrayList<>();
 		this.clearInventory(true);
 		this.teleport(this.getLocation("Lobby"));
-		this.resetWater();
+//		this.resetWater();
 		Bukkit.getScheduler().runTaskLater(KitsPlugin.getInstance(), () -> {
 			
 			startRound();
@@ -67,33 +72,33 @@ public class ThimbleGame extends Game {
 	}
 	
 	public void resetPlatform() {
-		this.broadcast(ChatColor.RED + "Error! Cannot remove platform");
-//		World world = this.getLocation("Platform1").getWorld();
-//		CuboidSelection selection = new CuboidSelection(world, this.getLocation("Platform1"), this.getLocation("Platform2"));
-//		Region region = null;
-//		try {
-//			region = selection.getRegionSelector().getRegion();
-//		} catch (IncompleteRegionException e) {
-//			e.printStackTrace();
-//		}
-//	    	
-//		LocalWorld lw = BukkitUtil.getLocalWorld(world); //The world that the region is in
-//		EditSession editSession = WorldEdit.getInstance().getEditSessionFactory().getEditSession(lw, -1);
-//		SingleBlockPattern pattern = new SingleBlockPattern(new BaseBlock(0));
-//		try {
-//			editSession.setBlocks(region, pattern);
-//		} catch (MaxChangedBlocksException e) {
-//			e.printStackTrace();
-//		}
-//		System.out.print("HI THIS CRASHES");
-//		Bukkit.getScheduler().runTaskLater(KitsPlugin.getInstance(), () -> {
-//			if(this.state == GameState.ENDED || this.state == GameState.FINISHED) return;
-//			try {
-//			editSession.undo(editSession);
-//			} catch(Exception ex) {
-//				ex.printStackTrace();
-//			}
-//		}, 40L);
+//		this.broadcast(ChatColor.RED + "Error! Cannot remove platform");
+		World world = this.getLocation("Platform1").getWorld();
+		CuboidSelection selection = new CuboidSelection(world, this.getLocation("Platform1"), this.getLocation("Platform2"));
+		Region region = null;
+		try {
+			region = selection.getRegionSelector().getRegion();
+		} catch (IncompleteRegionException e) {
+			e.printStackTrace();
+		}
+
+		LocalWorld lw = BukkitUtil.getLocalWorld(world); //The world that the region is in
+		EditSession editSession = WorldEdit.getInstance().getEditSessionFactory().getEditSession(lw, -1);
+		SingleBlockPattern pattern = new SingleBlockPattern(new BaseBlock(9));
+		try {
+			editSession.setBlocks(region, pattern);
+		} catch (MaxChangedBlocksException e) {
+			e.printStackTrace();
+		}
+		System.out.print("Debug1");
+		Bukkit.getScheduler().runTaskLater(KitsPlugin.getInstance(), () -> {
+			if(this.state == GameState.ENDED || this.state == GameState.FINISHED) return;
+			try {
+			editSession.undo(editSession);
+			} catch(Exception ex) {
+				ex.printStackTrace();
+			}
+		}, 40L);
 	}
 
     public void checkRounds() {
@@ -130,7 +135,7 @@ public class ThimbleGame extends Game {
 				case 1:
 	
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
 					break;
 				default:
 					break;
@@ -148,7 +153,7 @@ public class ThimbleGame extends Game {
 	
 	public void startMatch() {
 		this.state = GameState.STARTED;
-		broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " has started.");
+		broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " has started.");
 		teleport(this.getLocation("Jump"), GamePlayerState.ALIVE);
 		clearInventory(false);
 		this.playSound(Sound.NOTE_PIANO, 1L, 20L);
@@ -156,7 +161,7 @@ public class ThimbleGame extends Game {
 		Bukkit.getScheduler().runTaskLater(KitsPlugin.getInstance(), () -> {
 			resetPlatform();
 		}, 100L);
-		this.resetWater();
+//		this.resetWater();
 	}
 	
 
@@ -167,7 +172,7 @@ public class ThimbleGame extends Game {
 		if(this.getPlayers(GamePlayerState.ALIVE).contains(uuid)) {
 			this.players.put(uuid, GamePlayerState.DEAD);
 			this.alreadyPlayed.add(uuid);
-			this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
+			this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
 			Player player = Bukkit.getPlayer(uuid);
 			this.eliminated(uuid);
 			if(player != null) {

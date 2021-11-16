@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.util.CC;
 
 public class MatchStartLoadingBar extends BukkitRunnable {
 
@@ -27,18 +28,33 @@ public class MatchStartLoadingBar extends BukkitRunnable {
 			} else {
 				this.cancel();
 			}
-			
+
 			if(countdown <= 0) {
 				match.playSound(true);
-	    		match.broadcast(ChatColor.YELLOW + "The match has started!");	
+	    		match.broadcast(ChatColor.GREEN + "GO!");
+				if (match.isArcade()) {
+					match.broadcast(CC.YELLOW + "You have been given " + CC.B_GREEN + match.getArcadeKit().getName() + CC.YELLOW + " to fight, kill or be killed.");
+				}
 				this.cancel();	
 				return;
 				
 			}
 
 			match.playSound(false);
-			match.broadcast(ChatColor.YELLOW + "The match starts in " + ChatColor.GOLD + countdown + ChatColor.YELLOW + " second(s)...");
-			countdown--;
+
+			if (countdown >= 5) {
+				match.broadcast(CC.D_RED + countdown + "...");
+			} else if (countdown >= 4)  {
+				match.broadcast(CC.RED + countdown + "...");
+			} else if (countdown >= 3) {
+				match.broadcast(CC.GOLD + countdown + "...");
+			} else if (countdown >= 2) {
+				match.broadcast(CC.YELLOW + countdown + "...");
+			} else if (countdown >= 1) {
+				match.broadcast(CC.BD_GREEN + countdown + "...");
+			}
+
+				countdown--;
 		} else {	
 			this.cancel();
 		}

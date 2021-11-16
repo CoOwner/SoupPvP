@@ -25,7 +25,7 @@ public class SettingCommands {
 		}
     }
     
-    @Command(names = {"preset"}, permission = "")
+    /*@Command(names = {"preset"}, permission = "")
     public static void preset(Player player) {
     	Profile profile = Profile.getByUuid(player.getUniqueId());
 		if(profile.getPreset() == ScoreboardPreset.ORIGINAL) {
@@ -33,7 +33,7 @@ public class SettingCommands {
 		} else {
 			profile.setPreset(ScoreboardPreset.ORIGINAL);
 		}
-    }
+    }*/
     
     
     @Command(names = {"togglespecs"}, permission = "")
@@ -46,8 +46,5 @@ public class SettingCommands {
 			player.sendMessage(ChatColor.GREEN + "Players are now able to spectate your match.");
 		}
     }
-    
-    
-    
     
 }

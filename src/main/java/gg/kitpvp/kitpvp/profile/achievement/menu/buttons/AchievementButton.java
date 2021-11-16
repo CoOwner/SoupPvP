@@ -34,7 +34,7 @@ public class AchievementButton extends Button {
         data.add("");
         if(profile.getAchievementByType(achievement) != null) {
         	Date date = new Date(profile.getAchievementByType(achievement).getCreatedAt());
-        	data.add(ChatColor.GREEN + "Unlocked on " + ChatColor.BOLD + TimeUtils.formatIntoCalendarString(date));
+        	data.add(ChatColor.GREEN + "Unlocked At " + ChatColor.BOLD + TimeUtils.formatIntoCalendarString(date));
         } else {
         	data.add(ChatColor.RED + "You have not unlocked this achievement.");
         }
@@ -47,7 +47,7 @@ public class AchievementButton extends Button {
     @Override
     public Material getMaterial(Player player) {
     	Profile profile = Profile.getByUuid(player.getUniqueId());
-    	return (profile.getAchievementByType(achievement) != null ? Material.DIAMOND : Material.COAL);
+    	return (profile.getAchievementByType(achievement) != null ? Material.DIAMOND : Material.EMERALD);
     }
 
     @Override

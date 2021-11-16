@@ -14,7 +14,7 @@ import gg.kitpvp.kitpvp.util.SimpleOfflinePlayer;
 public class TeamInvitesCommand {
 
 	
-	@Command(names = { "team invites", "t invites", "f invites", "faction invites", "fac invites" }, permission = "")
+	/*@Command(names = { "team invites", "t invites", "f invites", "faction invites", "fac invites" }, permission = "")
     public static void teamInvites(Player sender) {
 		StringBuilder yourInvites = new StringBuilder();
 		HashSet<PlayerTeam> factionsInvitedTo = new HashSet<>();
@@ -53,5 +53,5 @@ public class TeamInvitesCommand {
                 sender.sendMessage(ChatColor.YELLOW + "Invited to your Team: " + invitedToYourTeam.toString());
             }
         }
-	}
+	}*/
 }

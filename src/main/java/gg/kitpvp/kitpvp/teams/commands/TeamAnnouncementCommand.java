@@ -11,7 +11,7 @@ import rip.mine.spartan.command.Param;
 
 public class TeamAnnouncementCommand {
 
-    @Command(names = { "team announcement", "t announcement", "f announcement", "faction announcement", "fac announcement",
+    /*@Command(names = { "team announcement", "t announcement", "f announcement", "faction announcement", "fac announcement",
     		 "team desc", "t desc", "f desc", "faction desc", "fac desc",
     		 "team description", "t description", "f description", "faction description", "fac description"}, permission = "")
     public static void teamAnnouncement(Player sender, @Param(wildcard = true, name = "message") String message) {
@@ -38,5 +38,5 @@ public class TeamAnnouncementCommand {
     		sender.sendMessage(ChatColor.RED + "You must be a Captain or above to set announcements!");
          
     	}
-    }
+    }*/
 }

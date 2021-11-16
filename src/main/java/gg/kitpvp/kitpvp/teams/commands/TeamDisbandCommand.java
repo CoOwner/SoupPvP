@@ -17,7 +17,7 @@ import rip.mine.spartan.command.Command;
 
 public class TeamDisbandCommand {
 	
-    public static final Pattern ALPHA_NUMERIC;
+    /*public static final Pattern ALPHA_NUMERIC;
     
     @Command(names = { "team disband", "t disband", "f disband", "faction disband", "fac disband" }, permission = "")
     public static void teamdisband(Player sender) {
@@ -56,5 +56,5 @@ public class TeamDisbandCommand {
     
     static {
         ALPHA_NUMERIC = Pattern.compile("[^a-zA-Z0-9]");
-    }
+    }*/
 }

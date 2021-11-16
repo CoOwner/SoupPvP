@@ -33,6 +33,7 @@ import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.projectiles.ProjectileSource;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.util.CC;
@@ -83,7 +84,7 @@ public class PVPListener implements Listener {
             if (source instanceof Player) {
                 Player shooter = (Player) source;
                 if(Timer.hasTimer(shooter, "Enderpearl")) {
-                	shooter.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + TimeUtil.niceTime(Timer.getRemaining(shooter.getUniqueId(), "Enderpearl"), true) + ChatColor.RED + " before using this again!");
+                	shooter.sendMessage(ChatColor.RED + "Your enderpearls are locked for" + ChatColor.BOLD + TimeUtil.niceTime(Timer.getRemaining(shooter.getUniqueId(), "Enderpearl"), true) + ChatColor.RED + " seconds");
                 	event.setCancelled(true);
                 	shooter.updateInventory();
                 	return;
@@ -92,13 +93,13 @@ public class PVPListener implements Listener {
             }
         }
     }
-    
+
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
     public void onPlayerTeleport(PlayerTeleportEvent event) {
         if (event.getCause() == PlayerTeleportEvent.TeleportCause.ENDER_PEARL) {
             if (Tag.SPAWN.isTagged(event.getTo()) && !Tag.SPAWN.isTagged(event.getFrom())) {
                 Player player = event.getPlayer();
-                player.sendMessage(ChatColor.RED + "You cannot enderpearl into spawn, used enderpearl has been refunded.");
+                player.sendMessage(ChatColor.RED.toString() + ChatColor.BOLD + "Invalid Pearl! " + ChatColor.YELLOW + "You cannot Enderpearl into spawn!");
                 player.getInventory().addItem(new ItemStack(Material.ENDER_PEARL, 1));
                 player.updateInventory();
                 event.setCancelled(true);
@@ -117,6 +118,7 @@ public class PVPListener implements Listener {
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player dead = event.getEntity();
         Player killer = dead.getKiller();
+
 
         event.setDeathMessage(null);
         dead.setVelocity(new Vector(0, 0, 0));
@@ -234,7 +236,7 @@ public class PVPListener implements Listener {
 
                     for (Player player2 : Bukkit.getOnlinePlayers()) {
                         if (player2.hasPermission(PivotConstants.STAFF_PERMISSION)) {
-                            player2.sendMessage(CC.B_RED + "Boosting! " + dead.getDisplayName() + ' ' + CC.YELLOW + "is potentially boosting, the player has died to " + killer.getDisplayName() + " and they're on the same IP Address.");
+                            player2.sendMessage(CC.B_RED + "Boosting! " + dead.getDisplayName() + ' ' + CC.YELLOW + "is potentially boosting, the player has died to " + killer.getDisplayName() + CC.YELLOW + " and they're on the same IP Address.");
                             player2.sendMessage(CC.I_GRAY + "Do not rely on these, still watch the players to get more context.");
                         }
                     }
@@ -244,6 +246,7 @@ public class PVPListener implements Listener {
                 this.killDatas.putIfAbsent(killer.getUniqueId(), Lists.newArrayList());
 
                 List<DeathData> deathDatas = this.killDatas.get(killer.getUniqueId());
+
 
                 DeathData deathData = deathDatas.stream()
                         .filter(data -> data.uuid.equals(dead.getUniqueId()))
@@ -259,6 +262,14 @@ public class PVPListener implements Listener {
                             System.out.println("Skipped kill! player:" + dead.getName()
                                     + ", killer:" + killer.getName()
                                     + ", time:" + DurationFormatUtils.formatDurationWords(deathData.lastDeath - System.currentTimeMillis(), true, true));
+
+                            for (Player player2 : Bukkit.getOnlinePlayers()) {
+                                if (player2.hasPermission(PivotConstants.STAFF_PERMISSION)) {
+                                    player2.sendMessage(CC.B_RED + "Boosting! " + dead.getDisplayName() + ' ' + CC.YELLOW + "is potentially boosting, the player has died to " + killer.getDisplayName() + CC.YELLOW + deathData.count + " times.");
+                                    player2.sendMessage(CC.I_GRAY + "Do not rely on these, still watch the players to get more context.");
+                                }
+                            }
+
                             return;
                         }
 
@@ -273,11 +284,11 @@ public class PVPListener implements Listener {
 
                 Profile profile = Profile.getByUuid(killer.getUniqueId());
 
-                if (pd.getStats().get(StatSlot.CURRENT_STREAK) >= 5)
+                if (pd.getStats().get(StatSlot.CURRENT_STREAK) >= 15)
                     Bukkit.broadcastMessage(CC_SOUP.translate(killer.getDisplayName() + " &ehas ended " + dead.getDisplayName() + "&e's killstreak of &d" + (int) pd.getStats().get(StatSlot.CURRENT_STREAK) + ChatColor.YELLOW + '!'));
 
 
-                dead.sendMessage(ChatColor.YELLOW + "You have been killed by " + killer.getDisplayName() + ChatColor.YELLOW + " using kit " + ChatColor.GOLD + (profile.getSelectedKit() == null ? "None" : profile.getSelectedKit().getName()) + ChatColor.GOLD + ".");
+//                dead.sendMessage(ChatColor.YELLOW + "You have been killed by " + killer.getDisplayName() + ChatColor.YELLOW + " using kit " + ChatColor.GOLD + (profile.getSelectedKit() == null ? "None" : profile.getSelectedKit().getName()) + ChatColor.GOLD + ".");
             }
 
             pd.getStats().set(StatSlot.CURRENT_STREAK, 0);
@@ -300,23 +311,54 @@ public class PVPListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onPlayerDropItemEvent(PlayerDropItemEvent event) {
-        Material type = event.getItemDrop().getItemStack().getType();
-       if (type == Material.MUSHROOM_SOUP || type == Material.BOWL || type == Material.GLASS_BOTTLE) {
-            event.getItemDrop().remove();
+    public void onPlayerDropItemEvent(PlayerDropItemEvent e) {
+        Material type = e.getItemDrop().getItemStack().getType();
+        if (type == Material.BOWL || type == Material.GLASS_BOTTLE) {
+//            e.getItemDrop().remove();
+            new BukkitRunnable() {
+                @Override
+                public void run() {
+                    for (int i = 0; i < 4; ++i) {
+                        e.getItemDrop().remove();
+                    }
+                }
+//            }.runTaskLater(KitsPlugin.getInstance(), 2L);
+            }.runTaskLater(KitsPlugin.getInstance(), 2L);
+        } else if (type == Material.MUSHROOM_SOUP) {
+            new BukkitRunnable() {
+                @Override
+                public void run() {
+                    for (int i = 0; i < 4; ++i) {
+                        e.getItemDrop().remove();
+                    }
+                }
+            }.runTaskLater(KitsPlugin.getInstance(), 250L);
+        } else if(type.name().endsWith("_HELMET") || type.name().endsWith("_CHESTPLATE") || type.name().endsWith("_LEGGINGS") || type.name().endsWith("_BOOTS")) {
+            e.getItemDrop().remove();
         } else {
-            event.setCancelled(true);
+            e.setCancelled(true);
         }
     }
 
 
     @EventHandler
-    public void onItemPickup(PlayerPickupItemEvent event) {
-    	Material type = event.getItem().getItemStack().getType();
+    public void onItemPickup(PlayerPickupItemEvent e) {
+        Material type = e.getItem().getItemStack().getType();
+        Profile pd = Profile.getByPlayer(e.getPlayer());
 
-    	if (type != Material.MUSHROOM_SOUP) {
-    		event.setCancelled(true);
-    	}
+        if (pd.getSelectedKit() != null && (pd.getSelectedKit().getName().equalsIgnoreCase("Barbarian") || pd.getSelectedKit().getName().equalsIgnoreCase("Tank"))) {
+            if (type != Material.MUSHROOM_SOUP) {
+                e.setCancelled(true);
+            }
+        }
+
+        if (type == Material.MUSHROOM_SOUP
+                || type.name().endsWith("_HELMET")
+                || type.name().endsWith("_BOOTS")) {
+            return;
+        }
+
+        e.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -405,11 +447,11 @@ public class PVPListener implements Listener {
             
             if (pd.isSpawnProt()) {
 
-                damager.sendMessage(ChatColor.WHITE + player.getDisplayName() + ChatColor.RED + " has spawn protection!");
+                damager.sendMessage(ChatColor.WHITE + player.getDisplayName() + ChatColor.RED + " is inside of spawn and has protection!");
                 event.setCancelled(true);
                 return;
             } else if (damagerData.isSpawnProt()) {
-            	  damager.sendMessage(ChatColor.RED + "You have spawn protection!");
+//            	  damager.sendMessage(ChatColor.RED + "You have spawn protection!");
                   event.setCancelled(true);
             }
 
@@ -436,7 +478,7 @@ public class PVPListener implements Listener {
 
                     if (shooterData.isSpawnProt()) {
                         shooterData.setSpawnProt(false);
-                        shooter.sendMessage(ChatColor.GRAY + "You no longer have spawn protection.");
+                        shooter.sendMessage(ChatColor.YELLOW + "Your safety has been removed");
                     }
                 }
             }

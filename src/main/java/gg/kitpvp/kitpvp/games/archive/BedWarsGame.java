@@ -26,7 +26,9 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.TimeUtils;
 
 import java.util.ArrayList;
@@ -157,7 +159,7 @@ public class BedWarsGame extends Game {
 				case 1:
 	
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
 					break;
 				default:
 					break;
@@ -175,7 +177,7 @@ public class BedWarsGame extends Game {
 	
 	public void startMatch() {
 		this.state = GameState.STARTED;
-		broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " has started.");
+		broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " has started.");
 		teleport(this.getLocation("Jump"), GamePlayerState.ALIVE);
 		clearInventory(false);
 		this.playSound(Sound.NOTE_PIANO, 1L, 20L);
@@ -194,7 +196,7 @@ public class BedWarsGame extends Game {
 		if(this.getPlayers(GamePlayerState.ALIVE).contains(uuid)) {
 			this.players.put(uuid, GamePlayerState.DEAD);
 			this.alreadyPlayed.add(uuid);
-			this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
+			this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
 			Player player = Bukkit.getPlayer(uuid);
 			this.eliminated(uuid);
 			if(player != null) {

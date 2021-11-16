@@ -10,6 +10,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import rip.mine.pivot.PivotConstants;
+import rip.mine.pivot.util.CC;
 
 public class ProfileAchievementListeners implements Listener {
 
@@ -24,12 +26,11 @@ public class ProfileAchievementListeners implements Listener {
 	}
 	
 	public void addAchievement(Player player, Profile profile, ProfileAchievementType type) {
-		player.sendMessage(" ");
-		player.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "ACHIEVEMENT COMPLATE!");
-		player.sendMessage(ChatColor.GRAY + type.getDescription());
-		player.sendMessage("");
-		player.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD.toString() + "REWARD " + ChatColor.WHITE + type.getRewardAmount() + " " + type.getReward().getName());
-		player.sendMessage(" ");
+		player.sendMessage(CC.GRAY + PivotConstants.CHAT_BAR_SMALL);
+		player.sendMessage(CC.B_GOLD + "Achievement Complete! " + CC.GRAY + "(/achievements)");
+		player.sendMessage(CC.D_GREEN + "✔ " + CC.GREEN + type.getDescription());
+		player.sendMessage(CC.YELLOW + "Reward: " + ChatColor.WHITE + type.getRewardAmount() + " " + type.getReward().getName());
+		player.sendMessage(CC.GRAY + PivotConstants.CHAT_BAR_SMALL);
 		profile.addAchievement(new ProfileAchievement(type));
 		if(type.getReward() == RewardType.MONEY) {
 			profile.setCoins(profile.getCoins() + type.getRewardAmount());

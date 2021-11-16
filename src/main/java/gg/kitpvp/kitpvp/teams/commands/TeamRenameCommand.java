@@ -14,7 +14,7 @@ import rip.mine.spartan.command.Param;
 
 public class TeamRenameCommand {
 	
-    public static final Pattern ALPHA_NUMERIC;
+    /*public static final Pattern ALPHA_NUMERIC;
     
     @Command(names = { "team rename", "t rename", "f rename", "faction rename", "fac rename" }, permission = "")
     public static void teamCreate(Player sender, @Param(name = "newName") String name) {
@@ -55,5 +55,5 @@ public class TeamRenameCommand {
     
     static {
         ALPHA_NUMERIC = Pattern.compile("[^a-zA-Z0-9]");
-    }
+    }*/
 }

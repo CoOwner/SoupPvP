@@ -28,7 +28,7 @@ public class ComboLoadout extends MatchLoadout {
 				new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.INCREASE_DAMAGE, Integer.MAX_VALUE, 0), new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0)},
 				40, 
 				true, 
-				false, 
+				true,
 				false,
 				false, 
 				-1, 

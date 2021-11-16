@@ -11,6 +11,7 @@ import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.match.loadouts.MatchLoadout;
 import gg.kitpvp.kitpvp.match.loadouts.gui.button.LoadoutRankedButton;
 import gg.kitpvp.kitpvp.profile.Profile;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.menu.Menu;
 import rip.mine.spartan.util.Callback;
@@ -27,7 +28,7 @@ public class RankedLoadoutSelectionMenu extends Menu {
 
     @Override
     public String getTitle(Player player) {
-        return "Ranked Queue";
+        return CC.B_BLUE + "Join Ranked Queue...";
     }
 
     @Override

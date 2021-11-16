@@ -15,7 +15,7 @@ import rip.mine.spartan.command.Param;
 
 public class TeamKickCommand {
 
-    @Command(names = { "team kick", "t kick", "f kick", "faction kick", "fac kick" }, permission = "")
+    /*@Command(names = { "team kick", "t kick", "f kick", "faction kick", "fac kick" }, permission = "")
     public static void teamKick(Player sender, @Param(name = "player") String target) {
     	 
     	Profile profile = Profile.getByPlayer(sender);
@@ -67,5 +67,5 @@ public class TeamKickCommand {
 	         faction.getMembers().remove(uuid);
 	         faction.sendMessage(ChatColor.GOLD + sender.getName() + ChatColor.YELLOW + " has kicked " + ChatColor.RED + name + ChatColor.YELLOW + " from the team.");
          }
-    }
+    }*/
 }

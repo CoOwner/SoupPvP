@@ -4,6 +4,8 @@ import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.profile.Profile;
 import gg.kitpvp.kitpvp.profile.ProfileHandler;
 import gg.kitpvp.kitpvp.spectator.SpectatorHandler;
+import gg.kitpvp.kitpvp.timers.PlayerTimer;
+import gg.kitpvp.kitpvp.util.CC_SOUP;
 import rip.mine.spartan.command.Command;
 
 import org.bukkit.ChatColor;
@@ -29,9 +31,14 @@ public class SpawnCommand {
     	}
     	
     	if(profile.hasCombatLogged()) {
-    		 sender.sendMessage(ChatColor.RED + "You cannot teleport while combat tagged!");
+    		 sender.sendMessage(ChatColor.RED + "You can not warp while in combat.");
     		 return;
     	}
+
+		if(PlayerTimer.isOnCooldown("enderpearl", sender)) {
+			sender.sendMessage(CC_SOUP.translate("&cYou can not warp while under enderpearl cooldown."));
+			return;
+		}
     	 
     	if(profile.isSpawnProt() || profile.isDuelMode() && !profile.isInMatch()) {
     		sender.teleport(ph.getSpawnLocation());

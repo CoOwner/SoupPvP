@@ -1,5 +1,6 @@
 package gg.kitpvp.kitpvp.killstreak.impl;
 
+import gg.kitpvp.kitpvp.killstreak.KillStreak;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -8,7 +9,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
-import gg.kitpvp.kitpvp.killstreak.KillStreak;
 import rip.mine.spartan.util.ItemBuilder;
 
 public class FullRepairKillStreak extends KillStreak implements Listener {
@@ -55,7 +55,7 @@ public class FullRepairKillStreak extends KillStreak implements Listener {
 
     @Override
     public String getDisplayMessage() {
-        return "Full Repair";
+        return "Full Repair I";
     }
 
     @Override

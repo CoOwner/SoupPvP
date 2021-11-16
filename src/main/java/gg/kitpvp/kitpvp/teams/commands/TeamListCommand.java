@@ -21,7 +21,7 @@ import rip.mine.spartan.command.Param;
 
 public class TeamListCommand {
 
-	@Command(names = { "team list", "t list", "f list", "faction list", "fac list" }, permission = "")
+	/*@Command(names = { "team list", "t list", "f list", "faction list", "fac list" }, permission = "")
 	public static void teamList(Player sender, @Param(name = "page", defaultValue = "1") int page) {
 		if (page < 1) {
 			sender.sendMessage(ChatColor.RED + "You cannot view a page less than 1");
@@ -83,5 +83,5 @@ public class TeamListCommand {
             sortedHashMap.put(entry.getKey(), entry.getValue());
         }
         return sortedHashMap;
-    }
+    }*/
 }

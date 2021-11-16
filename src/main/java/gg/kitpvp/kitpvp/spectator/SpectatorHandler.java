@@ -13,6 +13,7 @@ import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.spartan.util.PlayerUtils;
 
 import java.util.Arrays;
@@ -114,7 +115,7 @@ public class SpectatorHandler {
 					plugin.getProfileHandler().respawn(player);
 				}
 				if(match.getState() != MatchState.FINISHED) {
-					if(!player.hasPermission("core.staff")) {
+					if(!player.hasPermission(PivotConstants.STAFF_PERMISSION)) {
 						match.broadcast(ChatColor.GOLD + player.getName() + ChatColor.YELLOW + " is no longer spectating.");
 					}
 				}
@@ -232,11 +233,11 @@ public class SpectatorHandler {
 //				}
 //			}
 			match.getSpectators().add(uuid);
-			if(!player.hasPermission("core.staff")) {
+			if(!player.hasPermission(PivotConstants.STAFF_PERMISSION)) {
 				match.broadcast(ChatColor.GOLD + player.getName() + ChatColor.YELLOW + " is now spectating.");
 			}
 			player.teleport(target);
-			player.sendMessage(ChatColor.YELLOW + "You are now" + (player.hasPermission("core.staff") ? ChatColor.ITALIC + " silently" : "")+ ChatColor.YELLOW + " spectating " + ChatColor.GOLD.toString() + match.getPlayers()[0].getName() + " vs " + match.getPlayers()[1].getName() + ChatColor.YELLOW + " match.");
+			player.sendMessage(ChatColor.YELLOW + "You are now" + (player.hasPermission(PivotConstants.STAFF_PERMISSION) ? ChatColor.ITALIC + " silently" : "")+ ChatColor.YELLOW + " spectating " + ChatColor.GOLD.toString() + match.getPlayers()[0].getName() + " vs " + match.getPlayers()[1].getName() + ChatColor.YELLOW + " match.");
 			PlayerUtils.resetInventory(player, GameMode.CREATIVE);
 			plugin.getProfileHandler().addSpectatorItems(player);
 			player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 0));

@@ -16,6 +16,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.craftbukkit.libs.joptsimple.internal.Strings;
 import org.bukkit.entity.Player;
 import rip.mine.spartan.command.Command;
+import rip.mine.spartan.command.Flag;
 import rip.mine.spartan.command.Param;
 
 import java.util.Map;
@@ -56,15 +57,13 @@ public class StatsCommand {
 
     }
 
-    @Command(names = { "stats top", "leaderboards", "lb", "statstop", "toplb" }, permission = "")
-    public static void statsTopGeneric(Player sender) {
-        new LeaderboardsMenu().openMenu(sender);
-    }
-
     @Command(names = { "stats top", "leaderboards", "lb", "statstop", "toplb" } , permission = "")
-    public static void statsTop(Player sender, @Param(name = "stat") StatSlot val) {
+    public static void statsTop(Player sender, @Param(name = "stat") StatSlot val, @Flag(value = "g") boolean menu) {
     	Map.Entry<UUID, Double>[] top = Leaderboards.retrieve(val);
-    	
+
+    	if (menu) {
+            new LeaderboardsMenu().openMenu(sender);
+        }
     	sender.sendMessage(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat('-', 51));
     	sender.sendMessage(ChatColor.GOLD + "Leaderboards of " + ChatColor.BOLD + val.getFriendlyName() + ChatColor.GOLD + ".");
         for (int i = 0; i < Math.min(10, top.length); i++) {

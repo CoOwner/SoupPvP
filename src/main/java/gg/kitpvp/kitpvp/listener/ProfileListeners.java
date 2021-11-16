@@ -27,8 +27,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.scheduler.BukkitRunnable;
 
-public class
-ProfileListeners implements Listener {
+public class ProfileListeners implements Listener {
 
     public ProfileListeners() {
         PluginManager pluginManager = Bukkit.getPluginManager();

@@ -16,7 +16,7 @@ public class PlayerRematchInvite {
     @Getter private MatchLoadout kitType;
     @Getter private long sent;
     
-    public static PlayerRematchInvite createrRematchInvite(UUID sender, UUID target, MatchLoadout detailedKitType) {
+    public static PlayerRematchInvite createRematchInvite(UUID sender, UUID target, MatchLoadout detailedKitType) {
     	
         if (detailedKitType == null) {
             detailedKitType = KitsPlugin.getInstance().getMatchHandler().getMatchLoadouts().get(0);

@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 public class KothCommands {
 
 	@Command(names = "koth start", permission = "op")
-	public static void start(Player sender, @Param(name = "name") String name, @Param(name = "time") int time) {
+	public static void start(Player sender, @Param(name = "name") String name, @Param(name = "time (in seconds)", wildcard = true) int time) {
 		Koth koth = KitsPlugin.getInstance().getActiveKoth();
 		if(koth != null) {
 			sender.sendMessage(ChatColor.RED + "There is already an ongoing koth!");

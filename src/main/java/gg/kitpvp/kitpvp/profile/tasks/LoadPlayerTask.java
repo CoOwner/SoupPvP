@@ -39,7 +39,7 @@ public class LoadPlayerTask implements Runnable {
        
         	if(match.isRanked()) {
         		if(!profile.getRegularElo().containsKey(match.getName())) {
-        			profile.getRegularElo().put(match.getName(), 1000);
+        			profile.getRegularElo().put(match.getName(), 1500);
         		}
         	}
         	

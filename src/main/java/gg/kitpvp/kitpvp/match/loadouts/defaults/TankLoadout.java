@@ -17,7 +17,7 @@ public class TankLoadout extends MatchLoadout {
 	public TankLoadout() {
 		super(
 				"Tank", 
-				Material.GOLDEN_APPLE,
+				Material.DIAMOND_CHESTPLATE,
 				Armor.of(
 
 						new ItemBuilder().withMaterial(Material.DIAMOND_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 4).create(),

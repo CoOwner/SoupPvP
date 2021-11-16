@@ -6,7 +6,7 @@ import rip.mine.spartan.command.Command;
 
 public class LeaderboardsCommand {
 
-    @Command(names = {"leaderboard", "leaderboards", "lb",  "lbs", "statstop", "top10"}, permission = "")
+    @Command(names = {"newlb"}, permission = "")
     public static void lb(Player player) {
         new LeaderboardCategories().openMenu(player);
     }

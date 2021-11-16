@@ -3,6 +3,8 @@ package gg.kitpvp.kitpvp.games.commands;
 import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.games.GameHandler;
 import gg.kitpvp.kitpvp.games.GameState;
+import rip.mine.pivot.PivotConstants;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.command.Command;
 
 import java.util.UUID;
@@ -21,11 +23,11 @@ public class GameStopCommand {
     			sender.sendMessage(ChatColor.RED + "The event is already ending!");
     			return;
     		}
-    		Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + gh.getActiveGame().getName() + ChatColor.YELLOW + " was forcefully ended.");
+    		Bukkit.broadcastMessage(CC.BD_RED + gh.getActiveGame().getName() + " was forcibly stopped by an admin.");
        
     		gh.getActiveGame().finish();
     	} else if(gh.getUpcomingGame() != null) {
-    		Bukkit.broadcastMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + gh.getUpcomingGame().getName() + ChatColor.YELLOW + " was forcefully ended.");
+			Bukkit.broadcastMessage(CC.BD_RED + gh.getActiveGame().getName() + " was forcibly stopped by an admin.");
         
          	if(gh.getPlayers() != null && !gh.getPlayers().isEmpty()) {
 	         	

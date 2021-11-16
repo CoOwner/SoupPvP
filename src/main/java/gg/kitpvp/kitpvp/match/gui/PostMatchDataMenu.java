@@ -5,6 +5,7 @@ import gg.kitpvp.kitpvp.match.gui.button.PostMatchDataHealthButton;
 import gg.kitpvp.kitpvp.match.gui.button.PostMatchDataItemButton;
 import gg.kitpvp.kitpvp.match.gui.button.PostMatchDataOpponentButton;
 import gg.kitpvp.kitpvp.util.ItemBuilder;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.menu.Menu;
 
@@ -25,7 +26,7 @@ public class PostMatchDataMenu extends Menu {
     private PostMatchData postMatchData;
 
     public String getTitle(Player player) {
-        return "Inventory of " + playerName;
+        return playerName + CC.YELLOW + "'s inventory";
     }
 
     public Map<Integer, Button> getButtons(Player player) {

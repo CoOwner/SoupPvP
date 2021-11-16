@@ -10,6 +10,10 @@ import gg.kitpvp.kitpvp.profile.Profile;
 import gg.kitpvp.kitpvp.util.TtlHashMap;
 import lombok.Getter;
 import mkremins.fanciful.FancyMessage;
+import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.HoverEvent;
+import net.md_5.bungee.api.chat.TextComponent;
 import org.bson.types.ObjectId;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -28,7 +32,7 @@ import java.util.stream.Collectors;
 
 public class MatchHandler {
 	 public static final int INVITE_TIMEOUT = 30;
-	 public static final int REMATCH_TIMEOUT = 15;
+	 public static final int REMATCH_TIMEOUT = 25;
 
     @Getter private Set<Match> matches = new HashSet<>();
     @Getter private List<MatchLoadout> matchLoadouts = new ArrayList<>();
@@ -75,14 +79,14 @@ public class MatchHandler {
                      if (!invite.isValid()) {
                     	 playerRematchIterator.remove();
                     	 if(player1 != null) {
-                    	 if(player1.getInventory().contains(Rematch.REMATCH_ITEM)) {
-                    		 player1.getInventory().remove(Rematch.REMATCH_ITEM);
+                    	 if(player1.getInventory().contains(Rematch.REQUEST_REMATCH_ITEM)) {
+                    		 player1.getInventory().remove(Rematch.REQUEST_REMATCH_ITEM);
                     	 }
                     	 }
                     	 
                     	 if(player2 != null) {
-                    	 if(player2.getInventory().contains(Rematch.REMATCH_ITEM)) {
-                    		 player2.getInventory().remove(Rematch.REMATCH_ITEM);
+                    	 if(player2.getInventory().contains(Rematch.REQUEST_REMATCH_ITEM)) {
+                    		 player2.getInventory().remove(Rematch.REQUEST_REMATCH_ITEM);
                     	 }
                     	 }
                      }
@@ -164,7 +168,7 @@ public class MatchHandler {
 
         if (hasPlayerInvite(clicker.getUniqueId(), clicked.getUniqueId(), matchLoadout)) {
             PlayerMatchInvite pending = getPlayerInvite(clicker.getUniqueId(), clicked.getUniqueId());
-            clicker.sendMessage(ChatColor.YELLOW + "You have already requested " + ChatColor.GOLD + Bukkit.getPlayer(pending.getTarget()).getName() + ChatColor.YELLOW + " to a " + ChatColor.GOLD + matchLoadout.getName() + ChatColor.YELLOW + " duel.");
+            clicker.sendMessage(ChatColor.YELLOW + "You sent a " + ChatColor.LIGHT_PURPLE + Bukkit.getPlayer(pending.getTarget()).getName() + ChatColor.YELLOW + " duel request to " + ChatColor.LIGHT_PURPLE + matchLoadout.getName() + ChatColor.YELLOW + " duel.");
 
             return;
         }
@@ -186,7 +190,7 @@ public class MatchHandler {
             }
         }
 
-        clicker.sendMessage(ChatColor.RED + "You have no match invites!");
+        clicker.sendMessage(ChatColor.RED + "You have no duel invites!");
 
     }
 
@@ -273,7 +277,7 @@ public class MatchHandler {
                 pd.updateVisuals();
                 clicker.updateInventory();
                 pd.setQueueTime(0L);
-                clicker.sendMessage(ChatColor.YELLOW + "You are no longer in the " + ChatColor.GOLD + "Quick Queue" + ChatColor.YELLOW + "queue.");
+                clicker.sendMessage(ChatColor.RED + "You are no longer in the Quick Queue.");
                 clicker.playSound(clicker.getLocation(), Sound.NOTE_STICKS, 20, 0.5F);
 
                 return;
@@ -288,8 +292,8 @@ public class MatchHandler {
                 }
 
                 if (existing != null) {
-                	existing.sendMessage(ChatColor.YELLOW.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + clicker.getName());
-                	clicker.sendMessage(ChatColor.YELLOW.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + existing.getName());
+                	existing.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + clicker.getName());
+                	clicker.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + existing.getName());
                     createMatch(existing.getUniqueId(), clicker.getUniqueId(), ml, false, false);
 
                     return;
@@ -304,7 +308,7 @@ public class MatchHandler {
     	KitsPlugin.getInstance().getProfileHandler().addQueueItems(clicker);
         clicker.updateInventory();
         pd.setQueueTime(System.currentTimeMillis());
-        clicker.sendMessage(ChatColor.YELLOW + "You have been added to " + ChatColor.GOLD + "Quick Queue " + ChatColor.YELLOW + "queue.");
+        clicker.sendMessage(ChatColor.YELLOW + "You have been added to " + ChatColor.GOLD + "Quick Match queue.");
         clicker.playSound(clicker.getLocation(), Sound.NOTE_PIANO, 20F, 15F);
 
     }
@@ -337,8 +341,8 @@ public class MatchHandler {
 
             if (waiter != null) {
             	profile.setQueueTime(0L);
-            	waiter.sendMessage(ChatColor.YELLOW.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + clicker.getName());
-            	clicker.sendMessage(ChatColor.YELLOW.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + waiter.getName());
+            	waiter.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + clicker.getName());
+            	clicker.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + waiter.getName());
                 createMatch(waiter.getUniqueId(), clicker.getUniqueId(), mkt, false, false);
 
                 return;
@@ -349,7 +353,7 @@ public class MatchHandler {
         }
         matchUnrankedQueue.entrySet().removeIf(e -> e.getValue() == clicker.getUniqueId());
         matchUnrankedQueue.put(mkt, clicker.getUniqueId());
-        clicker.sendMessage(ChatColor.YELLOW + "You have been added to the " + ChatColor.GOLD + "Unranked " + mkt.getName() + ChatColor.YELLOW + " queue.");
+        clicker.sendMessage(ChatColor.GREEN + "You are now queued for unranked " + ChatColor.DARK_AQUA + mkt.getName() + ChatColor.GREEN + '.');
         clicker.closeInventory();
     	KitsPlugin.getInstance().getProfileHandler().addQueueItems(clicker);
         if (mkt.isCustom()) {
@@ -436,8 +440,8 @@ public class MatchHandler {
         	Player player2 = Bukkit.getPlayer(waitingList.get());
         	if(player2 != null) {
         		Profile profile2 = Profile.getByUuid(waitingList.get());
-        		player2.sendMessage(ChatColor.YELLOW.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + clicker.getName() + ChatColor.GRAY + " (Elo: " + profile.getRegularElo().get(mkt.getName()) + ")");
-    			clicker.sendMessage(ChatColor.YELLOW.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + player2.getName() + ChatColor.GRAY + " (Elo: " + profile2.getRegularElo().get(mkt.getName()) + ")");
+        		player2.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + clicker.getName() + ChatColor.GRAY + " (Elo: " + profile.getRegularElo().get(mkt.getName()) + ")");
+    			clicker.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + player2.getName() + ChatColor.GRAY + " (Elo: " + profile2.getRegularElo().get(mkt.getName()) + ")");
     			createMatch(player2.getUniqueId(), clicker.getUniqueId(), mkt, true, false);
     			return;
         	}
@@ -449,7 +453,7 @@ public class MatchHandler {
              	profile.setEloTask(null);
              }
              profile.setEloTask(new EloRangeTask(clicker, profile.getRegularElo().get(mkt.getName()), mkt).runTaskTimer(KitsPlugin.getInstance(), 20L, 20L));
-             clicker.sendMessage(ChatColor.YELLOW + "You have been added to the " + ChatColor.GOLD + "Ranked " + mkt.getName() + ChatColor.YELLOW + " queue.");
+             clicker.sendMessage(ChatColor.GREEN + "You are now queued for ranked " + ChatColor.DARK_AQUA + mkt.getName() + ChatColor.GREEN + '.');
              clicker.closeInventory();
          	KitsPlugin.getInstance().getProfileHandler().addQueueItems(clicker);
         }
@@ -472,8 +476,8 @@ public class MatchHandler {
         	Player player2 = Bukkit.getPlayer(waitingList.get());
         	if(player2 != null) {
         		Profile profile2 = Profile.getByUuid(waitingList.get());
-        		player2.sendMessage(ChatColor.YELLOW.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + clicker.getName() + ChatColor.GRAY + " (Elo: " + profile.getRegularElo().get(mkt.getName()) + ")");
-    			clicker.sendMessage(ChatColor.YELLOW.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + player2.getName() + ChatColor.GRAY + " (Elo: " + profile2.getRegularElo().get(mkt.getName()) + ")");
+        		player2.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + clicker.getName() + ChatColor.GRAY + " (Elo: " + profile.getRegularElo().get(mkt.getName()) + ")");
+    			clicker.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "Match Found! " + ChatColor.YELLOW + "Opponent: " + ChatColor.GOLD + player2.getName() + ChatColor.GRAY + " (Elo: " + profile2.getRegularElo().get(mkt.getName()) + ")");
     			createMatch(player2.getUniqueId(), clicker.getUniqueId(), mkt, true, false);
     			return;
         	}
@@ -540,7 +544,7 @@ public class MatchHandler {
                 Player invited = Bukkit.getPlayer(invite.getTarget());
 
                 if (inviter != null && invited != null) {
-                    inviter.sendMessage(ChatColor.GOLD + invited.getDisplayName() + ChatColor.YELLOW + " has declined your duel request.");
+                    inviter.sendMessage(ChatColor.GOLD + invited.getDisplayName() + ChatColor.YELLOW + " has declined your duel request...");
                 }
 
             }
@@ -578,14 +582,14 @@ public class MatchHandler {
 
         if (!targetData.isDuelMode()) {
 
-            senderPlayer.sendMessage(ChatColor.RED + "That player is not in the arena!");
+            senderPlayer.sendMessage(ChatColor.RED + "That player is not in the 1v1 arena!");
             return;
         }
 
         if (newInvite.isRematch()) {
-        	senderPlayer.sendMessage(ChatColor.YELLOW + "You have sent a " + ChatColor.GOLD + newInvite.getKitType().getName() + ChatColor.YELLOW + " rematch request to " + ChatColor.GOLD + targetPlayer.getName() + ChatColor.YELLOW + ".");
-            new FancyMessage(ChatColor.GOLD + senderPlayer.getName() + ChatColor.YELLOW + " has sent you a " + ChatColor.GOLD + newInvite.getKitType().getName() + ChatColor.YELLOW + " rematch request. " + ChatColor.GRAY + "(Click Here to accept)")
-            .tooltip(ChatColor.YELLOW + "Click to accept request.").command("/accept " + senderPlayer.getName()).send(targetPlayer);
+            for (TextComponent[] parts : createRematchNotification(targetPlayer.getName())) {
+                targetPlayer.spigot().sendMessage(parts);
+            }
 
         } else {
         	senderPlayer.sendMessage(ChatColor.YELLOW + "You have sent a " + ChatColor.GOLD + newInvite.getKitType().getName() + ChatColor.YELLOW + " duel request to " + ChatColor.GOLD + targetPlayer.getName() + ChatColor.YELLOW + ".");
@@ -766,4 +770,36 @@ public class MatchHandler {
     public void dispose(Match match) {
         matches.removeIf(m -> m.getPlayer1() == match.getPlayer1() && m.getPlayer2() == match.getPlayer2());
     }
+
+    private static TextComponent[][] createRematchNotification(String sender) {
+        TextComponent firstAndLast = new TextComponent(ChatColor.GRAY + "██████████");
+        TextComponent padding = new TextComponent(ChatColor.GRAY + "██");
+        TextComponent spacer = new TextComponent(" ");
+        TextComponent grayDot = new TextComponent(ChatColor.GRAY + "█");
+        TextComponent goldDot = new TextComponent(ChatColor.GOLD + "█");
+
+        TextComponent namePart = new TextComponent(ChatColor.AQUA + sender + ChatColor.YELLOW + " has requested a");
+        TextComponent requestPart = new TextComponent(ChatColor.GOLD.toString() + ChatColor.BOLD + "REMATCH");
+
+        ClickEvent.Action runCommand = ClickEvent.Action.RUN_COMMAND;
+        HoverEvent.Action showText = HoverEvent.Action.SHOW_TEXT;
+
+        TextComponent commandPart = new TextComponent(ChatColor.AQUA + "Click here to accept");
+        commandPart.setClickEvent(new ClickEvent(runCommand, "/accept " + sender));
+        commandPart.setHoverEvent(new HoverEvent(showText, new BaseComponent[]{ new TextComponent(ChatColor.GREEN + "Click here to accept") }));
+
+        return new TextComponent[][]{
+                new TextComponent[]{ firstAndLast },
+                new TextComponent[]{ padding, goldDot, goldDot, goldDot, goldDot, goldDot, grayDot, grayDot, grayDot },
+                new TextComponent[]{ padding, goldDot, grayDot, grayDot, grayDot, grayDot, goldDot, padding },
+                new TextComponent[]{ padding, goldDot, grayDot, grayDot, grayDot, grayDot, goldDot, padding },
+                new TextComponent[]{ padding, goldDot, goldDot, goldDot, goldDot, goldDot, grayDot, grayDot, grayDot, spacer, namePart },
+                new TextComponent[]{ padding, goldDot, grayDot, goldDot, grayDot, grayDot, grayDot, padding, spacer, requestPart },
+                new TextComponent[]{ padding, goldDot, grayDot, grayDot, goldDot, grayDot, grayDot, padding, spacer, commandPart },
+                new TextComponent[]{ padding, goldDot, grayDot, grayDot, grayDot, goldDot, grayDot, padding },
+                new TextComponent[]{ padding, goldDot, grayDot, grayDot, grayDot, grayDot, goldDot, padding },
+                new TextComponent[]{ firstAndLast },
+        };
+    }
+
 }

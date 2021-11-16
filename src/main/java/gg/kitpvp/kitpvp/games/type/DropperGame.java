@@ -22,7 +22,9 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.TimeUtils;
 
 import java.util.*;
@@ -58,7 +60,7 @@ public class DropperGame extends Game {
 				this.checkpoints.put(uuid, 0);
 			}
 		}
-		this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "Checkpoints: " + ChatColor.WHITE + BukkitUtils.andJoin(getCheckpoints(), false));
+		this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "Checkpoints: " + ChatColor.WHITE + BukkitUtils.andJoin(getCheckpoints(), false));
 		this.clearInventory(false);
 		this.teleport(this.getLocation("Lobby"));
 		
@@ -85,7 +87,7 @@ public class DropperGame extends Game {
 				case 1:
 	
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + getName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
 					break;
 				default:
 					break;
@@ -124,7 +126,7 @@ public class DropperGame extends Game {
 	
 	public void setup() {
 		this.state = GameState.STARTED;
-		broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has started.");
+		broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has started.");
 		teleport(this.getLocation("Jump"), GamePlayerState.ALIVE);
 		clearInventory(false);
 		for(UUID uuid : this.players.keySet()) {
@@ -149,7 +151,7 @@ public class DropperGame extends Game {
 		
 		if(this.getPlayers(GamePlayerState.ALIVE).contains(uuid)) {
 			this.players.put(uuid, GamePlayerState.DEAD);
-			this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
+			this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
 			Player player = Bukkit.getPlayer(uuid);
 			this.eliminated(uuid);
 			if(player != null) {

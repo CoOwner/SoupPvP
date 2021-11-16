@@ -5,6 +5,7 @@ import gg.kitpvp.kitpvp.profile.achievement.ProfileAchievement;
 import gg.kitpvp.kitpvp.profile.achievement.ProfileAchievementType;
 import gg.kitpvp.kitpvp.profile.achievement.menu.buttons.AchievementButton;
 import org.bukkit.entity.Player;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.menu.pagination.PaginatedMenu;
 
@@ -18,7 +19,7 @@ public class AchievementMenu extends PaginatedMenu {
 	
 	@Override
 	public String getPrePaginatedTitle(Player player) {
-		return "Achievements";
+		return CC.B_AQUA + "Achievements";
 	}
 
 	@Override

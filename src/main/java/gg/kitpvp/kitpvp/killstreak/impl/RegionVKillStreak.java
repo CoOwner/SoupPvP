@@ -1,12 +1,12 @@
 package gg.kitpvp.kitpvp.killstreak.impl;
 
+import gg.kitpvp.kitpvp.killstreak.KillStreak;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import gg.kitpvp.kitpvp.killstreak.KillStreak;
 import rip.mine.pivot.util.ItemBuilder;
 
 public class RegionVKillStreak extends KillStreak {

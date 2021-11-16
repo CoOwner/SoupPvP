@@ -26,7 +26,7 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
-public class BattleRoyaleGame extends Game {
+/*public class BattleRoyaleGame extends Game {
 	{
 		this.setRewards(Arrays.asList("250 coins"));
 		this.setLocationsNeeded(Arrays.asList("SpectatorLobby", "Lobby"));
@@ -69,11 +69,11 @@ public class BattleRoyaleGame extends Game {
 			Player player = Bukkit.getPlayer(uuid);
 			if(player != null) {
 				player.getWorld().createExplosion(player.getLocation(), 1.0F, false);
-				player.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "You have started as IT.");
+				player.sendMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "You have started as IT.");
 			}
 
 		}
-		this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "Taggers: " + ChatColor.WHITE + StringUtils.join(playersFormat, ", "));
+		this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "Taggers: " + ChatColor.WHITE + StringUtils.join(playersFormat, ", "));
 		this.startTimer();
 	}
 
@@ -99,7 +99,7 @@ public class BattleRoyaleGame extends Game {
 				case 2:
 				case 1:
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + "Taggers" + ChatColor.YELLOW + " will explode in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Taggers" + ChatColor.YELLOW + " will explode in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
 
 				}
 			}
@@ -111,7 +111,7 @@ public class BattleRoyaleGame extends Game {
 			Player player = Bukkit.getPlayer(tagged);
 			if(player != null) {
 				player.getWorld().createExplosion(player.getLocation(), 1.0F, false);
-				player.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "You have started as IT.");
+				player.sendMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "You have started as IT.");
 			}
 
 			this.eliminate(tagged);
@@ -146,7 +146,7 @@ public class BattleRoyaleGame extends Game {
 				case 1:
 
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
 					break;
 				default:
 					break;
@@ -168,7 +168,7 @@ public class BattleRoyaleGame extends Game {
 		if(this.getPlayers(GamePlayerState.ALIVE).contains(uuid)) {
 			this.players.put(uuid, GamePlayerState.DEAD);
 			this.taggers.remove(uuid);
-			this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
+			this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
 			Player player = Bukkit.getPlayer(uuid);
 			this.eliminated(uuid);
 			if(player != null) {
@@ -265,4 +265,4 @@ public class BattleRoyaleGame extends Game {
 		return 50;
 	}
 
-}
+}*/

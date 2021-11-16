@@ -89,10 +89,10 @@ public class LeaderboardMenu extends PaginatedMenu {
                 public List<String> getDescription(Player player) {
                     return Arrays.asList(
                             " ",
-                            CC_SOUP.translate(" &6» &7" + WordUtils.capitalize(niceName) + ": &6" + objectNumber),
-                            CC_SOUP.translate(" &6» &7Position: &6#" + finalI),
+                            CC_SOUP.translate("&7" + WordUtils.capitalize(niceName) + ": &6" + objectNumber),
+                            CC_SOUP.translate("&7Position: &6#" + finalI),
                             " ",
-                            CC_SOUP.translate("&7&oClick to view stats")
+                            CC_SOUP.translate("&7&oClick to view")
                     );
                 }
 

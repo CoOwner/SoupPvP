@@ -15,7 +15,7 @@ import rip.mine.spartan.command.Param;
 
 public class TeamUninviteCommand {
 
-	@Command(names = { "team uninvite", "t uninvite", "f uninvite", "faction uninvite", "fac uninvite", "team revoke", "t revoke", "f revoke", "faction revoke", "fac revoke" }, permission = "")
+	/*@Command(names = { "team uninvite", "t uninvite", "f uninvite", "faction uninvite", "fac uninvite", "team revoke", "t revoke", "f revoke", "faction revoke", "fac revoke" }, permission = "")
     public static void teamInvite(Player sender, @Param(name = "all | player") String factionName) {
     		
     	Profile profile = Profile.getByPlayer(sender);
@@ -67,5 +67,5 @@ public class TeamUninviteCommand {
     	} else {
     		sender.sendMessage(ChatColor.RED + "You must be a team captain or above to invite players!");
     	}
-    }
+    }*/
 }

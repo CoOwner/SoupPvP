@@ -3,6 +3,7 @@ package gg.kitpvp.kitpvp.match.loadouts.gui.button;
 import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.match.Match;
 import gg.kitpvp.kitpvp.match.loadouts.MatchLoadout;
+import gg.kitpvp.kitpvp.profile.Profile;
 import lombok.AllArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -32,12 +33,15 @@ public class LoadoutUnrankedButton extends Button {
     public List<String> getDescription(Player player) {
         List<String> data = new ArrayList<String>();
         if (callback == null && queue && !loadout.isCustom()) {
-        	  data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat('-', 30));
-        	  data.add(ChatColor.GOLD + "In Game: " + ChatColor.WHITE + this.getInGame(loadout));
-        	  data.add(ChatColor.GOLD + "In Queue: " + ChatColor.WHITE + (KitsPlugin.getInstance().getMatchHandler().getMatchUnrankedQueue().get(loadout) != null ? "1" : "0"));
-        	  data.add("");
-        	  data.add(ChatColor.GRAY + "Click to join " + ChatColor.WHITE + "Unranked " + loadout.getName() + ChatColor.GRAY + ".");
-        	  data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat('-', 30));
+//        	  data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat('-', 30));
+            data.add("");
+            data.add(ChatColor.AQUA.toString() + ChatColor.BOLD + ChatColor.UNDERLINE + "Unranked" + ':');
+            data.add(ChatColor.GOLD + "   In game: " + ChatColor.WHITE + this.getInGame(loadout));
+            data.add(ChatColor.GOLD + "   In queue: " + ChatColor.WHITE + (KitsPlugin.getInstance().getMatchHandler().getMatchUnrankedQueue().get(loadout) != null ? "1" : "0"));
+            data.add(ChatColor.GOLD + "   Your elo: " + ChatColor.WHITE + Profile.getByUuid(player.getUniqueId()).getRegularElo().get(loadout.getName()));
+            data.add("");
+            data.add(ChatColor.YELLOW + "Click here to select " + ChatColor.DARK_AQUA + loadout.getName() + ChatColor.YELLOW + ".");
+//        	  data.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat('-', 30));
         }
 
         return data;
@@ -66,20 +70,30 @@ public class LoadoutUnrankedButton extends Button {
 
     @Override
     public void clicked(Player player, int i, ClickType clickType) {
+        playSuccess(player);
 
-        if (callback == null && queue && (!loadout.isCustom() || (clickType.isLeftClick() && !clickType.isShiftClick()))) {
-            playSuccess(player);
+        if (player.getUniqueId() == KitsPlugin.getInstance().getMatchHandler().getMatchUnrankedQueue().get(loadout)) {
+            KitsPlugin.getInstance().getMatchHandler().getMatchUnrankedQueue().remove(loadout);
 
-            if (player.getUniqueId() == KitsPlugin.getInstance().getMatchHandler().getMatchUnrankedQueue().get(loadout)) {
-                KitsPlugin.getInstance().getMatchHandler().getMatchUnrankedQueue().remove(loadout);
-
-                player.sendMessage(String.format("§eYou have been removed from the §6%s§e queue.", loadout.getName()));
-            } else {
-                KitsPlugin.getInstance().getMatchHandler().queueUnranked(player, loadout);
-            }
-        } else if (!loadout.isCustom() || (clickType.isLeftClick() && callback != null)) {
-            callback.callback(loadout);
+            player.sendMessage(String.format("§cYou have left the §6%s§e queue.", loadout.getName()));
+        } else {
+            KitsPlugin.getInstance().getMatchHandler().queueUnranked(player, loadout);
         }
 
+
+//        if (callback == null && queue && (!loadout.isCustom() || (clickType.isLeftClick() && !clickType.isShiftClick()))) {
+//            playSuccess(player);
+//
+//            if (player.getUniqueId() == KitsPlugin.getInstance().getMatchHandler().getMatchUnrankedQueue().get(loadout)) {
+//                KitsPlugin.getInstance().getMatchHandler().getMatchUnrankedQueue().remove(loadout);
+//
+//                player.sendMessage(String.format("§cYou have left the §6%s§e queue.", loadout.getName()));
+//            } else {
+//                KitsPlugin.getInstance().getMatchHandler().queueUnranked(player, loadout);
+//            }
+//        } else if (!loadout.isCustom() || (clickType.isLeftClick() && callback != null)) {
+//            callback.callback(loadout);
+//        }
+//
     }
 }

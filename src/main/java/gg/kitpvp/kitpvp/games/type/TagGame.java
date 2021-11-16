@@ -17,7 +17,9 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.TimeUtils;
 
 import java.util.ArrayList;
@@ -76,7 +78,7 @@ public class TagGame extends Game {
 			Player player = Bukkit.getPlayer(uuid);
 			if(player != null) {
 				player.getWorld().createExplosion(player.getLocation(), 0F, false);
-				player.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "You have started as IT.");
+				player.sendMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "You have started as IT.");
 			}
 			
 		}
@@ -96,7 +98,7 @@ public class TagGame extends Game {
 				}
 			}
 		}
-		this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "Taggers: " + ChatColor.WHITE + StringUtils.join(playersFormat, ", "));
+		this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "Taggers: " + ChatColor.WHITE + StringUtils.join(playersFormat, ", "));
 		this.startTimer();
 		state = GameState.STARTED;
 	}
@@ -128,7 +130,7 @@ public class TagGame extends Game {
 				case 2:
 				case 1:
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + "Taggers" + ChatColor.YELLOW + " will explode in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(explodeTimer) + ChatColor.YELLOW + ".");				
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Taggers" + ChatColor.YELLOW + " will explode in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(explodeTimer) + ChatColor.YELLOW + ".");				
 					
 				default:
 					break;
@@ -136,7 +138,7 @@ public class TagGame extends Game {
 				explodeTimer--;
 				
 			}
-		}.runTaskTimerAsynchronously(KitsPlugin.getInstance(), 20L, 20L);
+		}.runTaskTimer(KitsPlugin.getInstance(), 20L, 20L);
 	}
 	
 	public void explode() {
@@ -144,7 +146,7 @@ public class TagGame extends Game {
 			Player player = Bukkit.getPlayer(tagged);
 			if(player != null) {
 				player.getWorld().createExplosion(player.getLocation(), 1.0F, false);
-				player.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.YELLOW + "You have exploded.");
+				player.sendMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.YELLOW + "You have exploded.");
 			}
 			
 			this.eliminate(tagged);
@@ -190,7 +192,7 @@ public class TagGame extends Game {
 				case 1:
 	
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
-					broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
+					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
 					break;
 				default:
 					break;
@@ -198,7 +200,7 @@ public class TagGame extends Game {
 
 				setTimer(getTimer() - 1);
 			}
-		}.runTaskTimerAsynchronously(KitsPlugin.getInstance(), 20L, 20L);
+		}.runTaskTimer(KitsPlugin.getInstance(), 20L, 20L);
 		
 		
 		
@@ -212,7 +214,7 @@ public class TagGame extends Game {
 		if(this.getPlayers(GamePlayerState.ALIVE).contains(uuid)) {
 			this.players.put(uuid, GamePlayerState.DEAD);
 			this.taggers.remove(uuid);
-			this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
+			this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.GOLD + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " has been eliminated.");
 
 			Player player = Bukkit.getPlayer(uuid);
 			this.eliminated(uuid);
@@ -288,7 +290,7 @@ public class TagGame extends Game {
     					}
     					damager.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2));
     					player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 3));
-    					this.broadcast(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + player.getDisplayName() + ChatColor.YELLOW + " is now IT!"); 
+    					this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + player.getDisplayName() + ChatColor.YELLOW + " is now IT!"); 
     				}
     			}
     		}

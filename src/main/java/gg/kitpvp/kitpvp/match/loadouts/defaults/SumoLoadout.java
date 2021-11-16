@@ -11,7 +11,7 @@ public class SumoLoadout extends MatchLoadout {
 
     public SumoLoadout() {
         super("Sumo",
-        		Material.LEASH,
+        		Material.STICK,
                 null, null, null,
                 0, false, true, true, false, -1L, 1, 3, new HashMap<>(), true);
     }

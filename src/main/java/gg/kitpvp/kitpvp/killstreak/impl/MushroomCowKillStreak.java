@@ -1,6 +1,8 @@
 package gg.kitpvp.kitpvp.killstreak.impl;
 
 import com.google.common.collect.Maps;
+import gg.kitpvp.kitpvp.KitsPlugin;
+import gg.kitpvp.kitpvp.killstreak.KillStreak;
 import net.minecraft.server.v1_8_R3.EntityInsentient;
 import net.minecraft.server.v1_8_R3.EntityLiving;
 import org.bukkit.Bukkit;
@@ -25,8 +27,6 @@ import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
-import gg.kitpvp.kitpvp.KitsPlugin;
-import gg.kitpvp.kitpvp.killstreak.KillStreak;
 import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.ItemBuilder;
 
@@ -125,7 +125,7 @@ public class MushroomCowKillStreak extends KillStreak implements Listener {
             Player killer = ((MushroomCow) entity).getKiller();
 
             if(player != null && killer != null) {
-                player.sendMessage(CC.PRIMARY + killer.getName() + CC.SECONDARY + " has killed your mushroom cow!");
+                 player.sendMessage(CC.RED + killer.getName() + " has killed your mushroom cow!");
             }
         }
     }

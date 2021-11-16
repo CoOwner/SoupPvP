@@ -7,20 +7,27 @@ import gg.kitpvp.kitpvp.database.MongoUtils;
 import gg.kitpvp.kitpvp.games.Game;
 import gg.kitpvp.kitpvp.games.GameHandler;
 import gg.kitpvp.kitpvp.games.GamePlayerState;
+import gg.kitpvp.kitpvp.koth.Koth;
 import gg.kitpvp.kitpvp.leaderboards.StatSlot;
 import gg.kitpvp.kitpvp.match.Match;
 import gg.kitpvp.kitpvp.match.MatchHandler;
 import gg.kitpvp.kitpvp.match.loadouts.MatchLoadout;
 import gg.kitpvp.kitpvp.profile.Profile;
+import gg.kitpvp.kitpvp.region.Region;
 import gg.kitpvp.kitpvp.timers.PlayerTimer;
 import gg.kitpvp.kitpvp.timers.Timer;
 import gg.kitpvp.kitpvp.util.*;
 import lombok.RequiredArgsConstructor;
+import net.minecraft.server.v1_8_R3.BlockRedFlowers;
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.time.DurationFormatUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.player.PlayerData;
+import rip.mine.pivot.util.CC;
 import rip.mine.pivot.util.TimeUtil;
 import rip.mine.spartan.scoreboard.ScoreFunction;
 import rip.mine.spartan.scoreboard.ScoreGetter;
@@ -33,6 +40,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+
+import static gg.kitpvp.kitpvp.scoreboard.constants.TimerSidebarProvider.STRAIGHT_LINE;
 
 @RequiredArgsConstructor
 public class KitPvPScoreGetter implements ScoreGetter {
@@ -77,10 +86,10 @@ public class KitPvPScoreGetter implements ScoreGetter {
         GameHandler gh = plugin.getGameHandler();
         Game g = plugin.getGameHandler().getUpcomingGame();
         
-        lines.add(ChatColor.GOLD + "Event: " + ChatColor.WHITE + g.getName());
-        lines.add(ChatColor.GOLD + "Players: " + ChatColor.WHITE + plugin.getGameHandler().getPlayers().size() + "/" + g.getMaxPlayers());
+        lines.add(ChatColor.GOLD + "Event: " + ChatColor.YELLOW + g.getName());
+        lines.add(ChatColor.GOLD + "Players: " + ChatColor.YELLOW + plugin.getGameHandler().getPlayers().size() + "/" + g.getMaxPlayers());
         lines.add(ChatColor.BLUE.toString());
-        lines.add(ChatColor.GOLD + "Starting in " + ChatColor.WHITE + gh.getStartTime() + "s");
+        lines.add(ChatColor.GOLD + "Starting in " + ChatColor.YELLOW + gh.getStartTime() + "s");
 
         return lines;
     }
@@ -94,19 +103,19 @@ public class KitPvPScoreGetter implements ScoreGetter {
         Player player2 = Bukkit.getPlayer(match.getPlayer2());
         if(preset == ScoreboardPreset.ORIGINAL) {
 
-            lines.add(ChatColor.GOLD + "Kit: " + ChatColor.WHITE + match.getKitType().getName());
-            lines.add(ChatColor.GOLD + player1.getName() + ChatColor.WHITE + " vs " + ChatColor.GOLD + player2.getName());
+            lines.add(ChatColor.GOLD + ChatColor.BOLD.toString() + "Kit&7: " + ChatColor.WHITE + match.getKitType().getName());
+            lines.add(ChatColor.AQUA + player1.getName() + ChatColor.WHITE + " vs " + ChatColor.RED + player2.getName());
             lines.add(ChatColor.BLUE.toString());
-            lines.add(ChatColor.GOLD + "Ping: " + ChatColor.WHITE + (player1 == null ? "?" : ((CraftPlayer)player1).getHandle().ping) + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (player2 == null ? "?" : ((CraftPlayer)player2).getHandle().ping) + "");
-            lines.add(ChatColor.GOLD + "CPS: " + ChatColor.WHITE + (player1 == null ? "0" : Profile.getByUuid(player1.getUniqueId()).getCps()) + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (player2 == null ? "0" : Profile.getByUuid(player2.getUniqueId()).getCps()) + "");
+            lines.add(ChatColor.GOLD + "Ping&7: " + ChatColor.WHITE + (player1 == null ? "?" : ((CraftPlayer)player1).getHandle().ping) + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (player2 == null ? "?" : ((CraftPlayer)player2).getHandle().ping) + "");
+            lines.add(ChatColor.GOLD + "CPS&7: " + ChatColor.WHITE + (player1 == null ? "0" : Profile.getByUuid(player1.getUniqueId()).getCps()) + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (player2 == null ? "0" : Profile.getByUuid(player2.getUniqueId()).getCps()) + "");
 
         } else if(preset == ScoreboardPreset.ORIGINAL_V2) {
 
-            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Kit: " + ChatColor.WHITE + match.getKitType().getName());
+            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Kit&7: " + ChatColor.WHITE + match.getKitType().getName());
             lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + player1.getName() + ChatColor.WHITE + " vs " + ChatColor.GOLD + player2.getName());
             lines.add(ChatColor.BLUE.toString());
-            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Ping: " + ChatColor.WHITE + (player1 == null ? "?" : ((CraftPlayer)player1).getHandle().ping) + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (player2 == null ? "?" : ((CraftPlayer)player2).getHandle().ping) + "");
-            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "CPS: " + ChatColor.WHITE + (player1 == null ? "0" : Profile.getByUuid(player1.getUniqueId()).getCps()) + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (player2 == null ? "0" : Profile.getByUuid(player2.getUniqueId()).getCps()) + "");
+            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Ping&7: " + ChatColor.WHITE + (player1 == null ? "?" : ((CraftPlayer)player1).getHandle().ping) + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (player2 == null ? "?" : ((CraftPlayer)player2).getHandle().ping) + "");
+            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "CPS&7: " + ChatColor.WHITE + (player1 == null ? "0" : Profile.getByUuid(player1.getUniqueId()).getCps()) + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (player2 == null ? "0" : Profile.getByUuid(player2.getUniqueId()).getCps()) + "");
 
 
         }
@@ -122,20 +131,20 @@ public class KitPvPScoreGetter implements ScoreGetter {
         if(preset == ScoreboardPreset.ORIGINAL) {
 
             Player opponent = Bukkit.getPlayer(match.getOpposite(player.getUniqueId()));
-            lines.add(ChatColor.GOLD + "Kit: " + ChatColor.WHITE + (match.isArcade() ? match.getArcadeKit().getName() : match.getKitType().getName()));
-            lines.add(ChatColor.GOLD + "Opponent: " + ChatColor.WHITE + (opponent == null ? SimpleOfflinePlayer.getByUuid(match.getOpposite(player.getUniqueId())).getName() : opponent.getName()));
+            lines.add(ChatColor.GOLD + ChatColor.BOLD.toString() + "Kit&7: " + ChatColor.WHITE + (match.isArcade() ? match.getArcadeKit().getName() : match.getKitType().getName()));
+            lines.add(ChatColor.RED + ChatColor.BOLD.toString() + "Opponent&7: " + ChatColor.WHITE + (opponent == null ? SimpleOfflinePlayer.getByUuid(match.getOpposite(player.getUniqueId())).getName() : opponent.getName()));
             lines.add(ChatColor.BLUE.toString());
-            lines.add(ChatColor.GOLD + "Ping: " + ChatColor.WHITE + ((CraftPlayer)player).getHandle().ping + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (opponent == null ? "?" : ((CraftPlayer)opponent).getHandle().ping) + "");
-            lines.add(ChatColor.GOLD + "CPS: " + ChatColor.WHITE + Profile.getByUuid(player.getUniqueId()).getCps()+ " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (opponent == null ? "0" : Profile.getByUuid(opponent.getUniqueId()).getCps()) + "");
+            lines.add(ChatColor.GREEN + "Ping&7: " + ChatColor.WHITE + ((CraftPlayer)player).getHandle().ping + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (opponent == null ? "?" : ((CraftPlayer)opponent).getHandle().ping) + "");
+            lines.add(ChatColor.YELLOW + "CPS&7: " + ChatColor.WHITE + Profile.getByUuid(player.getUniqueId()).getCps()+ " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (opponent == null ? "0" : Profile.getByUuid(opponent.getUniqueId()).getCps()) + "");
 
         } else if(preset == ScoreboardPreset.ORIGINAL_V2) {
 
             Player opponent = Bukkit.getPlayer(match.getOpposite(player.getUniqueId()));
-            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Kit: " + ChatColor.WHITE + (match.isArcade() ? match.getArcadeKit().getName() : match.getKitType().getName()));
-            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Opponent: " + ChatColor.WHITE + (opponent == null ? SimpleOfflinePlayer.getByUuid(match.getOpposite(player.getUniqueId())).getName() : opponent.getName()));
+            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Kit&7: " + ChatColor.WHITE + (match.isArcade() ? match.getArcadeKit().getName() : match.getKitType().getName()));
+            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Opponent&7: " + ChatColor.WHITE + (opponent == null ? SimpleOfflinePlayer.getByUuid(match.getOpposite(player.getUniqueId())).getName() : opponent.getName()));
             lines.add(ChatColor.BLUE.toString());
-            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Ping: " + ChatColor.WHITE + ((CraftPlayer)player).getHandle().ping + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (opponent == null ? "?" : ((CraftPlayer)opponent).getHandle().ping) + "");
-            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "CPS: " + ChatColor.WHITE + Profile.getByUuid(player.getUniqueId()).getCps() + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (opponent == null ? "0" : Profile.getByUuid(opponent.getUniqueId()).getCps()) + "");
+            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Ping&7: " + ChatColor.WHITE + ((CraftPlayer)player).getHandle().ping + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (opponent == null ? "?" : ((CraftPlayer)opponent).getHandle().ping) + "");
+            lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "CPS&7: " + ChatColor.WHITE + Profile.getByUuid(player.getUniqueId()).getCps() + " " + ChatColor.GRAY.toString() + KitsPlugin.getVerticalLine() + " " + ChatColor.WHITE + (opponent == null ? "0" : Profile.getByUuid(opponent.getUniqueId()).getCps()) + "");
 
 
         }
@@ -162,16 +171,28 @@ public class KitPvPScoreGetter implements ScoreGetter {
 
         if (profile.getBounty() >= 50) {
             lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&aBounty&7: &f" + Style.DOUBLE_FORMAT.format(profile.getBounty()));
-
         }
-        if (profile.isTimerOnScoreboard()) {
+
+        Koth koth = KitsPlugin.getInstance().getActiveKoth();
+
+        if (koth != null) {
+            lines.add(CC.GRAY + ChatColor.STRIKETHROUGH + StringUtils.repeat("-", 15));
+            lines.add(CC.B_YELLOW + "Cap Point" /*+ "N/E/S/NE, DIRECTION IN HERE."*/);
+            lines.add(CC.GRAY + "- " + CC.RESET + koth.getKothName());
+            if (koth.getContestingPlayer() != null) {
+                lines.add(CC.GRAY + "- " + CC.RESET + koth.getContestingPlayer().getName());
+                lines.add(CC.GRAY + "- " + CC.RESET + DurationFormatUtils.formatDurationWords(koth.getContestingTime() - System.currentTimeMillis() + koth.getLength(), true, true) + CC.GRAY + '/' + CC.RESET + DurationFormatUtils.formatDurationWords(koth.getLength(), true, true));
+            }
+        }
+
+        if (profile.isTimerOnScoreboard())  {
             Timer.getActiveTimers(player.getUniqueId()).forEach((ability, timerType) -> {
                 lines.add("&6" + ability + ": &f" + TimeUtil.niceTime(timerType.getTime() - System.currentTimeMillis(), true, false));
             });
             if (PlayerTimer.isOnCooldown("pvpTag", player) || PlayerTimer.isOnCooldown("enderpearl", player) || PlayerTimer.isOnCooldown("spawn", player)) {
                 lines.add("&3&7&m" + CC_SOUP.getSB_BAR());
                 if (PlayerTimer.isOnCooldown("pvpTag", player)) {
-                    lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + CC_SOUP.translate("&c&lCombat: &f" + TimeUtil.niceTime(PlayerTimer.getCooldownForPlayerLong("pvpTag", player), true, false)));
+                    lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + CC_SOUP.translate("&c&lCombat-Tag: &f" + TimeUtil.niceTime(PlayerTimer.getCooldownForPlayerLong("pvpTag", player), true, false)));
                 }
                 if (PlayerTimer.isOnCooldown("enderpearl", player)) {
                     lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + CC_SOUP.translate("&dEnderpearl: &f" + TimeUtil.niceTime(PlayerTimer.getCooldownForPlayerLong("enderpearl", player), true, false)));
@@ -219,7 +240,7 @@ public class KitPvPScoreGetter implements ScoreGetter {
         scores.add("");
 
         int kills = (int) kitPvPProfile.getStats().get(StatSlot.KILLS);
-        int deaths = (int) kitPvPProfile.getStats().get(StatSlot.KILLS);
+        int deaths = (int) kitPvPProfile.getStats().get(StatSlot.DEATHS);
 
         scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
         scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + deaths);
@@ -255,17 +276,20 @@ public class KitPvPScoreGetter implements ScoreGetter {
         MatchLoadout queuedRanked = mh.getMatchRankedQueue().entrySet().stream().filter(e -> e.getValue().contains(player.getUniqueId())).map(Map.Entry::getKey)
                 .findFirst().orElse(null);
         if(preset == ScoreboardPreset.ORIGINAL) {
+//            lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + ChatColor.YELLOW + "Region&7: " + CC.GREEN + "NA");
             if(queuedUnranked != null || queuedRanked != null) {
                 if(queuedUnranked != null) {
-                    lines.add(ChatColor.GOLD + "Queue: " + ChatColor.WHITE + "Unranked " + queuedUnranked.getName());
+                    lines.add(ChatColor.AQUA + "Queue&7: " + ChatColor.GREEN + queuedUnranked.getName());
+                    lines.add(ChatColor.GRAY + " » " + ChatColor.RESET + '1' + ChatColor.GRAY + '/' + ChatColor.RESET + '2');
                 } else {
-                    lines.add(ChatColor.GOLD + "Queue: " + ChatColor.WHITE + "Ranked " + queuedRanked.getName());
+                    lines.add(ChatColor.AQUA + "Queue&7: " + ChatColor.GREEN + queuedUnranked.getName());
+                    lines.add(ChatColor.GRAY + " » " + ChatColor.RESET + '1' + ChatColor.GRAY + '/' + ChatColor.RESET + '2');
                 }
-                lines.add(ChatColor.GOLD + "Time: " + ChatColor.WHITE + TimeUtils.formatIntoMMSS((int) TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis() - profile.getQueueTime())));
+                lines.add(ChatColor.AQUA + "Time&7: " + ChatColor.WHITE + TimeUtils.formatIntoMMSS((int) TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis() - profile.getQueueTime())));
 
                 if(queuedRanked != null) {
                     lines.add(ChatColor.BLUE.toString());
-                    lines.add(ChatColor.GOLD + "Elo Range: " + ChatColor.WHITE + "");
+                    lines.add(ChatColor.GOLD + "Elo Range&7: " + ChatColor.WHITE + "");
                     if( (System.currentTimeMillis() - profile.getQueueTime()) < 1100L) {
                         lines.add(ChatColor.WHITE + "[" + profile.getRegularElo().get(queuedRanked.getName()) + " -> " + profile.getRegularElo().get(queuedRanked.getName()) + "]");
                     } else {
@@ -274,24 +298,25 @@ public class KitPvPScoreGetter implements ScoreGetter {
                 }
 
             } else {
-                lines.add(ChatColor.GOLD + "Online: " + ChatColor.WHITE + Bukkit.getOnlinePlayers().size());
-                lines.add(ChatColor.GOLD + "Playing: " + ChatColor.WHITE + KitsPlugin.getInstance().getMatchHandler().getPlaying() + "");
+                lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + ChatColor.GOLD + "Ping&7: " + ChatColor.RESET + ((CraftPlayer)player).getHandle().ping + "ms" + ' ' + CC.RESET + ChatColor.UNDERLINE + '+' + ChatColor.RESET + "0");
+                lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + ChatColor.BLUE + "Online&7: " + ChatColor.WHITE + Bukkit.getOnlinePlayers().size());
+                lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + ChatColor.DARK_AQUA + "Playing&7: " + ChatColor.WHITE + KitsPlugin.getInstance().getMatchHandler().getPlaying() + "");
                 lines.add(ChatColor.BLUE.toString());
-                lines.add(ChatColor.GOLD + "Global Elo: " + ChatColor.WHITE.toString() + plugin.getProfileHandler().getGlobalElo(profile, false));
+                lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + ChatColor.DARK_GREEN + "Global Rating&7: " + ChatColor.WHITE.toString() + plugin.getProfileHandler().getGlobalElo(profile, false));
             }
         } else if(preset == ScoreboardPreset.ORIGINAL_V2) {
             if(queuedUnranked != null || queuedRanked != null) {
                 if(queuedUnranked != null) {
-                    lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Queue: " + ChatColor.WHITE + "Unranked " + queuedUnranked.getName());
+                    lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Queue&7: " + ChatColor.WHITE + "Unranked " + queuedUnranked.getName());
                 } else {
-                    lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Queue: " + ChatColor.WHITE + "Ranked " + queuedRanked.getName());
+                    lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Queue&7: " + ChatColor.WHITE + "Ranked " + queuedRanked.getName());
                 }
-                lines.add(ChatColor.GOLD + "Time: " + ChatColor.WHITE + TimeUtils.formatIntoMMSS((int) TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis() - profile.getQueueTime())));
+                lines.add(ChatColor.GOLD + "Time&7: " + ChatColor.WHITE + TimeUtils.formatIntoMMSS((int) TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis() - profile.getQueueTime())));
             } else {
-                lines.add(ChatColor.GOLD.toString()+ ChatColor.BOLD + "Online: " + ChatColor.WHITE + Bukkit.getOnlinePlayers().size());
-                lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Playing: " + ChatColor.WHITE + KitsPlugin.getInstance().getMatchHandler().getPlaying());
+                lines.add(ChatColor.GOLD.toString()+ ChatColor.BOLD + "Online&7: " + ChatColor.WHITE + Bukkit.getOnlinePlayers().size());
+                lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Playing&7: " + ChatColor.WHITE + KitsPlugin.getInstance().getMatchHandler().getPlaying());
                 lines.add(ChatColor.BLUE.toString());
-                lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Global Elo: " + ChatColor.WHITE.toString() + plugin.getProfileHandler().getGlobalElo(profile, false));
+                lines.add(ChatColor.GOLD.toString() + ChatColor.BOLD + "Global Elo&7: " + ChatColor.WHITE.toString() + plugin.getProfileHandler().getGlobalElo(profile, false));
             }
 
         }

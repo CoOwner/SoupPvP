@@ -2,6 +2,8 @@ package gg.kitpvp.kitpvp.killstreak.impl;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
+import gg.kitpvp.kitpvp.KitsPlugin;
+import gg.kitpvp.kitpvp.killstreak.KillStreak;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -23,8 +25,7 @@ import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
-import gg.kitpvp.kitpvp.KitsPlugin;
-import gg.kitpvp.kitpvp.killstreak.KillStreak;
+
 import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.ItemBuilder;
 
@@ -199,7 +200,7 @@ public class AttackDogsKillStreak extends KillStreak implements Listener {
                     wolfList.removeIf(wolf -> wolf.getEntityId() == event.getEntity().getEntityId());
                 }
 
-                player.sendMessage(CC.PRIMARY + killer.getName() + CC.SECONDARY + " has killed one of your dogs!");
+                player.sendMessage(CC.RED + killer.getName() + " has killed one of your dogs!");
             }
         }
     }

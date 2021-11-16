@@ -15,10 +15,11 @@ import org.bukkit.entity.Player;
 
 import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.region.Region;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.TimeUtils;
 
 @Getter @Setter
-public class 	Koth {
+public class Koth {
 
 	private KitsPlugin plugin;
 	private Player contestingPlayer;
@@ -80,7 +81,7 @@ public class 	Koth {
 			Player random = koth.getParticipants().get(0);
 			koth.setContestingPlayer(random);
 			koth.setContestingTime(System.currentTimeMillis());
-			random.sendMessage(ChatColor.YELLOW + "You are now contesting " + ChatColor.GOLD + koth.getKothName() + ChatColor.YELLOW + ".");
+			random.sendMessage(CC.B_GOLD + '[' + CC.YELLOW + "KOTH" + CC.B_GOLD + ']' + CC.YELLOW + " You are now controlling " + CC.B_AQUA + koth.getKothName());
 			
 		}
 	}

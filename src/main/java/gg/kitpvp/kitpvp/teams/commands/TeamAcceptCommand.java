@@ -12,7 +12,7 @@ import rip.mine.spartan.command.Param;
 
 public class TeamAcceptCommand {
 
-	@Command(names = { "team accept", "t accept", "f accept", "faction accept", "fac accept", "team a", "t a", "f a", "faction a", "fac a", "team join", "t join", "f join", "faction join", "fac join" }, permission = "")
+	/*@Command(names = { "team accept", "t accept", "f accept", "faction accept", "fac accept", "team a", "t a", "f a", "faction a", "fac a", "team join", "t join", "f join", "faction join", "fac join" }, permission = "")
     public static void teamAccept(Player sender, @Param(name = "team") String teamName) {
 		Profile profile = Profile.getByPlayer(sender);
 		if (profile.getFaction() != null) {
@@ -32,6 +32,6 @@ public class TeamAcceptCommand {
         else {
             sender.sendMessage(ChatColor.RED + "This team has not invited you!");
         }
-    }
+    }*/
 	
 }

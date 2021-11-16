@@ -30,18 +30,18 @@ public class WarpCommands {
 		sender.sendMessage(" ");
 	}
 	
-	@Command(names = { "warps", "warp"}, permission = "op")
+	@Command(names = { "warps", "warp list"}, permission = "op")
 	public static void warp(Player sender) {
 		WarpHandler warpHandler = KitsPlugin.getInstance().getWarpHandler();
 		sender.sendMessage(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 51));
-		sender.sendMessage(ChatColor.GOLD.toString() + "Warps");
+		sender.sendMessage(ChatColor.GOLD.toString() + "Warp List");
 		for(Warp warp : warpHandler.getWarps().values()) {
-			sender.sendMessage(ChatColor.YELLOW + "  - " + warp.getName());
+			sender.sendMessage(ChatColor.YELLOW + "- " + ChatColor.LIGHT_PURPLE + warp.getName() + ChatColor.GREEN + "[PvP]");
 		}
 		sender.sendMessage(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 51));
 	}
 	
-	@Command(names = { "warps", "warp"}, permission = "")
+	@Command(names = {"warp"}, permission = "")
 	public static void warp(Player sender, @Param(name = "warpName") Warp warp) {
 		if(!sender.hasPermission("kitpvp.warp." + warp.getName())) {
 			sender.sendMessage(ChatColor.RED + "You do not have permission to teleport to this warp.");

@@ -1,10 +1,10 @@
 package gg.kitpvp.kitpvp.killstreak.impl;
 
 import com.google.common.collect.Lists;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.Location;
-import org.bukkit.Material;
+import gg.kitpvp.kitpvp.KitsPlugin;
+import gg.kitpvp.kitpvp.killstreak.KillStreak;
+import gg.kitpvp.kitpvp.region.RegionUtil;
+import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
@@ -17,8 +17,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.util.Vector;
-import gg.kitpvp.kitpvp.KitsPlugin;
-import gg.kitpvp.kitpvp.killstreak.KillStreak;
+
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.List;
@@ -36,7 +35,7 @@ public class EggStrikeKillStreak extends KillStreak implements Listener {
             Player player = event.getPlayer();
             ItemStack item = player.getItemInHand();
 
-            if(this.isSame(item, this.getItem())) {
+            if(this.isSame(item, this.getItem()) && !RegionUtil.inSpawn(player)) {
                 player.setMetadata("egg_strike", new FixedMetadataValue(KitsPlugin.getInstance(), null));
             }
         }
@@ -54,6 +53,10 @@ public class EggStrikeKillStreak extends KillStreak implements Listener {
             for(Entity entity : projectile.getLocation().getWorld().getNearbyEntities(projectile.getLocation(), 2, 2, 2)) {
                 if(entity instanceof Player) {
                     Player player = (Player) entity;
+
+                    if (RegionUtil.inSpawn(hitter) || hitter.getGameMode() == GameMode.CREATIVE) {
+                        return;
+                    }
 
                     if(hit.contains(player.getUniqueId()) || player.getUniqueId().equals(uuid)) {
                         continue;

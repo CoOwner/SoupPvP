@@ -125,7 +125,12 @@ public class RegionCommands {
             );
             sender.sendMessage(msg);
         }
-        sender.sendMessage(ChatColor.GOLD + "Region Types (" + Tag.values().length + "): " + ChatColor.WHITE + StringUtils.join(Tag.values()));
+        sender.sendMessage(ChatColor.GREEN + "Region Types");
+        Tag[] values;
+        for (int length = (values = Tag.values()).length, i = 0; i < length; ++i) {
+            final Tag tag = values[i];
+            sender.sendMessage(ChatColor.WHITE + "  " + tag.toString());
+        }
         sender.sendMessage("");
     }
 }

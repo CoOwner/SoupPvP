@@ -16,7 +16,7 @@ public class SpeedLoadout extends MatchLoadout {
 
 	public SpeedLoadout() {
 		super(
-				"Speed", 
+				"Buffed",
 				Material.SUGAR, 
 				Armor.of(Material.IRON_HELMET, Material.IRON_CHESTPLATE, Material.IRON_LEGGINGS, Material.IRON_BOOTS),
 				new Items(new ItemBuilder().withMaterial(Material.DIAMOND_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).create()), 

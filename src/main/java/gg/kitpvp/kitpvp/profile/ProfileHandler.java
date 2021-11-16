@@ -3,7 +3,6 @@ package gg.kitpvp.kitpvp.profile;
 import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.games.GameHandler;
 import gg.kitpvp.kitpvp.killstreak.KillStreak;
-import gg.kitpvp.kitpvp.killstreaks.Killstreak;
 import gg.kitpvp.kitpvp.kit.Kit;
 import gg.kitpvp.kitpvp.kit.stats.KitStatistics;
 import gg.kitpvp.kitpvp.leaderboards.StatSlot;
@@ -15,11 +14,11 @@ import gg.kitpvp.kitpvp.region.Region;
 import gg.kitpvp.kitpvp.region.Tag;
 import gg.kitpvp.kitpvp.util.CC_SOUP;
 import gg.kitpvp.kitpvp.util.ItemBuilder;
-import gg.kitpvp.kitpvp.util.Style;
 import lombok.Getter;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.player.PlayerData;
 import rip.mine.spartan.util.PlayerUtils;
 import rip.mine.spartan.util.TimeUtils;
 
@@ -136,7 +135,7 @@ public class ProfileHandler {
 //						player.hidePlayer(player2);
 //						Profile profile2 = Profile.getByUuid(player2.getUniqueId());
 //						if(profile2 == null) continue;
-//						if(profile2.isSpectatorMessage() && !player.hasMetadata("hidden") || !player.hasPermission("core.staff")) {
+//						if(profile2.isSpectatorMessage() && !player.hasMetadata("hidden") || !player.hasPermission(PivotConstants.STAFF_PERMISSION)) {
 //							if(match.getState() != MatchState.FINISHED) {
 //								player2.sendMessage(ChatColor.GOLD + player.getName() + ChatColor.YELLOW + " is no longer spectating.");
 //							}
@@ -157,7 +156,7 @@ public class ProfileHandler {
 //	    		
 //			if(profile2 == null) continue;
 //			
-//			if(profile2.isSpectatorMessage() && !player.hasMetadata("hidden") || !player.hasPermission("core.staff")) {
+//			if(profile2.isSpectatorMessage() && !player.hasMetadata("hidden") || !player.hasPermission(PivotConstants.STAFF_PERMISSION)) {
 //				player2.sendMessage(ChatColor.GOLD + player.getName() + ChatColor.YELLOW + " is now spectating.");
 //			}
 //		}
@@ -291,7 +290,7 @@ public class ProfileHandler {
     
 	public boolean kill(Player player, Player dead) {
 		boolean ksEnded = false;
-		
+
 		Profile killerKitPvPProfile = Profile.getByPlayer(player);
 		Profile pd = Profile.getByPlayer(dead);
 		
@@ -320,9 +319,14 @@ public class ProfileHandler {
 
         killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
 
-        player.sendMessage(CC_SOUP.translate("&7You have received &a+" + coins + " &7coins from killing &6" + player.getDisplayName() + "&7."));
-		
-		if (pd.getStats().get(StatSlot.CURRENT_STREAK) >= 10) {	  
+        PlayerData playerData = PlayerData.getByUuid(player.getUniqueId());
+        playerData.setCoins(playerData.getCoins() + 3);
+        player.sendMessage(CC_SOUP.translate("&bYou have received &e" + coins + " gold &band &e3 coins &bfor killing " + dead.getDisplayName() + "&b."));
+
+        pd.applyAssists(player, 3.21); //gives the assist.
+
+
+            if (pd.getStats().get(StatSlot.CURRENT_STREAK) >= 10) {
 		
 			for(Player player2 : Bukkit.getOnlinePlayers()) {
 				
@@ -331,9 +335,14 @@ public class ProfileHandler {
 			}
 			 ksEnded = true;
 		}
+
+        if (pd.getStats().get(StatSlot.CURRENT_STREAK) > pd.getStats().get(StatSlot.MAX_STREAK)) {
+            player.sendMessage(CC_SOUP.translate("&a&lNew record! &eYou died with a killstreak of &d" + (int)killerKitPvPProfile.getStats().get(StatSlot.MAX_STREAK) + "&e!"));
+        }
 		
 		if (killerKitPvPProfile.getStats().get(StatSlot.CURRENT_STREAK) > killerKitPvPProfile.getStats().get(StatSlot.MAX_STREAK)) {
             killerKitPvPProfile.getStats().set(StatSlot.MAX_STREAK, killerKitPvPProfile.getStats().get(StatSlot.CURRENT_STREAK));
+            player.sendMessage(CC_SOUP.translate("&a&lNew record! &eYou're on a killstreak of &d" + (int)killerKitPvPProfile.getStats().get(StatSlot.CURRENT_STREAK) + "&e!"));
         }
 
         if (killerKitPvPProfile.getSelectedKit() != null) {
@@ -382,13 +391,13 @@ public class ProfileHandler {
         PlayerUtils.resetInventory(player, GameMode.SURVIVAL);
         
 
-        player.getInventory().setItem(0, ib.withMaterial(Material.IRON_SWORD).withDisplayName(ChatColor.GOLD + "Unranked Queue" + ChatColor.GRAY + " (Right Click)").create());
+        player.getInventory().setItem(0, ib.withMaterial(Material.SLIME_BALL).withDisplayName(ChatColor.GOLD + "Unranked Queue" + ChatColor.GRAY + " (Right Click)").create());
         ib.reset();
-        player.getInventory().setItem(1, ib.withMaterial(Material.DIAMOND_SWORD).withDisplayName(ChatColor.GOLD + "Ranked Queue" + ChatColor.GRAY + " (Right Click)").create());
+        player.getInventory().setItem(1, ib.withMaterial(Material.MAGMA_CREAM).withDisplayName(ChatColor.GOLD + "Ranked Queue" + ChatColor.GRAY + " (Right Click)").create());
         ib.reset();
         
         for(PlayerRematchInvite pmi : KitsPlugin.getInstance().getMatchHandler().getAllPlayerRematches(player.getUniqueId())) {
-        	player.getInventory().setItem(2, Rematch.REMATCH_ITEM);
+        	player.getInventory().setItem(2, Rematch.REQUEST_REMATCH_ITEM);
         }
 
         player.getInventory().setItem(8, ib.withMaterial(Material.INK_SACK).withData((byte)1).withDisplayName(ChatColor.RED + "Return to " + ChatColor.BOLD + "Spawn" + ChatColor.GRAY + " (Right Click)").create());
@@ -430,9 +439,9 @@ public class ProfileHandler {
         Profile profile = Profile.getByPlayer(player);
         profile.setDuelMode(false);
         
-        player.getInventory().setItem(0, ib.withMaterial(Material.COMPASS).withDisplayName(ChatColor.GOLD + "Kit Selector" + ChatColor.GRAY + " (Right Click)").create());
-        player.getInventory().setItem(1, ib.reset().withMaterial(Material.BOOK).withDisplayName(ChatColor.GOLD + "Previous Kit" + ChatColor.GRAY + " (" + (profile.getLastKit() == null ? "None" : profile.getLastKit().getName()) + ")").create());
-        player.getInventory().setItem(4, ib.reset().withMaterial(Material.FIREBALL).withDisplayName(ChatColor.GOLD + "1v1" + ChatColor.GRAY + " (Right Click)").create());
+        player.getInventory().setItem(0, ib.withMaterial(Material.ENCHANTED_BOOK).withDisplayName(ChatColor.GOLD + "Kit Selector" + ChatColor.GRAY + " (Right Click)").create());
+        player.getInventory().setItem(1, ib.reset().withMaterial(Material.WATCH).withDisplayName(ChatColor.GOLD + "Previous Kit" + ChatColor.GRAY + " (" + (profile.getLastKit() == null ? "None" : profile.getLastKit().getName()) + ")").create());
+        player.getInventory().setItem(4, ib.reset().withMaterial(Material.EYE_OF_ENDER).withDisplayName(ChatColor.GOLD + "1v1" + ChatColor.GRAY + " (Right Click)").create());
         player.getInventory().setItem(8, ib.reset().withMaterial(Material.EMERALD).withDisplayName(ChatColor.GOLD + "Shop" + ChatColor.GRAY + " (Right Click)").create());
         GameHandler gh = KitsPlugin.getInstance().getGameHandler();
         if(gh.getActiveGame() != null) {

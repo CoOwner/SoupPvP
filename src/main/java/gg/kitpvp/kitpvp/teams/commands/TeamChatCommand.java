@@ -12,7 +12,7 @@ import rip.mine.spartan.command.Param;
 
 public class TeamChatCommand {
 
-    @Command(names = { "team chat", "t chat", "f chat", "faction chat", "fac chat", "team c", "t c", "f c", "faction c", "fac c", "mc" }, permission = "")
+    /*@Command(names = { "team chat", "t chat", "f chat", "faction chat", "fac chat", "team c", "t c", "f c", "faction c", "fac c", "mc" }, permission = "")
     public static void teamChat(Player sender, @Param(name = "chat mode", defaultValue = "toggle") String source) {
         Profile profile = Profile.getByUuid(sender.getUniqueId());
         PlayerTeam faction = profile.getFaction();
@@ -59,5 +59,5 @@ public class TeamChatCommand {
                 }
             }
         }
-    }
+    }*/
 }

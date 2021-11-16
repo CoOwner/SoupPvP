@@ -94,7 +94,7 @@ public class EloRangeTask extends BukkitRunnable {
         Bukkit.broadcastMessage("yup still searching");*/
 		long sec = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis() - time);
 		if (sec % 10 == 0){
-			player.sendMessage(ChatColor.YELLOW + "Searching for opponent... " + ChatColor.GOLD + "[" + profile.getEloMinRange() + " -> " + profile.getEloMaxRange() + "]");
+			player.sendMessage(ChatColor.GOLD + "Searching for an opponent... " + ChatColor.LIGHT_PURPLE + "[" + profile.getEloMinRange() + " -> " + profile.getEloMaxRange() + "]");
 		}
 	}
 	

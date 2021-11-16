@@ -9,6 +9,7 @@ import gg.kitpvp.kitpvp.KitsPlugin;
 import gg.kitpvp.kitpvp.match.loadouts.MatchLoadout;
 import gg.kitpvp.kitpvp.match.loadouts.gui.button.LoadoutUnrankedButton;
 import gg.kitpvp.kitpvp.profile.Profile;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.menu.Menu;
 import lombok.AllArgsConstructor;
@@ -24,7 +25,7 @@ public class UnrankedLoadoutSelectionMenu extends Menu {
 
     @Override
     public String getTitle(Player player) {
-        return "Unranked Queue";
+        return CC.B_BLUE + "Join Unranked Queue...";
     }
 
     @Override

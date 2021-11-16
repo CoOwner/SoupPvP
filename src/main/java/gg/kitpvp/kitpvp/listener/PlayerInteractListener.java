@@ -8,9 +8,9 @@ import gg.kitpvp.kitpvp.games.GamePlayerState;
 import gg.kitpvp.kitpvp.games.commands.GameLeaveCommand;
 import gg.kitpvp.kitpvp.games.commands.GameSpectateCommand;
 import gg.kitpvp.kitpvp.games.menu.GameMenu;
-import gg.kitpvp.kitpvp.killstreaks.Killstreak;
 import gg.kitpvp.kitpvp.kit.Kit;
 import gg.kitpvp.kitpvp.kit.menu.KitSelectMenu;
+import gg.kitpvp.kitpvp.kit.randomizer.KitRandomizerMenu;
 import gg.kitpvp.kitpvp.match.*;
 import gg.kitpvp.kitpvp.match.events.EloSearchExpireEvent;
 import gg.kitpvp.kitpvp.match.loadouts.MatchLoadout;
@@ -25,7 +25,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
@@ -63,7 +62,7 @@ public class PlayerInteractListener implements Listener {
 		Player player = e.getPlayer();
 		if(player != null) {
 			if(KitsPlugin.getInstance().getMatchHandler().inRankedQueue(player.getUniqueId())) {
-				player.sendMessage(ChatColor.RED + "Failed to find anyone in your elo range.");
+				player.sendMessage(ChatColor.RED + "There's no one online with your elo range.");
 			}
 		}
 		MatchHandler mh = KitsPlugin.getInstance().getMatchHandler();
@@ -88,22 +87,32 @@ public class PlayerInteractListener implements Listener {
 	@EventHandler
 	public void onInteractClick(InventoryClickEvent event) {
 		Player player = (Player)event.getWhoClicked();
-		Profile profile = Profile.getByUuid(player.getUniqueId());
-		
-		if(profile.isSpawnProt() || profile.isDuelMode() && !profile.isInMatch()) {
-			event.setCancelled(true);
+
+		if (player.hasMetadata("build")) {
 			return;
 		}
+
+		Profile profile = Profile.getByUuid(player.getUniqueId());
+
+		if(profile.isSpawnProt() || profile.isDuelMode() && !profile.isInMatch()) {
+			event.setCancelled(true);
+		}
+
+
 	}
 	
 	@EventHandler
-	public void onInteractClick(InventoryDragEvent event) {
+	public void onInteractDrag(InventoryDragEvent event) {
 		Player player = (Player)event.getWhoClicked();
+
+		if (player.hasMetadata("build")) {
+			return;
+		}
+
 		Profile profile = Profile.getByUuid(player.getUniqueId());
 		
 		if(profile.isSpawnProt() || profile.isDuelMode() && !profile.isInMatch()) {
 			event.setCancelled(true);
-			return;
 		}
 	}
 	
@@ -129,10 +138,10 @@ public class PlayerInteractListener implements Listener {
 			ItemMeta meta = event.getItem().getItemMeta();
 			if(meta == null) return;
 			if(meta.getDisplayName() == null) return;
-			if(meta.getDisplayName().equals(ChatColor.GOLD + "Kit Selector" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.COMPASS) {
+			if(meta.getDisplayName().equals(ChatColor.GOLD + "Kit Selector" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.ENCHANTED_BOOK) {
 				
 				if(this.hasCooldown(player, event)) return;
-				new KitSelectMenu().openMenu(player);
+				new KitRandomizerMenu(player).openMenu(player);
 				
 			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "Event Manager" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.NETHER_STAR) {
 				
@@ -140,7 +149,7 @@ public class PlayerInteractListener implements Listener {
 				new GameMenu().openMenu(player);
 				
 				//TODO: ADD BACK GAME MENU HERE
-			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "1v1" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.FIREBALL) {
+			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "1v1" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.EYE_OF_ENDER) {
 				
 				if(this.hasCooldown(player, event)) return;
 				player.teleport(KitsPlugin.getInstance().getProfileHandler().chooseDuelSpawnLocation());
@@ -150,7 +159,8 @@ public class PlayerInteractListener implements Listener {
 				profile.setSpawnProt(false);
 		        for (Match match : KitsPlugin.getInstance().getMatchHandler().getMatches()) {
 		        	if(match == null) continue;
-		        	if(match.getKitType() == null) continue;
+		        	if(match.getKitType() == null)
+		        		continue;
 		        	for (Player other : Bukkit.getOnlinePlayers()) {
 		        		for (Player member : match.getPlayers()) {
 		        			if (!match.contains(other) && !match.getSpectators().contains(other.getUniqueId())) {
@@ -163,7 +173,7 @@ public class PlayerInteractListener implements Listener {
 		        	}
 		        }
 
-			} else if(meta.getDisplayName().startsWith(ChatColor.GOLD + "Previous Kit") && event.getItem().getType() == Material.BOOK) {
+			} else if(meta.getDisplayName().startsWith(ChatColor.GOLD + "Previous Kit") && event.getItem().getType() == Material.WATCH) {
 				
 				if(this.hasCooldown(player, event)) return;
 				if (profile.getLastKit() != null) {
@@ -198,18 +208,18 @@ public class PlayerInteractListener implements Listener {
 				KitsPlugin.getInstance().getProfileHandler().addArenaItems(player);
 				player.updateInventory();
 	
-			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "Unranked Queue" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.IRON_SWORD) {
+			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "Unranked Queue" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.SLIME_BALL) {
 				
 				if(this.hasCooldown(player, event)) return;
 				new UnrankedLoadoutSelectionMenu().openMenu(player);
-			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "Ranked Queue" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.DIAMOND_SWORD) {
+			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "Ranked Queue" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.MAGMA_CREAM) {
 				if(this.hasCooldown(player, event)) return;
 				new RankedLoadoutSelectionMenu(null, true).openMenu(player);
 			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "Quick Queue" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.INK_SACK) {
 				
 				if(this.hasCooldown(player, event)) return;
 				KitsPlugin.getInstance().getMatchHandler().quickMatchQueue(player);
-			} else if(meta.getDisplayName().equals(Rematch.REMATCH_ITEM.getItemMeta().getDisplayName()) && event.getItem().getType() == Rematch.REMATCH_ITEM.getType()) {
+			} else if(meta.getDisplayName().equals(Rematch.REQUEST_REMATCH_ITEM.getItemMeta().getDisplayName()) && event.getItem().getType() == Rematch.REQUEST_REMATCH_ITEM.getType()) {
 				
 				if(this.hasCooldown(player, event)) return;
 				PlayerRematchInvite pri = null;
@@ -294,16 +304,6 @@ public class PlayerInteractListener implements Listener {
 				GameSpectateCommand.spectator(player);
 			}
 			ItemStack item = event.getItem();
-			for(Killstreak killstreak : KitsPlugin.getInstance().getKillstreakHandler().getKillstreaks()) {
-				if (item != null && item.getType() == killstreak.getIcon() && item.hasItemMeta()
-						&& item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(killstreak.getDisplayName())) {
-					killstreak.onActivate(player);
-					event.setUseInteractedBlock(Event.Result.DENY);
-					event.setUseItemInHand(Event.Result.DENY);
-					event.setCancelled(true);
-					break;
-				}
-			}
 			
 		}
 		

@@ -7,19 +7,26 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
+import static gg.kitpvp.kitpvp.match.MatchHandler.REMATCH_TIMEOUT;
+
 @Data
 public class Rematch {
 	
-    public static final ItemStack   REMATCH_ITEM;
- 
+    public static final ItemStack REQUEST_REMATCH_ITEM;
+    public static final ItemStack SENT_REMATCH_ITEM;
+    public static final ItemStack ACCEPT_REMATCH_ITEM;
+
     static {
 
-    	REMATCH_ITEM = new ItemStack(Material.BLAZE_POWDER);
-    	
-        ItemMeta meta = REMATCH_ITEM.getItemMeta();
-        meta.setDisplayName(ChatColor.GOLD + "Rematch Opponent" + ChatColor.GRAY + " (Right Click)");
+    	REQUEST_REMATCH_ITEM = new ItemStack(Material.DIAMOND);
+        SENT_REMATCH_ITEM = new ItemStack(Material.EMERALD);
+        ACCEPT_REMATCH_ITEM = new ItemStack(Material.EMERALD);
 
-        REMATCH_ITEM.setItemMeta(meta);
+        ItemMeta meta = REQUEST_REMATCH_ITEM.getItemMeta();
+        meta.setDisplayName(ChatColor.GOLD + "Request Rematch" + ChatColor.GRAY + " (Right Click)");
+
+        REQUEST_REMATCH_ITEM.setAmount(REMATCH_TIMEOUT);
+        REQUEST_REMATCH_ITEM.setItemMeta(meta);
     }
 
 }
