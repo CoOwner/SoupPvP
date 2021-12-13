@@ -4,10 +4,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>gg.kitpvp</groupId>
-    <artifactId>kitpvp</artifactId>
-    <version>1.0</version>
-    <name>KitPvP</name>
+    <groupId>rip.mine</groupId>
+    <artifactId>brawl</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>Brawl</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -56,9 +56,8 @@
         <dependency>
             <groupId>rip.mine</groupId>
             <artifactId>pivot</artifactId>
-            <version>0.1</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/Pivot.jar</systemPath>
+            <version>1.0-SNAPSHOT</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>rip.mine</groupId>
@@ -79,15 +78,13 @@
             <groupId>com.lunarclient</groupId>
             <artifactId>bukkitapi</artifactId>
             <version>1.0-SNAPSHOT</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/bukkitapi.jar</systemPath>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>rip.mine</groupId>
             <artifactId>spartan</artifactId>
             <version>1.0-SNAPSHOT</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/Spartan.jar</systemPath>
+            <scope>provided</scope>
         </dependency>
         <!-- Last version w/ 1.7_v4 nms support, don't want to use any possibly new api methods -->
         <dependency>

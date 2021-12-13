@@ -2,18 +2,15 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
-      <profile name="Annotation profile for KitPvP" enabled="true">
+      <profile name="Annotation profile for Brawl" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.22/lombok-1.18.22.jar" />
         </processorPath>
-        <module name="kitpvp" />
+        <module name="brawl" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="brawl" target="1.8" />
-    </bytecodeTargetLevel>
   </component>
 </project>
