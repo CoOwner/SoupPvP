@@ -23,6 +23,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.player.PlayerData;
 import rip.mine.pivot.util.CC;
 import rip.mine.pivot.util.TimeUtil;
@@ -156,12 +157,13 @@ public class KitPvPScoreGetter implements ScoreGetter {
 
         lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
 //        lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + deaths);
-//        lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(kills / deaths)));
+//        lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(pd.getStats().get(StatSlot.KDR)));
 
         int killStreak = (int) profile.getStats().get(StatSlot.CURRENT_STREAK);
+        int killStreakmax = (int) profile.getStats().get(StatSlot.MAX_STREAK);
 
         if (killStreak >= 1) {
-            lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKill Streak&7: &f" + killStreak);
+            lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + '/' + killStreakmax);
         }
 
         if (profile.getBounty() >= 1) {
@@ -182,9 +184,9 @@ public class KitPvPScoreGetter implements ScoreGetter {
                 lines.add(CC.B_YELLOW + "Capture Point" /*+ "N/E/S/NE, DIRECTION IN HERE."*/);
                 lines.add(CC.GRAY + "- " + CC.RESET + koth.getKothName());
                 if (koth.getContestingPlayer() != null) {
-                    if (player.hasPermission("kitpvp.admin") || player.hasMetadata("modmode")) {
-                        lines.add(CC.GRAY + "- " + CC.RESET + koth.getContestingPlayer().getName());
-                    }
+//                    if (player.hasPermission("kitpvp.admin") || player.hasMetadata("modmode")) {
+                    lines.add(CC.GRAY + "- " + CC.RESET + koth.getContestingPlayer().getName());
+//                    }
                     lines.add(CC.GRAY + "- " + CC.RESET + DurationFormatUtils.formatDuration(koth.getLength() + koth.getContestingTime() - System.currentTimeMillis(), "mm:ss") /*+ CC.GRAY + '/' + CC.RESET + DurationFormatUtils.formatDuration(koth.getLength(), "mm:ss")*/);
                 }
             }
@@ -235,32 +237,68 @@ public class KitPvPScoreGetter implements ScoreGetter {
 
         //scores.add(" " + CC.getUNICODE_ARROW_RIGHT() + " &cRank&7: &f" + kitPvPProfile.getGlobalRanking().displayerName);
 //        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&2Rating&7: &f" + dc.format(kitPvPProfile.getGlobalElo()));
-        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6Gold&7: &f" + dc.format(kitPvPProfile.getCoins()));
-        scores.add("");
 
         int kills = (int) kitPvPProfile.getStats().get(StatSlot.KILLS);
         int deaths = (int) kitPvPProfile.getStats().get(StatSlot.DEATHS);
 
-        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
-        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + deaths);
-        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(kills / deaths)));
+        GameHandler game = Brawl.getInstance().getGameHandler();
+        Koth koth = Brawl.getInstance().getActiveKoth();
 
-        int killStreak = (int) kitPvPProfile.getStats().get(StatSlot.CURRENT_STREAK);
+       if (game.getUpcomingGame() != null) {
+//           scores.add("&6&7" + PivotConstants.SB_BAR);
+           scores.add(CC_SOUP.translate("&a&lACTIVE GAME-EVENT"));
+           scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6&lName&7: &f" + game.getUpcomingGame().getName() + " &7(" + game.getPlayers().size() + "&7 players)"));
+           scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&e&lPrize&7: &f" + game.getUpcomingGame().getRewards()) + CC.GRAY + " (" + game.getUpcomingGame().getRewards().size() + ")");
+           scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&9Host&7: &f" + Bukkit.getPlayer(game.getUpcomingGame().getHost()).getName()));
+           scores.add("");
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + deaths);
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(kitPvPProfile.getStats().get(StatSlot.KDR))));
 
-        if (killStreak >= 3) {
-            scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKill Streak&7: &f" + killStreak + ChatColor.GRAY + " (" + (int) kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) + ")");
-        }
+           int killStreak = (int) kitPvPProfile.getStats().get(StatSlot.CURRENT_STREAK);
 
-        if (kitPvPProfile.getBounty() >= 50) {
-            scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&3Bounty&7: &f" + dc.format(kitPvPProfile.getBounty()));
-        }
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + ((kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) <= 1) ? "" : " (Best: " + (int) kitPvPProfile.getStats().get(StatSlot.MAX_STREAK)) + ")");
+           //           scores.add("&3&7" + PivotConstants.SB_BAR);
+
+       } else if (koth != null) {
+//           scores.add("&6&7" + PivotConstants.SB_BAR);
+           scores.add(CC_SOUP.translate("&a&lACTIVE SPAWN-EVENT"));
+           scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6&lName&7: &f" + koth.getKothName()));
+           scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&e&lParticipants&7: &f" + koth.getParticipants().size()));
+           scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&9Uptime&7: &f" + koth.getUptime()));
+           scores.add("");
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(kitPvPProfile.getStats().get(StatSlot.KDR))));
+
+           int killStreak = (int) kitPvPProfile.getStats().get(StatSlot.CURRENT_STREAK);
+
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + ((kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) <= 1) ? "" : " (Best: " + (int) kitPvPProfile.getStats().get(StatSlot.MAX_STREAK)) + ")");
+
+           if (kitPvPProfile.getBounty() >= 50) {
+               scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&3Bounty&7: &f" + dc.format(kitPvPProfile.getBounty()));
+           }
+           scores.add("&9&7" + PivotConstants.SB_BAR);
+       } else {
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6Gold&7: &f" + dc.format(kitPvPProfile.getCoins()));
+           scores.add("");
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + deaths);
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(kitPvPProfile.getStats().get(StatSlot.KDR))));
+
+           int killStreak = (int) kitPvPProfile.getStats().get(StatSlot.CURRENT_STREAK);
+
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + ((kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) <= 1) ? "" : " (Best: " + (int) kitPvPProfile.getStats().get(StatSlot.MAX_STREAK)) + ")");
+
+           if (kitPvPProfile.getBounty() >= 50) {
+               scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&3Bounty&7: &f" + dc.format(kitPvPProfile.getBounty()));
+           }
 
 
-        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&aGames Wins&7: &f" + kitPvPProfile.getEventWins().values()
-                .stream()
-                .mapToInt(Integer::intValue)
-                .sum());
-
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&aGames Wins&7: &f" + kitPvPProfile.getEventWins().values()
+                   .stream()
+                   .mapToInt(Integer::intValue)
+                   .sum());
+       }
         return scores;
     }
 

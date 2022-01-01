@@ -246,7 +246,10 @@ public class EliminationGame extends Game {
 		List<String> lines = new ArrayList<>();
 
 		lines.add(ChatColor.GOLD + "Event: " + ChatColor.YELLOW + getLongName());
-		lines.add(ChatColor.GOLD + "Alive: " + ChatColor.YELLOW + this.getPlayers(GamePlayerState.ALIVE).size() + "/" + this.getTotalPlayers());
+		lines.add(ChatColor.GOLD + "Alive: " + ChatColor.WHITE + this.getPlayers(GamePlayerState.ALIVE).size() + "/" + this.getTotalPlayers());
+		lines.add(ChatColor.GOLD + "Map: " + ChatColor.WHITE + this.getMap().getName());
+		lines.add(ChatColor.GOLD + "Host: " + ChatColor.WHITE + Bukkit.getPlayer(this.getHost()).getName());
+//		lines.add(ChatColor.GOLD + "Prize: " + ChatColor.WHITE + this.getRewards() + CC.GRAY + "(" + this.getRewards().size() + ")");
 //		lines.add(ChatColor.GOLD + "Round: " + ChatColor.YELLOW + this.round + ChatColor.GRAY + (this.state == GameState.FINISHED ? "" : (getTimer() >= 0 ? " (" + getTimer() + "s)" : "")));
 		lines.add(ChatColor.GRAY + ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + TimerSidebarProvider.STRAIGHT_LINE + TimerSidebarProvider.STRAIGHT_LINE);
 		if(this.state == GameState.STARTED){
@@ -287,7 +290,7 @@ public class EliminationGame extends Game {
 	
 	@Override
 	public String getDescription() {
-		return "Single elimination 1v1 brackets oriented";
+		return "Fight through rounds and beat your opponent in 1v1 duels. The last player standing wins! (1v1 brackets oriented)";
 	}
 
 	@Override

@@ -70,6 +70,10 @@ public class GameHandler {
 		this.invites.clear();
 
 //		Bukkit.broadcastMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + (uuid == null ? "Someone" : Bukkit.getPlayer(uuid).getDisplayName()) + ChatColor.YELLOW + " is hosting the " + ChatColor.GOLD + game.getName() + ChatColor.YELLOW + " event for a prize of " + ChatColor.GOLD + BukkitUtils.andJoin(game.getRewards(), false) + ChatColor.YELLOW + ".");
+
+		for(Player player : Bukkit.getOnlinePlayers()) {
+			new FancyMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "[Event] " + ChatColor.WHITE + upcomingGame.getLongName() + ChatColor.YELLOW + " will be starting in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(startTime) + ChatColor.YELLOW + "." + ChatColor.GRAY + " (Click to join)").tooltip(Arrays.asList(ChatColor.YELLOW + "Click to join " + ChatColor.GOLD + upcomingGame.getName() + ChatColor.YELLOW + ".")).command("/join").send(player);
+		}
 		Bukkit.broadcastMessage(CC_SOUP.translate("&7███████"));
 		Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6███&7██"));
 		Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6█&7████ &e&l[" + game.getLongName() + " Event]"));

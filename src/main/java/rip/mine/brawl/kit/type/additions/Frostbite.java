@@ -39,7 +39,7 @@ import java.util.concurrent.TimeUnit;
  * Date: 03/10/2020
  * Time: 21:52
  */
-public class Frostbite extends Kit {
+/*public class Frostbite extends Kit {
 
     @Override
     public List<String> getDescription() {
@@ -165,4 +165,4 @@ public class Frostbite extends Kit {
             }
         }
     }
-}
+}*/

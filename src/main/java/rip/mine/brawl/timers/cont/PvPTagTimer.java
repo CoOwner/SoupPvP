@@ -60,6 +60,12 @@ public class PvPTagTimer implements Listener {
                     return;
                 }
 
+                if (RegionUtil.inSpawn(p) && ((Player) e.getEntity()).getPlayer().getLocation().getBlockY() >= 23) {
+                    d.sendMessage(ChatColor.WHITE + p.getDisplayName() + ChatColor.RED + " is inside of spawn!");
+                    e.setCancelled(true);
+                    return;
+                }
+
                 //Clan clan = Clans.instance.getClanHandler().getByPlayer(d.getUniqueId());
                 if(d == null) {
                     return;
@@ -74,6 +80,15 @@ public class PvPTagTimer implements Listener {
                             d.sendMessage(ChatColor.YELLOW + "Be careful, " + ChatColor.DARK_GREEN + p.getName() + ChatColor.YELLOW + " is a member of your clan!");
                         }
                     }*/
+
+                    if (p.hasMetadata("VANISHED") || p.hasMetadata("invisible") || p.hasMetadata("hidden") || p.hasMetadata("ModMode")) {
+                        return;
+                    }
+
+                    if (kitPvPProfile.isDuelMode() || Brawl.getInstance().getGameHandler().getPlayers().contains(d.getUniqueId())) {
+
+                        return;
+                    }
 
 
 

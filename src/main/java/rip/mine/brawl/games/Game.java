@@ -67,6 +67,7 @@ public abstract class Game implements Listener {
     private double coins = 1;
     private Location location;
     private boolean randomLocations = false;
+    private boolean nofalldamage = false;
     private List<String> locationsNeeded;
     private List<String> rewards;
     protected GameMap map;
@@ -98,6 +99,7 @@ public abstract class Game implements Listener {
     }
 
 	public void finish() {
+
 
 		if(this.state != GameState.FINISHED) {
 			this.state = GameState.FINISHED;
@@ -135,6 +137,8 @@ public abstract class Game implements Listener {
 						addRewards();
 						players.clear();
 						blockData.clear();
+						Brawl.getInstance().getGameHandler().getCooldown().put(Brawl.getInstance().getGameHandler().getActiveGame(), System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(600L));
+
 						Brawl.getInstance().getGameHandler().destroy();
 						setTimer(-1);
 						this.cancel();
@@ -162,8 +166,6 @@ public abstract class Game implements Listener {
 			}.runTaskTimer(Brawl.getInstance(), 20L, 20L);
 
 		}
-
-		Brawl.getInstance().getGameHandler().getCooldown().put(Brawl.getInstance().getGameHandler().getActiveGame(), System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(600L));
 	}
 
 	public void addRewards() {
@@ -183,7 +185,7 @@ public abstract class Game implements Listener {
 			Profile profile = Profile.getByUuid(uuid);
 			Player player = Bukkit.getPlayer(uuid);
 			if(player != null) {
-				player.sendMessage(ChatColor.GREEN + "You have been awarded " + ChatColor.GOLD + coin + " coins" + ChatColor.GREEN + " for winning the event.");
+				player.sendMessage(ChatColor.GREEN + "You have been awarded " + ChatColor.GOLD + coin + " coins " + ChatColor.GREEN + "for winning the event.");
 			}
 			profile.setCoins(profile.getCoins() + coin);
 			System.out.println("EMILY I NEED TO PUT CRATE REWARD :(((((((((");
@@ -281,7 +283,7 @@ public abstract class Game implements Listener {
 			Bukkit.broadcastMessage(CC_SOUP.translate("&7███████"));
 			Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6███&7██"));
 			Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6█&7████ &6[" + getName() + " Event Winner]"));
-			Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6███&7██ &9" + BukkitUtils.andJoin(winners2, false, ChatColor.GRAY + ", ") + (winners.size() <= 1 ? " has " : " have ") + "&7won the event!"));
+			Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6███&7██ &9" + BukkitUtils.andJoin(winners2, false, ChatColor.GRAY + ", ") + (winners.size() <= 1 ? " &7has " : " &7have ") + "&7won the event!"));
 			Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6█&7████ " + CC.GRAY + "Opponents defeated: " + this.getTotalPlayers() / 2));
 			Bukkit.broadcastMessage(CC_SOUP.translate("&7██&6███&7██ " + CC.GRAY + "Event Type: " + '(' + (this.getName().contains("Team") ? "2v2" : "1v1")) + ')');
 			Bukkit.broadcastMessage(CC_SOUP.translate("&7███████"));

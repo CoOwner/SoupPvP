@@ -46,7 +46,7 @@ public class ScoreboardAnimation implements Runnable {
         this.mediaShow = this.mediaUrls[0];
 
         // times
-        this.mainNameTime = 7_500L; // 10 seconds - 10_000L
+        this.mainNameTime = 5_000L; // 10 seconds - 10_000L
         this.fastAnimationTime = 400L; // 0.7 second - 700L
         this.mediaChangeTime = 3_500L; // 5 seconds - 5_000L
         this.mediaTime = System.currentTimeMillis() + this.mediaChangeTime;
@@ -57,8 +57,8 @@ public class ScoreboardAnimation implements Runnable {
         this.titleCharArray = this.scoreboardTitle.toCharArray();
 
         // colours
-        this.firstColour = "&6&l";
-        this.secondColour = "&e&l";
+        this.firstColour = "&2&l";
+        this.secondColour = "&4&l";
         this.thirdColour = "&f&l";
 
         this.displayTitle = this.firstColour + this.scoreboardTitle;

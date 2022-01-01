@@ -166,6 +166,7 @@ public class ConnectionListener implements Listener {
                     player.hasMetadata("modmode") || player.hasMetadata("adminmode")) {
                 return;
             }
+
             System.out.println("==================================================================");
             System.out.println("COMBAT LOG!");
             System.out.println(" - " + CC.GREEN + player.getName() + " has combat logged and been fined $100.");

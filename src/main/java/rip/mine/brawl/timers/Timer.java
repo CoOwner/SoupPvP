@@ -136,7 +136,7 @@ public class Timer {
     	if (!timerPlayersMap.containsKey(uuid)) {
     		return;
     	}
-    	if (!((TimerType)timerPlayersMap.get(uuid)).timerMap.containsKey(ability)) {
+    	if (!(timerPlayersMap.get(uuid)).timerMap.containsKey(ability)) {
     		return;
     	}
     	TimerType timerType = (TimerType)timerPlayersMap.get(uuid);

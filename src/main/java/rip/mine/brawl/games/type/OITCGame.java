@@ -21,7 +21,6 @@ import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
@@ -30,6 +29,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
 import rip.mine.pivot.util.CC;
@@ -45,6 +45,7 @@ import java.util.concurrent.TimeUnit;
 public class OITCGame extends Game {
 	{
 		this.setRandomLocations(true);
+		this.setNofalldamage(true);
 		this.setRewards(Arrays.asList("250 coins"));
 		this.setLocationsNeeded(Arrays.asList("SpectatorLobby", "Lobby"));
 		this.setCoins(250);
@@ -83,9 +84,10 @@ public class OITCGame extends Game {
 					if(teleport) {
 						player.teleport(this.getLocation());
 					}
-					rip.mine.brawl.timers.Timer.addTimer(player, "Invincibility", TimeUnit.SECONDS.toMillis(3L), false);
+					Timer.addTimer(player, "Invincibility", TimeUnit.SECONDS.toMillis(3L), false);
 					Bukkit.getScheduler().runTaskLater(Brawl.getInstance(), () -> {
 						player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 64, 0));
+						((CraftPlayer) player).getHandle().getDataWatcher().watch(9, (byte) 0);
 					}, 4L);
 					Bukkit.getScheduler().runTaskLater(Brawl.getInstance(), () -> {
 						this.apply(player);
@@ -104,7 +106,7 @@ public class OITCGame extends Game {
 		item.setItemMeta(meta);
 		player.getInventory().addItem(item);
 		
-		item = new ItemStack(Material.WOOD_PICKAXE);
+		item = new ItemStack(Material.DIAMOND_PICKAXE);
 		meta = item.getItemMeta();
 		meta.spigot().setUnbreakable(true);
 		item.setItemMeta(meta);
@@ -231,6 +233,8 @@ public class OITCGame extends Game {
 
 		//lines.add(ChatColor.GOLD + "Event: " + ChatColor.WHITE + getName());
 		lines.add(ChatColor.GOLD + "Alive: " + ChatColor.WHITE + this.getPlayers(GamePlayerState.ALIVE).size() + "/" + this.getTotalPlayers());
+		lines.add(ChatColor.GOLD + "Map: " + ChatColor.WHITE + this.getMap().getName());
+		lines.add(ChatColor.GOLD + "Host: " + ChatColor.WHITE + Bukkit.getPlayer(this.getHost()).getName());
 
 		if(this.state == GameState.STARTED) {
 
@@ -264,6 +268,7 @@ public class OITCGame extends Game {
 			Player winner = Bukkit.getPlayer(this.winners.get(0));
 			lines.add(ChatColor.GRAY + ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + TimerSidebarProvider.STRAIGHT_LINE + TimerSidebarProvider.STRAIGHT_LINE);
 			lines.add(ChatColor.GOLD + "Winner: " + ChatColor.WHITE + (this.winners.get(0) == null ? "None" : (winner == null ? SimpleOfflinePlayer.getByUuid(winners.get(0)).getName() : winner.getName())));
+			lines.add(ChatColor.GOLD + "Prize: " + ChatColor.WHITE + this.getRewards() + CC.GRAY + "(" + this.getRewards().size() + ")");
 		}
 		return lines;
 	}
@@ -278,18 +283,15 @@ public class OITCGame extends Game {
 	
 	            if (event.getDamager() instanceof Player) {
 	                damager = (Player) event.getDamager();
-	            }
-	            else if (event.getDamager() instanceof Projectile) {
+	            } else if (event.getDamager() instanceof Projectile) {
 	                Projectile projectile = (Projectile) event.getDamager();
 	
 	                if (projectile.getShooter() instanceof Player) {
 	                    damager = (Player) projectile.getShooter();
-	                }
-	                else {
+	                } else {
 	                    return;
 	                }
-	            }
-	            else {
+	            } else {
 	                return;
 	            }
 
@@ -298,21 +300,43 @@ public class OITCGame extends Game {
 	            		event.setCancelled(true);
 	            		return;
 	            	}
-	            	
+
 	            	if(this.state != GameState.STARTED) {
 	            		event.setCancelled(true);
 	            	} else if(event.getCause() == EntityDamageEvent.DamageCause.FALL) {
 						event.setCancelled(true);
 	            	} else if(Timer.hasTimer(damaged, "Invincibility")) {
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
+	            		System.out.println("invicibility");
 	            		event.setCancelled(true);
 	            		damager.sendMessage(ChatColor.RED + damaged.getName() + " still has invincibility!");
 	            	} else if(Timer.hasTimer(damager, "Invincibility")) {
+	            		System.out.println("DAMAGE YOURSELF XDDDDDDDDDDDDDDDDDDDDD");
 	            		damager.sendMessage(ChatColor.RED + "You still have your invincibility timer!");
 	            		event.setCancelled(true);
 	            	} else if (event.getDamager() instanceof Projectile) {
 	            		event.setDamage(100);
 	            	}
-	            	
+
 	            }
     		}
         }
@@ -329,7 +353,8 @@ public class OITCGame extends Game {
 	                	player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + TimeUtil.niceTime(rip.mine.brawl.timers.Timer.getRemaining(player.getUniqueId(), "Thrust Jump"), true) + ChatColor.RED + " before using this again!");
 	                	return;
 		        	}
-					rip.mine.brawl.timers.Timer.addTimer(player.getUniqueId(), "Thrust Jump", TimeUnit.SECONDS.toMillis(15), true);
+					Timer.addTimer(player.getUniqueId(), "Thrust Jump", TimeUnit.SECONDS.toMillis(5), true);
+					XPBarTimer.runXpBar(player, 5);
 					LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Thrust Jump", 15L, TimeUnit.SECONDS, Material.FEATHER));
 					player.setVelocity(event.getPlayer().getEyeLocation().getDirection().multiply(1.9));
 //            player.playSound(player.getLocation(), Sound.FIREWORK_LARGE_BLAST2, 5F, 1F);
@@ -342,10 +367,15 @@ public class OITCGame extends Game {
     @EventHandler(priority = EventPriority.HIGH)
     public void onPlayerDeath(PlayerDeathEvent event) {
     	Game game = Brawl.getInstance().getGameHandler().getActiveGame();
+    	Player player = event.getEntity();
 		if (game != null && game instanceof OITCGame) {
 			if(this.players.containsKey(event.getEntity().getUniqueId()) && this.players.get(event.getEntity().getUniqueId()) == GamePlayerState.ALIVE) {
+
 				event.setDroppedExp(0);
 				event.getDrops().clear();
+				player.setExp(0.0F);
+				player.setLevel(0);
+
 				if(event.getEntity().getKiller() != null) {
 					this.addKill(event.getEntity().getKiller().getUniqueId());
 					event.getEntity().getKiller().getInventory().addItem(new ItemStack(Material.ARROW));
@@ -365,7 +395,7 @@ public class OITCGame extends Game {
     		                }
     		            });
     		    	}
-					event.getEntity().getKiller().addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 4, 2));
+					event.getEntity().getKiller().addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 5, 2));
 //					this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + event.getEntity().getName() + ChatColor.GRAY + "[" + getKills(event.getEntity().getUniqueId()) + ChatColor.GRAY + "]" + ChatColor.YELLOW + " killed by " + ChatColor.WHITE + event.getEntity().getKiller().getName() + ChatColor.GRAY + "[" + getKills(event.getEntity().getKiller().getUniqueId()) + ChatColor.GRAY + "]" + ChatColor.YELLOW + ".");
 				}
 				this.respawn(event.getEntity().getUniqueId(), false);
@@ -425,7 +455,7 @@ public class OITCGame extends Game {
 	
 	@Override
 	public String getDescription() {
-		return "Sniper. One shot, one kill! Last man standing wins!";
+		return "Shoot enemies with your bow or slay them with your sword to reach a score of 20. Bringing back the COD BOIII vibes.";
 	}
 
 	@Override
@@ -448,7 +478,7 @@ public class OITCGame extends Game {
 
 	@Override
 	public Integer getMinPlayers() {
-		return 15;
+		return 8;
 	}
 
 	@Override

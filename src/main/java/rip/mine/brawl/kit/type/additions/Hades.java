@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit;
  * Date: 03/10/2020
  * Time: 21:52
  */
-public class Hades extends Kit {
+/*public class Hades extends Kit {
 
     @Override
     public List<String> getDescription() {
@@ -166,4 +166,4 @@ public class Hades extends Kit {
         }
         return null;
     }
-}
+}*/

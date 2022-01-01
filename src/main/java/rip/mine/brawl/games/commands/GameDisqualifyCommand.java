@@ -41,8 +41,8 @@ public class GameDisqualifyCommand {
 
             sender.sendMessage(CC.RED + "You have kicked " + data.getDisplayRank().getPrefix() + target.getDisplayName() + CC.RED + " for " + '\'' + CC.GRAY + reason + CC.RED + '\'');
 
-            gh.broadcast(data.getDisplayRank().getPrefix() + target.getDisplayName() + CC.RED + " was disqualified for teaming by an staff member. " + CC.GRAY + '(' + gh.getActiveGame().getPlayers().size() + '/' + gh.getActiveGame().getMaxPlayers() + ')');
             target.sendMessage(ChatColor.RED + "You were disqualified for '" + CC.GRAY + reason + CC.RED + "' from the event by a staff member.");
+            gh.broadcast(data.getDisplayRank().getPrefix() + target.getDisplayName() + CC.RED + " was disqualified for teaming by an staff member. " + CC.GRAY + '(' + gh.getActiveGame().getPlayers().size() + '/' + gh.getActiveGame().getMaxPlayers() + ')');
         }
         if( (game = gh.getActiveGame()) != null && game.getPlayers().containsKey(target.getUniqueId()) && game.getPlayers().get(target.getUniqueId()) != GamePlayerState.REMOVED) {
             game.eliminate(target.getUniqueId());
@@ -55,8 +55,8 @@ public class GameDisqualifyCommand {
 
             sender.sendMessage(CC.RED + "You have kicked " + data.getDisplayRank().getPrefix() + target.getDisplayName() + CC.RED + " from the event for " + '\'' + CC.GRAY + reason + CC.RED + '\'');
 
-            gh.broadcast(data.getDisplayRank().getPrefix() + ' ' + target.getDisplayName() + CC.RED + " was disqualified for teaming by an staff member. " + CC.GRAY + '(' + gh.getActiveGame().getPlayers().size() + '/' + gh.getActiveGame().getMaxPlayers() + ')');
             target.sendMessage(ChatColor.RED + "You were disqualified for '" + CC.GRAY + "teaming" + CC.RED + "' from the event by a staff member.");
+            gh.broadcast(data.getDisplayRank().getPrefix() + ' ' + target.getDisplayName() + CC.RED + " was disqualified for teaming by an staff member. " + CC.GRAY + '(' + gh.getActiveGame().getPlayers().size() + '/' + gh.getActiveGame().getMaxPlayers() + ')');
 
             if(game.isTeamsEnabled()) {
                 GameTeam team = game.getTeamByUUID(target.getUniqueId());

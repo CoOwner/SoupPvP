@@ -48,11 +48,11 @@ public class StatsCommand {
 //        sender.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "Remember: " + ChatColor.YELLOW + "You can use our leaderboard GUI!");
         sender.sendMessage(ChatColor.YELLOW + " Kills: " + ChatColor.WHITE + (int) pd.getStats().get(StatSlot.KILLS));
         sender.sendMessage(ChatColor.YELLOW + " Deaths: " + ChatColor.WHITE + (int) pd.getStats().get(StatSlot.DEATHS));
-        sender.sendMessage(ChatColor.YELLOW + " K/D Ratio: " + ChatColor.WHITE + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(kills / deaths)));
+        sender.sendMessage(ChatColor.YELLOW + " K/D Ratio: " + ChatColor.WHITE + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(pd.getStats().get(StatSlot.KDR))));
         sender.sendMessage(ChatColor.YELLOW + " Killstreak: " + ChatColor.WHITE + (int) pd.getStats().get(StatSlot.CURRENT_STREAK));
         sender.sendMessage(ChatColor.YELLOW + " Maximum Killstreak: " + ChatColor.WHITE + (int) pd.getStats().get(StatSlot.MAX_STREAK));
         sender.sendMessage(ChatColor.YELLOW + " Event Wins: " + ChatColor.WHITE + (int) pd.getStats().get(StatSlot.EVENT_WINS));
-        sender.sendMessage(ChatColor.YELLOW + " Coins: " + ChatColor.WHITE + pd.getCoins());
+        sender.sendMessage(ChatColor.YELLOW + " Gold: " + ChatColor.WHITE + NumbersFormat.KDR_FORMAT.format(pd.getCoins()));
         sender.sendMessage(ChatColor.YELLOW + " Bounty: " + ChatColor.WHITE + pd.getBounty());
 
         if (arena) {

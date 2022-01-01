@@ -1,5 +1,7 @@
 package rip.mine.brawl.games.type;
 
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.games.Game;
 import rip.mine.brawl.games.GamePlayerState;
@@ -8,6 +10,7 @@ import rip.mine.brawl.match.loadouts.MatchLoadout;
 import rip.mine.brawl.match.loadouts.defaults.RefillLoadout;
 import rip.mine.brawl.scoreboard.constants.TimerSidebarProvider;
 import rip.mine.brawl.timers.Timer;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.util.SimpleOfflinePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -54,6 +57,8 @@ public class OMAGame extends Game {
 			Player player = Bukkit.getPlayer(uuid);
 			if(player != null && this.players.get(uuid) == GamePlayerState.ALIVE) {
 				loadout.clone(player);
+				player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20 * 7, 0));
+				player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 20 * 5, 0));
 //				rip.mine.brawl.timers.Timer.addTimer(player, "Invincibility", TimeUnit.SECONDS.toMillis(7L), false); //todo: check this
 			}
 		}
@@ -145,6 +150,7 @@ public class OMAGame extends Game {
 					}
 				}
 				this.state = GameState.ENDED;
+				this.broadcast(CC_SOUP.translate("&9You have played on the map &2" + this.getMap().getName()));
 				this.finish();
 			} else {
 				Player player = Bukkit.getPlayer(uuid);
@@ -162,6 +168,9 @@ public class OMAGame extends Game {
 
 		//lines.add(ChatColor.GOLD + "Event: " + ChatColor.WHITE + getName());
 		lines.add(ChatColor.GOLD + "Alive: " + ChatColor.WHITE + this.getPlayers(GamePlayerState.ALIVE).size() + "/" + this.getTotalPlayers());
+		lines.add(ChatColor.GOLD + "Map: " + ChatColor.WHITE + this.getMap().getName());
+		lines.add(ChatColor.GOLD + "Host: " + ChatColor.WHITE + Bukkit.getPlayer(this.getHost()).getName());
+		lines.add(ChatColor.GOLD + "Prize: " + ChatColor.WHITE + this.getRewards() + CC.GRAY + "(" + this.getRewards().size() + ")");
 		if(Timer.hasTimer(player, "Invincibility")) {
 			lines.add(ChatColor.GOLD + "Grace Period: " + ChatColor.WHITE + TimeUtil.niceTime(rip.mine.brawl.timers.Timer.getRemaining(player.getUniqueId(), "Invincibility"), true));
 		}

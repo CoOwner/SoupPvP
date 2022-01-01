@@ -23,6 +23,7 @@ import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.player.PlayerData;
 import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.PlayerUtils;
@@ -323,12 +324,17 @@ public class ProfileHandler {
             }
         }
 
+        if (player.hasPermission("kitpvp.donator")) {
+            killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + getWorth(dead));
+        }
+
         killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
 
         PlayerData playerData = PlayerData.getByUuid(player.getUniqueId());
         playerData.setCoins(playerData.getCoins() + 3);
 //        player.sendMessage(CC_SOUP.translate("&a&lKILL! &7on " + playerData.getPrefix().getStyle() + dead.getDisplayName()));
-        player.sendMessage(CC_SOUP.translate("&a&lKILL! &6+" + coins + "g &b+3C earned for killing " + dead.getDisplayName() + CC.GRAY + '!'));
+//        player.sendMessage(CC_SOUP.translate("&a&lKILL! &6+" + coins + "g &b+3C earned for killing " + dead.getDisplayName() + CC.GRAY + '!'));
+        player.sendMessage(CC_SOUP.translate("&7[&6" + coins + "g&7 " + PivotConstants.SPLITTER + " &b+3Coins&7] earned for slaying " + dead.getDisplayName() + CC.GRAY + '!'));
 
 
 //        if (dead.getUniqueId().equals("43654ea3-05d3-4268-96bf-dc9374e6b803")) {

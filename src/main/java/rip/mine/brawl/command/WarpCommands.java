@@ -38,7 +38,7 @@ public class WarpCommands {
 		sender.sendMessage(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 51));
 		sender.sendMessage(ChatColor.GOLD.toString() + "Warp List");
 		for(Warp warp : warpHandler.getWarps().values()) {
-			sender.sendMessage(ChatColor.YELLOW + "- " + ChatColor.LIGHT_PURPLE + warp.getName() + ((warp.getKit() != null) ? ChatColor.GREEN + "[" + (warp.getKit()).getName() + "]" : null));
+			sender.sendMessage(ChatColor.YELLOW + "- " + ChatColor.LIGHT_PURPLE + warp.getName() + ((warp.getKit() != null) ? ChatColor.GREEN + " [" + (warp.getKit()).getName() + "]" : ""));
 		}
 		sender.sendMessage(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + Strings.repeat("-", 51));
 	}

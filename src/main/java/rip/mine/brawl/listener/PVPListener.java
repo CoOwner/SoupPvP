@@ -111,8 +111,14 @@ public class PVPListener implements Listener {
 	@EventHandler
 	public void onEntityDamage(EntityDamageEvent event) {
         boolean inSpawn = RegionUtil.inSpawn(event.getEntity().getLocation());
+        Game game = Brawl.getInstance().getGameHandler().getActiveGame();
 
         if (inSpawn) {
+            event.setCancelled(true);
+            return;
+        }
+
+        if (event.getCause() == DamageCause.FALL && !event.getEntity().hasMetadata("JumpDamage") && game.isNofalldamage()) {
             event.setCancelled(true);
             return;
         }
@@ -128,6 +134,9 @@ public class PVPListener implements Listener {
         Player dead = event.getEntity();
         Player killer = dead.getKiller();
 
+        dead.setExp(0.0F);
+        dead.setLevel(0);
+        event.setDroppedExp(0);
 
         event.setDeathMessage(null);
         dead.setVelocity(new Vector(0, 0, 0));
