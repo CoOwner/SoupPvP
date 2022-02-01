@@ -36,7 +36,6 @@ public class DamageListener implements Listener {
             }
 
             if (pd.isDuelMode() || Brawl.getInstance().getGameHandler().getPlayers().contains(player.getUniqueId())) {
-
                 return;
             }
 

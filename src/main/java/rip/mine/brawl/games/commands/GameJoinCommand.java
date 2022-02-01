@@ -31,7 +31,7 @@ public class GameJoinCommand {
     		return;
     	}
     	
-    	if( !Brawl.getInstance().getSpectatorHandler().inSpectator(sender.getUniqueId()) && (profile.isSpawnProt())) {
+    	if(!Brawl.getInstance().getSpectatorHandler().inSpectator(sender.getUniqueId()) && (profile.isSpawnProt())) {
     		
     		if(Brawl.getInstance().getMatchHandler().getMatch(sender) != null) {
     			sender.sendMessage(ChatColor.RED + "You cannot join until your match is over.");

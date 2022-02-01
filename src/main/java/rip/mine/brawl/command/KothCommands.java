@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 public class KothCommands {
 
 	@Command(names = {"KOTH Activate", "KOTH Active", "events activate"}, permission = "op")
-	public static void start(Player sender, @Param(name = "name") String name, @Param(name = "time (in seconds)", defaultValue = "150", wildcard = true) int time) {
+	public static void start(Player sender, @Param(name = "name") String name, @Param(name = "time (in seconds)", defaultValue = "180", wildcard = true) int time) {
 		Koth koth = Brawl.getInstance().getActiveKoth();
 		Region region = Brawl.getInstance().getRegionHandler().getRegion("koth_" + name.toLowerCase());
 

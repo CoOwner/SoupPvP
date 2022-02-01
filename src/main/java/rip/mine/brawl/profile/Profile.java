@@ -4,10 +4,13 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.lunarclient.bukkitapi.LunarClientAPI;
+import com.lunarclient.bukkitapi.object.TitleType;
 import com.mongodb.BasicDBList;
 import com.mongodb.BasicDBObject;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.UpdateOptions;
+import org.github.paperspigot.Title;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.games.Game;
 import rip.mine.brawl.kit.Kit;
@@ -34,7 +37,9 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 import rip.mine.pivot.player.PlayerData;
 import rip.mine.pivot.util.CC;
+import rip.mine.pivot.util.PlayerUtil;
 
+import java.time.Duration;
 import java.util.*;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
@@ -192,6 +197,12 @@ public class Profile {
 //                            "for dealing " + ChatColor.AQUA + ChatColor.BOLD + percent + "%" + ChatColor.YELLOW + " of the damage to " + ChatColor.GOLD + getPlayer().getDisplayName() + ChatColor.YELLOW + ".");
 
                     damager.sendMessage(CC.B_GREEN + "ASSIST! " + CC.GRAY + percent + "% on " + getPlayer().getDisplayName() + CC.AQUA + " +1C" + ' ' + CC.GOLD + '+' + tok + 'g');
+                    if (PlayerUtil.getVersion(killer) == 47) {
+                        killer.sendTitle(String.valueOf(Title.DEFAULT_FADE_IN), CC_SOUP.translate("&a&lYou got an assist"));
+                    } else {
+                        LunarClientAPI.getInstance().sendTitle(killer, TitleType.TITLE, CC_SOUP.translate("&a&lYou got an assist"), Duration.ofMillis(5000));
+                        LunarClientAPI.getInstance().sendTitle(killer, TitleType.SUBTITLE, CC_SOUP.translate(killer.getDisplayName() + "&7&o has assisted you on " + getPlayer().getDisplayName()), Duration.ofMillis(6000));
+                    }
 
                     assisters.add(damager.getName());
                     playerData.setCoins(playerData.getCoins() + 1);

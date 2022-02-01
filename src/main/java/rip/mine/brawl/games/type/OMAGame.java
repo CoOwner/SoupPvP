@@ -150,7 +150,7 @@ public class OMAGame extends Game {
 					}
 				}
 				this.state = GameState.ENDED;
-				this.broadcast(CC_SOUP.translate("&9You have played on the map &2" + this.getMap().getName()));
+//				this.broadcast(CC_SOUP.translate("&9You have played on the map &2" + this.getMap().getName()));
 				this.finish();
 			} else {
 				Player player = Bukkit.getPlayer(uuid);
@@ -170,7 +170,7 @@ public class OMAGame extends Game {
 		lines.add(ChatColor.GOLD + "Alive: " + ChatColor.WHITE + this.getPlayers(GamePlayerState.ALIVE).size() + "/" + this.getTotalPlayers());
 		lines.add(ChatColor.GOLD + "Map: " + ChatColor.WHITE + this.getMap().getName());
 		lines.add(ChatColor.GOLD + "Host: " + ChatColor.WHITE + Bukkit.getPlayer(this.getHost()).getName());
-		lines.add(ChatColor.GOLD + "Prize: " + ChatColor.WHITE + this.getRewards() + CC.GRAY + "(" + this.getRewards().size() + ")");
+		lines.add(ChatColor.GOLD + "Prize: " + ChatColor.WHITE + this.getRewards() + CC.GRAY + " (" + this.getRewards().size() + ")");
 		if(Timer.hasTimer(player, "Invincibility")) {
 			lines.add(ChatColor.GOLD + "Grace Period: " + ChatColor.WHITE + TimeUtil.niceTime(rip.mine.brawl.timers.Timer.getRemaining(player.getUniqueId(), "Invincibility"), true));
 		}

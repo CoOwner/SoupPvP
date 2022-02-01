@@ -499,7 +499,7 @@ public class ProfileHandler {
         } else {
             player.getInventory().setItem(3, ib.reset().withMaterial(Material.NETHER_STAR).withDisplayName(ChatColor.AQUA + "Event Manager" + ChatColor.GRAY + " (Right Click)").create());
         }
-        player.getInventory().setItem(4, ib.reset().withMaterial(Material.MAP).withDisplayName("%MAP%").create());
+        player.getInventory().setItem(4, ib.reset().withMaterial(Material.MAP).withDisplayName("%MAP%").create()); //if you left click, it allows you to spectate around the map :D
         player.getInventory().setItem(5, ib.reset().withMaterial(Material.EYE_OF_ENDER).withDisplayName(ChatColor.AQUA + "1v1" + ChatColor.GRAY + " (Right Click)").create());
         player.getInventory().setItem(7, ib.reset().withMaterial(Material.NAME_TAG).withDisplayName(ChatColor.GOLD + "Statistics" + ChatColor.GRAY + " (Right Click)").create());
         player.getInventory().setItem(8, ib.reset().withMaterial(Material.GOLD_INGOT).withDisplayName(ChatColor.GOLD + "Gold Shop" + ChatColor.GRAY + " (Right Click)").create());

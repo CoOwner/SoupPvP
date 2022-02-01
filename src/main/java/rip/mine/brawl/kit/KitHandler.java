@@ -25,6 +25,7 @@ public class KitHandler {
                      Kit kit = (Kit) kitClass.newInstance();
                      kits.add(kit);
 
+                     kit.setup();
                      Bukkit.getPluginManager().registerEvents(kit, Brawl.getInstance());
 
                  }
@@ -39,6 +40,7 @@ public class KitHandler {
                      Kit kit = (Kit) kitClass.newInstance();
                      kits.add(kit);
 
+                     kit.setup();
                      Bukkit.getPluginManager().registerEvents(kit, Brawl.getInstance());
 
                  }

@@ -38,7 +38,9 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.util.CC;
+import rip.mine.pivot.util.PlayerUtil;
 import rip.mine.pivot.util.TimeUtil;
+import rip.mine.spartan.util.PlayerUtils;
 
 import java.util.Iterator;
 import java.util.List;
@@ -139,7 +141,9 @@ public class PVPListener implements Listener {
         event.setDroppedExp(0);
 
         event.setDeathMessage(null);
+
         dead.setVelocity(new Vector(0, 0, 0));
+
         for (Iterator<UUID> it = Timer.timerPlayersMap.keySet().iterator(); it.hasNext(); ) {
             UUID key = it.next();
             for (Iterator<String> iter = Timer.timerPlayersMap.get(key).timerMap.keySet().iterator(); iter.hasNext(); ) {
@@ -271,7 +275,7 @@ public class PVPListener implements Listener {
                         .findFirst()
                         .orElse(null);
 
-                //todo: Re-add this, removed so i can test the killing and lagging shit.
+
                 if (deathData != null) {
                     if (++deathData.count >= 3) {
                         if (System.currentTimeMillis() < deathData.lastDeath) {
@@ -343,7 +347,7 @@ public class PVPListener implements Listener {
                 }
 //            }.runTaskLater(Brawl.getInstance(), 2L);
             }.runTaskLater(Brawl.getInstance(), 2L);
-        } else if (type == Material.MUSHROOM_SOUP) {
+        } else if (type == Material.MUSHROOM_SOUP || type == Material.TRIPWIRE_HOOK) {
             new BukkitRunnable() {
                 @Override
                 public void run() {
@@ -373,7 +377,7 @@ public class PVPListener implements Listener {
 
         if (type == Material.MUSHROOM_SOUP
                 || type.name().endsWith("_HELMET")
-                || type.name().endsWith("_BOOTS")) {
+                || type.name().endsWith("_BOOTS") || type == Material.TRIPWIRE_HOOK) {
             return;
         }
 

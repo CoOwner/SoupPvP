@@ -63,6 +63,7 @@ public class ConnectionListener implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player p = event.getPlayer();
 
+        p.setWalkSpeed(0.2F);
         event.setJoinMessage(null);
         p.setMetadata("JumpDamage", new FixedMetadataValue(Brawl.getInstance(), null));
         if(!event.getPlayer().hasPlayedBefore()) {

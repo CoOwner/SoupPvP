@@ -36,6 +36,7 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import rip.mine.pivot.util.CC;
 
 import java.util.List;
 import java.util.Map.Entry;
@@ -155,6 +156,10 @@ public class PlayerInteractListener implements Listener {
 			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "Statistics" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.NAME_TAG) {
 
 				player.performCommand("stats " + player.getName() + " -a");
+
+			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "Gold Shop" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.GOLD_INGOT) {
+
+				player.sendMessage(CC.RED + "The gold shop is being worked on...");
 
 			} else if(meta.getDisplayName().equals(ChatColor.AQUA + "1v1" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.EYE_OF_ENDER) {
 

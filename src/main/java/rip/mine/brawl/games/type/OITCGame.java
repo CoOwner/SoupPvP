@@ -106,7 +106,7 @@ public class OITCGame extends Game {
 		item.setItemMeta(meta);
 		player.getInventory().addItem(item);
 		
-		item = new ItemStack(Material.DIAMOND_PICKAXE);
+		item = new ItemStack(Material.WOOD_PICKAXE);
 		meta = item.getItemMeta();
 		meta.spigot().setUnbreakable(true);
 		item.setItemMeta(meta);
@@ -330,7 +330,7 @@ public class OITCGame extends Game {
 	            		event.setCancelled(true);
 	            		damager.sendMessage(ChatColor.RED + damaged.getName() + " still has invincibility!");
 	            	} else if(Timer.hasTimer(damager, "Invincibility")) {
-	            		System.out.println("DAMAGE YOURSELF XDDDDDDDDDDDDDDDDDDDDD");
+//	            		System.out.println("DAMAGE YOURSELF XDDDDDDDDDDDDDDDDDDDDD");
 	            		damager.sendMessage(ChatColor.RED + "You still have your invincibility timer!");
 	            		event.setCancelled(true);
 	            	} else if (event.getDamager() instanceof Projectile) {
@@ -355,7 +355,7 @@ public class OITCGame extends Game {
 		        	}
 					Timer.addTimer(player.getUniqueId(), "Thrust Jump", TimeUnit.SECONDS.toMillis(5), true);
 					XPBarTimer.runXpBar(player, 5);
-					LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Thrust Jump", 15L, TimeUnit.SECONDS, Material.FEATHER));
+					LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Thrust Jump", 5L, TimeUnit.SECONDS, Material.FEATHER));
 					player.setVelocity(event.getPlayer().getEyeLocation().getDirection().multiply(1.9));
 //            player.playSound(player.getLocation(), Sound.FIREWORK_LARGE_BLAST2, 5F, 1F);
 					player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 1F, 1F);
@@ -368,6 +368,8 @@ public class OITCGame extends Game {
     public void onPlayerDeath(PlayerDeathEvent event) {
     	Game game = Brawl.getInstance().getGameHandler().getActiveGame();
     	Player player = event.getEntity();
+
+//		PlayerUtils.animateDeath(player, event.getEntity().getKiller()); //todo: DO NOT USE THIS! IT DROPS FUCKING ITEMS.
 		if (game != null && game instanceof OITCGame) {
 			if(this.players.containsKey(event.getEntity().getUniqueId()) && this.players.get(event.getEntity().getUniqueId()) == GamePlayerState.ALIVE) {
 

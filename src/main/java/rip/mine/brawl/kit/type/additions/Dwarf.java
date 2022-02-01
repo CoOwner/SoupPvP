@@ -32,10 +32,6 @@ import java.util.concurrent.TimeUnit;
 
 public class Dwarf extends Kit {
 
-    {
-        this.setDisabled(true);
-    }
-
     @Getter
     private final HashMap<UUID, Float> chargeup = new HashMap<>();
 
@@ -69,11 +65,14 @@ public class Dwarf extends Kit {
                 for(Player player : Bukkit.getOnlinePlayers()) {
                     if(hasEquipped(player) && !Timer.hasTimer(player, "Charge Up")) {
                         if(!player.isSneaking()) {
+//                            player.setWalkSpeed(0.2F);
                             chargeup.put(player.getUniqueId(), Math.max(0.0F, chargeup.getOrDefault(player.getUniqueId(), 0F) - 0.1F)); // don't go under 0
                         } else {
                             if(chargeup.getOrDefault(player.getUniqueId(), 0F) < 1.0F) {
+//                                player.setWalkSpeed(0.9F);
                                 chargeup.put(player.getUniqueId(), chargeup.getOrDefault(player.getUniqueId(), 0F) + 0.1F);
                                 if(chargeup.get(player.getUniqueId()) >= 1.0F) {
+//                                    player.setWalkSpeed(0.2F);
                                     player.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "Charger is ready!");
                                 }
 

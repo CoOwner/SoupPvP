@@ -39,7 +39,7 @@ public class KitRandomizerMenu extends Menu {
     public Map<Integer, Button> getButtons(Player player) {
         Map<Integer, Button> buttons = Maps.newHashMap();
 
-        int slot = 1;
+        int slot = 10;
 
         for(Kit kit : Brawl.getInstance().getKitHandler().getKits()) {
             if(kit.isDisabled() && !player.hasPermission("kit.*")) {

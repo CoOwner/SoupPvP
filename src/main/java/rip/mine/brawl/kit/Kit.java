@@ -80,6 +80,7 @@ public abstract class Kit implements Listener, Comparable {
 
         pd.getStats().getKitStats(this).setUses(pd.getStats().getKitStats(this).getUses() + 1);
 
+        player.setWalkSpeed(0.2F); //speed change
         pd.save();
     }
 

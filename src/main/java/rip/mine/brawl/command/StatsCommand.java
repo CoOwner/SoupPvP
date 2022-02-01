@@ -27,7 +27,7 @@ import java.util.UUID;
 
 public class StatsCommand {
 
-    @Command(names = "stats", permission = "")
+    @Command(names = {"stats", "statistic"}, permission = "")
     public static void stats(CommandSender sender, @Param(name = "name", defaultValue = "self") Player target, @Flag(value = "a", description = "View Arena Information") boolean arena) {
 //        String name = username.getName();
 //        SimpleOfflinePlayer player = SimpleOfflinePlayer.getByName(name); //not getting the DATABASE Player.
@@ -66,6 +66,67 @@ public class StatsCommand {
             sender.sendMessage(ChatColor.YELLOW + "  Rating: " + ChatColor.WHITE + pd.getGlobalElo());// get the division maybe?
         }
             sender.sendMessage(ChatColor.GRAY + PivotConstants.CHAT_BAR);
+    }
+
+    @Command(names = "stats reset", permission = "kitpvp.stats.reset")
+    public static void statsReset(Player sender, @Param(name = "target") String target) {
+        Profile profile = Profile.getByUuid(Bukkit.getOfflinePlayer(target).getUniqueId());
+        SimpleOfflinePlayer offlinePlayer = SimpleOfflinePlayer.getByUuid(Bukkit.getOfflinePlayer(target).getUniqueId());
+
+        if (profile.getName() == null) {
+            sender.sendMessage(ChatColor.RED + "That player does not exist!");
+            return;
+        }
+
+        profile.getStats().set(StatSlot.KILLS, 0);
+        profile.getStats().set(StatSlot.DEATHS, 0);
+        profile.getStats().set(StatSlot.KDR, 0);
+        profile.getStats().set(StatSlot.CURRENT_STREAK, 0);
+        profile.getStats().set(StatSlot.MAX_STREAK, 0);
+        profile.getStats().set(StatSlot.DUEL_WINS, 0);
+        profile.getStats().set(StatSlot.DUEL_LOSSES, 0);
+        profile.getStats().set(StatSlot.WLR, 0);
+        profile.getStats().set(StatSlot.EVENT_WINS, 0);
+        profile.getStats().set(StatSlot.WINSTREAK, 0);
+        profile.getStats().set(StatSlot.WINSTREAK_MAX, 0);
+
+        profile.save();
+
+        sender.sendMessage(ChatColor.YELLOW + "You have reset " + ChatColor.AQUA + profile.getName() + "'s " + ChatColor.YELLOW + " stats.");
+        sender.sendMessage(CC.B_YELLOW + "To reset the entire profile, /profile reset <name>");
+    }
+
+    @Command(names = "profile reset", permission = "kitpvp.profile.reset")
+    public static void profileReset(Player sender, @Param(name = "target") String target) {
+        Profile profile = Profile.getByUuid(Bukkit.getOfflinePlayer(target).getUniqueId());
+        SimpleOfflinePlayer offlinePlayer = SimpleOfflinePlayer.getByUuid(Bukkit.getOfflinePlayer(target).getUniqueId());
+
+        if (profile.getName() == null) {
+            sender.sendMessage(ChatColor.RED + "That player does not exist!");
+            return;
+        }
+
+        profile.getStats().set(StatSlot.KILLS, 0);
+        profile.getStats().set(StatSlot.DEATHS, 0);
+        profile.getStats().set(StatSlot.KDR, 0);
+        profile.getStats().set(StatSlot.CURRENT_STREAK, 0);
+        profile.getStats().set(StatSlot.MAX_STREAK, 0);
+        profile.getStats().set(StatSlot.DUEL_WINS, 0);
+        profile.getStats().set(StatSlot.DUEL_LOSSES, 0);
+        profile.getStats().set(StatSlot.WLR, 0);
+        profile.getStats().set(StatSlot.EVENT_WINS, 0);
+        profile.getStats().set(StatSlot.WINSTREAK, 0);
+        profile.getStats().set(StatSlot.WINSTREAK_MAX, 0);
+        profile.setCoins(0);
+        profile.setBounty(0);
+        profile.setAchievements(null);
+        profile.setSelectedKit(null);
+        profile.setLastLoadout(null);
+        profile.setLastKit(null);
+
+        profile.save();
+
+        sender.sendMessage(ChatColor.YELLOW + "You have reset " + ChatColor.AQUA + profile.getName() + "'s " + ChatColor.YELLOW + " stats.");
     }
 
     @Command(names = { "leaderboards", "lb", "statstop", "toplb" } , permission = "")

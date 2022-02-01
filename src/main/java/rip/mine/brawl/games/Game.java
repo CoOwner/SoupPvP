@@ -137,7 +137,7 @@ public abstract class Game implements Listener {
 						addRewards();
 						players.clear();
 						blockData.clear();
-						Brawl.getInstance().getGameHandler().getCooldown().put(Brawl.getInstance().getGameHandler().getActiveGame(), System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(600L));
+						Brawl.getInstance().getGameHandler().getCooldown().put(Brawl.getInstance().getGameHandler().getActiveGame(), System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(			600L));
 
 						Brawl.getInstance().getGameHandler().destroy();
 						setTimer(-1);

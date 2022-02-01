@@ -57,9 +57,9 @@ public class ScoreboardAnimation implements Runnable {
         this.titleCharArray = this.scoreboardTitle.toCharArray();
 
         // colours
-        this.firstColour = "&2&l";
-        this.secondColour = "&4&l";
-        this.thirdColour = "&f&l";
+        this.firstColour = "&6&l";
+        this.secondColour = "&e&l";
+        this.thirdColour = "&8&l";
 
         this.displayTitle = this.firstColour + this.scoreboardTitle;
         this.newTitle = this.scoreboardTitle;

@@ -23,7 +23,8 @@ public class GameForceStartCommand {
     		sender.sendMessage(ChatColor.RED + "There is no events active.");
     	} else {
     		gh.setStartTime(0);
-    		Bukkit.broadcastMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + gh.getUpcomingGame().getName() + ChatColor.YELLOW + " has forcefully started.");
+//    		Bukkit.broadcastMessage(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + gh.getUpcomingGame().getName() + ChatColor.YELLOW + " has forcefully started.");
+    		Bukkit.broadcastMessage(CC.translate("&7The countdown was skipped and the game was forcefully started by " + sender.getDisplayName()));
     	}
     }
     

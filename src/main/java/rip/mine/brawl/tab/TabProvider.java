@@ -15,7 +15,8 @@ import java.util.stream.Collectors;
 /**
  * Created by DaddyDombo daddydombo@gmail.com on 9/22/2020.
  */
-public class TabProvider implements LayoutProvider {
+public class
+TabProvider implements LayoutProvider {
 
     public static DecimalFormat dc = new DecimalFormat("##,###");
 

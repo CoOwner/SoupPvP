@@ -47,6 +47,8 @@ public class NukeKillStreak extends KillStreak implements Listener {
 
                 item.setDurability((short) 10);
 
+//                player.sendMessage(CC.RED + "You cannot execute more than one nuke at a time."); //for green ink sack (10)
+
                 player.updateInventory();
 
                 this.users.add(player.getUniqueId());

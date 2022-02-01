@@ -46,10 +46,10 @@ public class KitCommands {
             if (kit.isDisabled()) {
                 sender.sendMessage(ChatColor.RED + "This kit is disabled");
                 sender.sendMessage(ChatColor.RED + "Reason: " + ChatColor.YELLOW + "unknown.");
+                sender.sendMessage(CC_SOUP.translate("&c&lTHIS KIT IS DISABLED, BUT YOU HAVE ACCESS TO IT SINCE YOU'RE OPPED."));
+                sender.sendMessage(CC_SOUP.translate("&7&oUse this at your own risk."));
                 return;
             }
-            sender.sendMessage(CC_SOUP.translate("&c&lTHIS KIT IS DISABLED, BUT YOU HAVE ACCESS TO IT SINCE YOU'RE OPPED."));
-            sender.sendMessage(CC_SOUP.translate("&7&oUse this at your own risk."));
         }
 
     	if (!profile.ownsKit(kit)) {

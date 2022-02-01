@@ -187,7 +187,8 @@ public class KitPvPScoreGetter implements ScoreGetter {
 //                    if (player.hasPermission("kitpvp.admin") || player.hasMetadata("modmode")) {
                     lines.add(CC.GRAY + "- " + CC.RESET + koth.getContestingPlayer().getName());
 //                    }
-                    lines.add(CC.GRAY + "- " + CC.RESET + DurationFormatUtils.formatDuration(koth.getLength() + koth.getContestingTime() - System.currentTimeMillis(), "mm:ss") /*+ CC.GRAY + '/' + CC.RESET + DurationFormatUtils.formatDuration(koth.getLength(), "mm:ss")*/);
+//                    lines.add(CC.GRAY + "- " + CC.RESET + DurationFormatUtils.formatDuration(koth.getLength() + koth.getContestingTime() - System.currentTimeMillis(), "mm:ss") /*+ CC.GRAY + '/' + CC.RESET + DurationFormatUtils.formatDuration(koth.getLength(), "mm:ss")*/);
+                    lines.add(CC.GRAY + "- " + CC.RESET + DurationFormatUtils.formatDuration(System.currentTimeMillis() - koth.getUptime(), "mm:ss") /*+ CC.GRAY + '/' + CC.RESET + DurationFormatUtils.formatDuration(koth.getLength(), "mm:ss")*/);
                 }
             }
             if (PlayerTimer.isOnCooldown("pvpTag", player) || PlayerTimer.isOnCooldown("enderpearl", player) || PlayerTimer.isOnCooldown("spawn", player)) {
@@ -212,6 +213,8 @@ public class KitPvPScoreGetter implements ScoreGetter {
         List<String> scores = new ArrayList<>();
 
         DecimalFormat dc = NumberUtil.decimalFormat;
+
+        PlayerData data = PlayerData.getByUuid(kitPvPProfile.getUuid());
 
 //        if (player.hasMetadata("frozen")) {
 //            scores.add("LOL1");
@@ -251,13 +254,15 @@ public class KitPvPScoreGetter implements ScoreGetter {
            scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&e&lPrize&7: &f" + game.getUpcomingGame().getRewards()) + CC.GRAY + " (" + game.getUpcomingGame().getRewards().size() + ")");
            scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&9Host&7: &f" + Bukkit.getPlayer(game.getUpcomingGame().getHost()).getName()));
            scores.add("");
-           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
-           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + deaths);
-           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(kitPvPProfile.getStats().get(StatSlot.KDR))));
+//           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
+//           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + deaths);
+           scores.add(CC.translate("&6&lPlayer"));
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6KDR&7: &f" + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(kitPvPProfile.getStats().get(StatSlot.KDR)) + CC.GRAY + " (" + kills + '/' + deaths + ")"));
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6Balance&7: &f" + CC.D_GREEN + "$" + CC.GREEN + dc.format(kitPvPProfile.getCoins()) + CC.GRAY + "/" + CC.GOLD + data.getCoins() + CC.YELLOW + " ⛃");
 
            int killStreak = (int) kitPvPProfile.getStats().get(StatSlot.CURRENT_STREAK);
 
-           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + ((kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) <= 1) ? "" : " (Best: " + (int) kitPvPProfile.getStats().get(StatSlot.MAX_STREAK)) + ")");
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + ((kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) <= 1) ? "" : " (Best: " + (int) kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) + ")"));
            //           scores.add("&3&7" + PivotConstants.SB_BAR);
 
        } else if (koth != null) {
@@ -265,21 +270,22 @@ public class KitPvPScoreGetter implements ScoreGetter {
            scores.add(CC_SOUP.translate("&a&lACTIVE SPAWN-EVENT"));
            scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6&lName&7: &f" + koth.getKothName()));
            scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&e&lParticipants&7: &f" + koth.getParticipants().size()));
-           scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&9Uptime&7: &f" + koth.getUptime()));
+           scores.add((ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&9Uptime&7: &f" + DurationFormatUtils.formatDuration(System.currentTimeMillis() - koth.getUptime(), "mm:ss")));
            scores.add("");
-           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
-           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(kitPvPProfile.getStats().get(StatSlot.KDR))));
+//           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6KDR&7: &f" + (deaths == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format(kitPvPProfile.getStats().get(StatSlot.KDR)) + CC.GRAY + " (" + kills + '/' + deaths + ")"));
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6Balance&7: &f" + CC.D_GREEN + "$" + CC.GREEN + dc.format(kitPvPProfile.getCoins()) + CC.GRAY + "/" + CC.GOLD + data.getCoins() + CC.YELLOW + "⛃");
 
            int killStreak = (int) kitPvPProfile.getStats().get(StatSlot.CURRENT_STREAK);
 
-           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + ((kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) <= 1) ? "" : " (Best: " + (int) kitPvPProfile.getStats().get(StatSlot.MAX_STREAK)) + ")");
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + ((kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) <= 1) ? "" : " (Best: " + (int) kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) + ")"));
 
            if (kitPvPProfile.getBounty() >= 50) {
                scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&3Bounty&7: &f" + dc.format(kitPvPProfile.getBounty()));
            }
-           scores.add("&9&7" + PivotConstants.SB_BAR);
+//           scores.add("&9&7" + PivotConstants.SB_BAR);
        } else {
-           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6Gold&7: &f" + dc.format(kitPvPProfile.getCoins()));
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6Balance&7: &f" + CC.D_GREEN + "$" + CC.GREEN + dc.format(kitPvPProfile.getCoins()) + CC.GRAY + "/" + CC.GOLD + data.getCoins() + CC.YELLOW + "⛃");
            scores.add("");
            scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + kills);
            scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + deaths);
@@ -287,7 +293,7 @@ public class KitPvPScoreGetter implements ScoreGetter {
 
            int killStreak = (int) kitPvPProfile.getStats().get(StatSlot.CURRENT_STREAK);
 
-           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + ((kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) <= 1) ? "" : " (Best: " + (int) kitPvPProfile.getStats().get(StatSlot.MAX_STREAK)) + ")");
+           scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + ((kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) <= 1) ? "" : " (Best: " + (int) kitPvPProfile.getStats().get(StatSlot.MAX_STREAK) + ")"));
 
            if (kitPvPProfile.getBounty() >= 50) {
                scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&3Bounty&7: &f" + dc.format(kitPvPProfile.getBounty()));
