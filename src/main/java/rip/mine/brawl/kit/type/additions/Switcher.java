@@ -55,13 +55,14 @@ public class Switcher extends Kit {
 
     @Override
     public int getCost() {
-        return 6000;
+        return 2000;
     }
 
     @Override
     public void onSelect(Player player) {
         player.setMetadata("requireLand", new FixedMetadataValue(Brawl.getInstance(), true));
-        snowballUses.put(player.getUniqueId(), 3);
+        snowballUses.remove(player.getUniqueId());
+        snowballUses.put(player.getUniqueId(), 5);
     }
 
     @Override
@@ -76,7 +77,7 @@ public class Switcher extends Kit {
     @Override
     public Items getItems() {
         return new Items(ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
-                ItemBuilder.of(Material.SNOW_BALL).name(ChatColor.GOLD + "Snowball" + ChatColor.GRAY + " (Right Click)").amount(3).enchant(Enchantment.DURABILITY, 0).build());
+                ItemBuilder.of(Material.SNOW_BALL).name(ChatColor.GOLD + "Snowball" + ChatColor.GRAY + " (Right Click)").amount(5).enchant(Enchantment.DURABILITY, 0).build());
     }
 
     @EventHandler
@@ -101,7 +102,7 @@ public class Switcher extends Kit {
                 }
 
                 if (snowballUses.get(player.getUniqueId()) < 1) {
-                    player.sendMessage(ChatColor.RED + "You have ran out of snowballs!");
+                    player.sendMessage(ChatColor.RED + "You have ran out of snowballs");
                     return;
                 }
 
@@ -126,11 +127,11 @@ public class Switcher extends Kit {
 
                 Bukkit.getScheduler().runTaskLater(Brawl.getInstance(), () -> {
                     if(hasEquipped(player)) {
-                        int uses = Math.min(3, snowballUses.get(player.getUniqueId()) + 1);
+                        int uses = Math.min(5, snowballUses.get(player.getUniqueId()) + 1);
                         snowballUses.replace(player.getUniqueId(), uses);
 
                         for (ItemStack itemStack : player.getInventory()) {
-                            if (itemStack != null && itemStack.getType() == Material.FIREBALL) {
+                            if (itemStack != null && itemStack.getType() == Material.SNOW_BALL) {
                                 itemStack.setAmount(uses);
                                 break;
                             }
@@ -140,9 +141,9 @@ public class Switcher extends Kit {
                     }
                 }, 20L * 10);
 
-                Timer.addTimer(player.getUniqueId(), "Switcher", TimeUnit.SECONDS.toMillis(5), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Switcher", 5L, TimeUnit.SECONDS, Material.SNOW_BALL));
-                XPBarTimer.runXpBar(player, 5);
+                Timer.addTimer(player.getUniqueId(), "Switcher", TimeUnit.SECONDS.toMillis(2), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Switcher", 2L, TimeUnit.SECONDS, Material.SNOW_BALL));
+                XPBarTimer.runXpBar(player, 2);
             }
         }
     }
@@ -160,8 +161,8 @@ public class Switcher extends Kit {
                     shooter.teleport(event.getEntity());
                     event.getEntity().teleport(shooterLoc);
 
-                    shooter.sendMessage(ChatColor.YELLOW + "You've switched " + ChatColor.GOLD + ((Player) event.getEntity()).getName() + ChatColor.YELLOW + '!');
-                    ((Player) event.getEntity()).sendMessage(ChatColor.YELLOW + "You were switched by " + ChatColor.GOLD + shooter.getName() + ChatColor.YELLOW + "!");
+                    shooter.sendMessage(ChatColor.YELLOW + "You've switched " + ChatColor.GOLD + (event.getEntity()).getName() + ChatColor.YELLOW + '!');
+                    (event.getEntity()).sendMessage(ChatColor.YELLOW + "You were switched by " + ChatColor.GOLD + shooter.getName() + ChatColor.YELLOW + "!");
                 }
             }
         }
