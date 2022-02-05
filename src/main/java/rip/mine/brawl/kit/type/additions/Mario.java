@@ -9,6 +9,7 @@ import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.timers.Timer;
+import rip.mine.brawl.util.DurationFormatter;
 import rip.mine.brawl.util.XPBarTimer;
 import lombok.Getter;
 import org.bukkit.*;
@@ -126,6 +127,11 @@ public class Mario extends Kit {
                 // We have this check in order to prevent people glitching back into Spawn in mid air - C0an.
                 if(player.hasMetadata("requireLand")) {
                     player.sendMessage(ChatColor.RED + "You must land on the ground once you leave Spawn to use this!");
+                    return;
+                }
+
+                if(Timer.hasTimer(player, "Charge Up")) {
+                    player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Charge Up"), true) + ChatColor.RED + " before using this again!");
                     return;
                 }
 
