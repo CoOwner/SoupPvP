@@ -27,7 +27,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-public class Runner extends Kit {
+public class Sprinter extends Kit {
 
     @Override
     public Material getIcon() {
