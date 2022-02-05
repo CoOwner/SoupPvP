@@ -1,7 +1,61 @@
 package rip.mine.brawl.kit.type.additions;
 
+import org.bukkit.Material;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.entity.EntityRegainHealthEvent;
+import rip.mine.brawl.kit.Kit;
+
+import java.util.List;
+
+import com.lunarclient.bukkitapi.LunarClientAPI;
+import com.lunarclient.bukkitapi.object.LCCooldown;
+import rip.mine.brawl.Brawl;
+import rip.mine.brawl.kit.Kit;
+import rip.mine.brawl.kit.item.Armor;
+import rip.mine.brawl.kit.item.Items;
+import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.region.Tag;
+import rip.mine.brawl.timers.Timer;
+import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
+import rip.mine.brawl.util.particles.ParticleEffect;
+import org.bukkit.*;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
+import org.bukkit.block.Sign;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.FallingBlock;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerToggleSneakEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
+import rip.mine.spartan.util.ItemBuilder;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
 //disabled cause snail kit can be abused with this
-/*public class Tank extends Kit {
+public class Tank extends Kit {
+
+    {
+        this.setDisabled(true);
+    }
 
     @Override
     public Material getIcon() {
@@ -19,15 +73,15 @@ package rip.mine.brawl.kit.type.additions;
     @Override
     public Armor getArmor() {
         return Armor.of(ItemBuilder.of(Material.IRON_HELMET).build(),
-                ItemBuilder.of(Material.DIAMOND_CHESTPLATE).build(),
-                ItemBuilder.of(Material.DIAMOND_LEGGINGS).build(),
+                ItemBuilder.of(Material.IRON_CHESTPLATE).build(),
+                ItemBuilder.of(Material.IRON_LEGGINGS).build(),
                 ItemBuilder.of(Material.DIAMOND_BOOTS).build());
     }
 
     @Override
     public PotionEffect[] getPotionEffects() {
         return new PotionEffect[]{
-                new PotionEffect(PotionEffectType.SLOW, Integer.MAX_VALUE, 0)
+                new PotionEffect(PotionEffectType.SLOW, Integer.MAX_VALUE, 1)
         };
     }
 
@@ -79,4 +133,4 @@ package rip.mine.brawl.kit.type.additions;
             }
         }
     }
-}*/
+}
