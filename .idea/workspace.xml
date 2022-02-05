@@ -4,72 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3c54f8b0-82a7-4fc8-b907-431e4f604645" name="Changes" comment="just pushing massive stuff">
-      <change afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/map/MapRenderertest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/Brawl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/Brawl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KitCommands.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KitCommands.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/SpawnCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/SpawnCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/GameHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/GameHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/archive/TheBridgeGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/archive/TheBridgeGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/archive/ThimbleGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/archive/ThimbleGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/commands/GameForceStartCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/commands/GameForceStartCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/BedWarsGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/BedWarsGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/BlockPartyGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/BlockPartyGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/DeathRaceGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/DeathRaceGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/DropperGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/DropperGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/OITCGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/OITCGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/OMAGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/OMAGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/ParkourGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/ParkourGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/SpleefGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/SpleefGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/SumoFFAGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/SumoFFAGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/ThimbleGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/ThimbleGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/Kit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/Kit.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/Rank.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/Rank.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/randomizer/KitRandomizerMenu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/randomizer/KitRandomizerMenu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Barbarian.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Barbarian.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Chemist.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Chemist.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Gambler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Gambler.java" afterDir="false" />
+    <list default="true" id="3c54f8b0-82a7-4fc8-b907-431e4f604645" name="Changes" comment="Changed OITC weapons &amp; changes inside the gamemode">
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Mario.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Mario.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Runner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Sprinter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Switcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Switcher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Tank.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Tank.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/ConnectionListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/ConnectionListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PVPListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PVPListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PlayerInteractListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PlayerInteractListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/nametags/KitPvPNametagProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/nametags/KitPvPNametagProvider.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/profile/Profile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/profile/Profile.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/brawl-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/target/brawl-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KitCommands.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KitCommands.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/SpawnCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/SpawnCommand.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/GameHandler$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/GameHandler$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/TheBridgeGame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/TheBridgeGame$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/ThimbleGame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/ThimbleGame$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/Kit.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/Kit.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/Rank.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/Rank.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/randomizer/KitRandomizerMenu.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/randomizer/KitRandomizerMenu.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Barbarian.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Barbarian.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Chemist.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Chemist.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Gambler$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Gambler.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Runner.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Switcher.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Switcher.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ConnectionListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ConnectionListener.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$2.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$DeathData.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$DeathData.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PlayerInteractListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PlayerInteractListener.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/Profile.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/Profile.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-archiver/pom.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-archiver/pom.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/createdFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/inputFiles.lst" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -153,7 +89,49 @@
       <option name="project" value="LOCAL" />
       <updated>1641040971849</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Kill boosting changed from 3 to 5">
+      <created>1644024387097</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1644024387097</updated>
+    </task>
+    <task id="LOCAL-00004" summary="renamed the runner to sprinter">
+      <created>1644024398903</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1644024398903</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Brought tank back to the kit selection">
+      <created>1644024414602</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1644024414602</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Quality of life changes">
+      <created>1644024567874</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1644024567874</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Fixed switcher auto snowball regen">
+      <created>1644024592244</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1644024592244</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Changed OITC weapons &amp; changes inside the gamemode">
+      <created>1644024624494</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1644024624494</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -172,7 +150,14 @@
     <MESSAGE value="inb4 my pc dies like b4 :D" />
     <MESSAGE value="push for me to work when im at resort later" />
     <MESSAGE value="just pushing massive stuff" />
-    <option name="LAST_COMMIT_MESSAGE" value="just pushing massive stuff" />
+    <MESSAGE value="Kill boosting changed from 3 to 5" />
+    <MESSAGE value="renamed the runner to sprinter" />
+    <MESSAGE value="Brought tank back to the kit selection" />
+    <MESSAGE value="Quality of life changes" />
+    <MESSAGE value="Fixed switcher auto snowball regen" />
+    <MESSAGE value="Changed OITC weapons" />
+    <MESSAGE value="Changed OITC weapons &amp; changes inside the gamemode" />
+    <option name="LAST_COMMIT_MESSAGE" value="Changed OITC weapons &amp; changes inside the gamemode" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -41,10 +41,6 @@ import java.util.concurrent.TimeUnit;
 
 public class Tamer extends Kit {
 
-    {
-        this.setDisabled(true);
-    }
-
     private final Map<UUID, Entity> horseMap = Maps.newHashMap();
 
     @Override

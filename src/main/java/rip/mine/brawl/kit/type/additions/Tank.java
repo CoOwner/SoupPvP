@@ -53,10 +53,6 @@ import java.util.concurrent.TimeUnit;
 //disabled cause snail kit can be abused with this
 public class Tank extends Kit {
 
-    {
-        this.setDisabled(true);
-    }
-
     @Override
     public Material getIcon() {
         return Material.DIAMOND_CHESTPLATE;
