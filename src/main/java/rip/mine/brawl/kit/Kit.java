@@ -1,5 +1,6 @@
 package rip.mine.brawl.kit;
 
+import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.profile.Profile;
@@ -12,6 +13,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
+import rip.mine.brawl.util.XPBarTimer;
 
 import java.util.List;
 
@@ -37,6 +39,7 @@ public abstract class Kit implements Listener, Comparable {
             player.removePotionEffect(potion.getType());
         }
 
+        XPBarTimer.remove(player.getPlayer());
         onSelect(player);
 
         player.sendMessage(CC_SOUP.getMENU_BAR());
@@ -81,6 +84,11 @@ public abstract class Kit implements Listener, Comparable {
         pd.getStats().getKitStats(this).setUses(pd.getStats().getKitStats(this).getUses() + 1);
 
         player.setWalkSpeed(0.2F); //speed change
+
+//        if(player.hasMetadata("CopyCat")) {
+//            player.removeMetadata("CopyCat", Brawl.getInstance());
+//        }
+
         pd.save();
     }
 

@@ -95,7 +95,7 @@ public class Profile {
     
     private long combatTaggedTil;
     private BukkitRunnable tpTask;
-
+ 
     private boolean build;
 
     private boolean duelMode;
@@ -184,8 +184,6 @@ public class Profile {
         List<String> assisters = new ArrayList<>();
         for (UUID uuid : damageReceived.keySet()) {
             Player damager = Bukkit.getPlayer(uuid);
-            Profile profile = Profile.getByUuid(damager.getUniqueId());
-            PlayerData playerData = PlayerData.getByUuid(damager.getUniqueId());
 
             if (damager != null && damager != killer) {
                 double pct = getPctDamaged(damager);
@@ -193,7 +191,12 @@ public class Profile {
                     double tokens = pct * finalTokens;
                     String tok = Style.DOUBLE_FORMAT.format(tokens);
                     String percent = Style.DOUBLE_FORMAT.format(pct * 100D);
-//                    damager.sendMessage(ChatColor.YELLOW + "You received " + ChatColor.AQUA + tok + " credits " + ChatColor.YELLOW + "and " + ChatColor.AQUA + "1 coin " + ChatColor.YELLOW +
+                    Profile profile = Profile.getByUuid(damager.getUniqueId());
+                    PlayerData playerData = PlayerData.getByUuid(damager.getUniqueId());
+                    assisters.add(damager.getName());
+//                    playerData.setCoins(playerData.getCoins() + 1);
+
+                    //                    damager.sendMessage(ChatColor.YELLOW + "You received " + ChatColor.AQUA + tok + " credits " + ChatColor.YELLOW + "and " + ChatColor.AQUA + "1 coin " + ChatColor.YELLOW +
 //                            "for dealing " + ChatColor.AQUA + ChatColor.BOLD + percent + "%" + ChatColor.YELLOW + " of the damage to " + ChatColor.GOLD + getPlayer().getDisplayName() + ChatColor.YELLOW + ".");
 
                     damager.sendMessage(CC.B_GREEN + "ASSIST! " + CC.GRAY + percent + "% on " + getPlayer().getDisplayName() + CC.AQUA + " +1C" + ' ' + CC.GOLD + '+' + tok + 'g');
@@ -204,8 +207,6 @@ public class Profile {
                         LunarClientAPI.getInstance().sendTitle(killer, TitleType.SUBTITLE, CC_SOUP.translate(killer.getDisplayName() + "&7&o has assisted you on " + getPlayer().getDisplayName()), Duration.ofMillis(6000));
                     }
 
-                    assisters.add(damager.getName());
-                    playerData.setCoins(playerData.getCoins() + 1);
                     profile.setCoins(profile.getCoins() + finalTokens);
                 }
             }

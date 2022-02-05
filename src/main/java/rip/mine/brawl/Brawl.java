@@ -19,6 +19,7 @@ import rip.mine.brawl.leaderboards.LeaderboardManager;
 import rip.mine.brawl.leaderboards.Leaderboards;
 import rip.mine.brawl.leaderboards.StatSlot;
 import rip.mine.brawl.leaderboards.npc.NPCHandler;
+import rip.mine.brawl.map.MapRenderertest;
 import rip.mine.brawl.match.MatchHandler;
 import rip.mine.brawl.nametags.KitPvPNametagProvider;
 import rip.mine.brawl.profile.Profile;
@@ -132,6 +133,7 @@ public class Brawl extends JavaPlugin {
             }
         });
 
+
         FrozenCommandHandler.registerParameterType(Kit.class, new KitParameterType());
         FrozenCommandHandler.registerParameterType(Tag.class, new TagParameterType());
         FrozenCommandHandler.registerParameterType(Warp.class, new WarpParameterType());
@@ -177,7 +179,7 @@ public class Brawl extends JavaPlugin {
 //    	Bukkit.broadcast(ChatColor.YELLOW + "Saving faction data...", "kitpvp.admin");
     	Team.save();
 //    	Bukkit.broadcast(ChatColor.GREEN + "Saved faction data" + ChatColor.GRAY + " (" + (System.currentTimeMillis() - time) + "ms)", "kitpvp.admin");
-        System.out.println(ChatColor.GREEN + "Saved faction data" + ChatColor.GRAY + " (" + (System.currentTimeMillis() - time) + "ms)");
+//        System.out.println(ChatColor.GREEN + "Saved faction data" + ChatColor.GRAY + " (" + (System.currentTimeMillis() - time) + "ms)");
     	
      	time = System.currentTimeMillis();
 //    	Bukkit.broadcast(ChatColor.YELLOW + "Saving profile data...", "kitpvp.admin");
@@ -186,7 +188,7 @@ public class Brawl extends JavaPlugin {
     		profile.save();
     	}
 //    	Bukkit.broadcast(ChatColor.GREEN + "Saved profile data" + ChatColor.GRAY + " (" + (System.currentTimeMillis() - time) + "ms)", "kitpvp.admin");
-        System.out.println(ChatColor.GREEN + "Saved faction data" + ChatColor.GRAY + " (" + (System.currentTimeMillis() - time) + "ms)");
+//        System.out.println(ChatColor.GREEN + "Saved faction data" + ChatColor.GRAY + " (" + (System.currentTimeMillis() - time) + "ms)");
 //    	Bukkit.broadcast(ChatColor.YELLOW + "Saving basic profile data...", "kitpvp.admin");
     	for(Entry<UUID, Profile> entry : Profile.getProfilesMap().entrySet()) {
     		Profile profile = entry.getValue();

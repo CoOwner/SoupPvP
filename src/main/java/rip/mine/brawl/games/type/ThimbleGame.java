@@ -128,7 +128,7 @@ import java.util.stream.Collectors;
 				case 1:
 	
 //					playSound(Sound.NOTE_PIANO, 1L, 1L);
-//					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
+//					broadcast(CC.B_GOLD + "EVENT " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + "Round #" + round + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
 //					break;
 				default:
 					break;

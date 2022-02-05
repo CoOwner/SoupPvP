@@ -106,8 +106,8 @@ public class ConnectionListener implements Listener {
 //        p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "1v1 Warps " + CC.GRAY + "(/warps)");
 //        p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "Chests " + CC.GRAY + "(/chest)");
 //        p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "New Killstreak items " + CC.D_AQUA + "(/killstreaks)");
-        p.sendMessage("");
-        p.sendMessage(CC.GRAY + "TIP: Like us on NameMC to receive a free death effect and receive a pretty prefix with aqua color! " + CC.AQUA + "https://namemc.com/server/mine.rip/");
+//        p.sendMessage("");
+//        p.sendMessage(CC.GRAY + "TIP: Like us on NameMC to receive a free death effect and receive a pretty prefix with aqua color! " + CC.AQUA + "https://namemc.com/server/mine.rip/");
 //        p.sendMessage(CC.GRAY + PivotConstants.CHAT_BAR);
         Profile kitPvPProfile = Profile.getByUuid(event.getPlayer().getUniqueId());
 

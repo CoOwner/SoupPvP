@@ -26,7 +26,7 @@ public class KitRandomizerMenu extends Menu {
 
     public KitRandomizerMenu(Player player) {
         this.kits = Brawl.getInstance().getKitHandler().getKits().stream()
-                .filter(kit -> player.hasPermission("kit.*"))
+                .filter(kit -> player.hasPermission("kit.randomizer"))
                 .collect(Collectors.toList());
     }
 

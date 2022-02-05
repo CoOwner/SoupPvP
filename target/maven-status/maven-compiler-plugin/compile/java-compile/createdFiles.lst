@@ -27,7 +27,6 @@ rip\mine\brawl\games\type\OMAGame$1.class
 rip\mine\brawl\leaderboards\Stats.class
 rip\mine\brawl\listener\NPCListeners.class
 rip\mine\brawl\games\type\EliminationGame$1.class
-rip\mine\brawl\kit\type\additions\Gambler.class
 rip\mine\brawl\match\gui\PostMatchDataMenu.class
 rip\mine\brawl\teams\commands\TeamDisbandCommand.class
 rip\mine\brawl\games\archive\TheBridgeGame.class
@@ -100,7 +99,6 @@ rip\mine\brawl\settings\SettingsMenu.class
 rip\mine\brawl\games\type\TeamEliminationGame.class
 rip\mine\brawl\match\loadouts\builder\functions\AmountPartFunction.class
 rip\mine\brawl\match\loadouts\builder\functions\ItemPartFunction.class
-rip\mine\brawl\kit\type\additions\Runner.class
 rip\mine\brawl\timers\TimerType.class
 rip\mine\brawl\deathmessage\trackers\ArrowTracker.class
 rip\mine\brawl\leaderboards\npc\NPCHandler$1.class
@@ -113,7 +111,6 @@ rip\mine\brawl\listener\MapListener.class
 rip\mine\brawl\match\data\PostMatchData.class
 rip\mine\brawl\listener\ItemListener.class
 rip\mine\brawl\teams\commands\TeamCreateCommand.class
-rip\mine\brawl\kit\type\additions\Gambler$1.class
 rip\mine\brawl\deathmessage\trackers\VoidTracker.class
 rip\mine\brawl\deathmessage\util\MobUtil.class
 rip\mine\brawl\profile\achievement\ProfileAchievementType.class
@@ -133,6 +130,7 @@ rip\mine\brawl\deathmessage\event\CustomPlayerDamageEvent.class
 rip\mine\brawl\teams\commands\TeamUninviteCommand.class
 rip\mine\brawl\koth\commands\KOTHDeactivateCommand.class
 rip\mine\brawl\games\type\OMAGame.class
+rip\mine\brawl\kit\type\additions\Sprinter.class
 rip\mine\brawl\listener\PVPListener$1.class
 rip\mine\brawl\killstreak\impl\AttackDogsKillStreak.class
 rip\mine\brawl\command\CoinsCommand.class
@@ -149,6 +147,7 @@ rip\mine\brawl\profile\ProfileHandler$1.class
 rip\mine\brawl\kit\type\additions\Barbarian.class
 rip\mine\brawl\deathmessage\objects\PlayerDamage.class
 rip\mine\brawl\util\particles\AdvancedParticleEffect$OrdinaryColor.class
+rip\mine\brawl\kit\archive\Gambler$1.class
 rip\mine\brawl\leaderboards\Leaderboards$2.class
 rip\mine\brawl\killstreak\impl\FullRepairKillStreak.class
 rip\mine\brawl\leaderboards\menu\LeaderboardCategories.class
@@ -176,6 +175,7 @@ rip\mine\brawl\deathmessage\trackers\VoidTracker$VoidDamage.class
 rip\mine\brawl\teams\events\player\PlayerCreateFactionEvent.class
 rip\mine\brawl\deathmessage\util\UnknownDamage.class
 rip\mine\brawl\leaderboards\menu\LeaderboardMenu.class
+rip\mine\brawl\kit\archive\Gambler.class
 rip\mine\brawl\leaderboards\gui\StatisticButton.class
 rip\mine\brawl\timers\cont\EnderpearlTimer.class
 rip\mine\brawl\killstreak\impl\FullRepair2KillStreak.class
@@ -255,6 +255,7 @@ rip\mine\brawl\kit\type\additions\Tamer.class
 rip\mine\brawl\kit\type\additions\Vampire$1.class
 rip\mine\brawl\match\Match.class
 rip\mine\brawl\deathmessage\trackers\GeneralTracker$GeneralDamage.class
+rip\mine\brawl\kit\type\additions\Tank.class
 rip\mine\brawl\settings\buttons\AllowSpectatorButton.class
 rip\mine\brawl\teams\commands\TeamAnnouncementCommand.class
 rip\mine\brawl\command\SpawnCommand.class
@@ -321,6 +322,7 @@ rip\mine\brawl\BrawlConstants.class
 rip\mine\brawl\deathmessage\objects\MobDamage.class
 rip\mine\brawl\games\Game$1.class
 rip\mine\brawl\kit\type\additions\Ninja$1.class
+rip\mine\brawl\map\MapRenderertest.class
 rip\mine\brawl\teams\events\player\PlayerJoinFactionEvent.class
 rip\mine\brawl\teams\commands\TeamInviteCommand.class
 rip\mine\brawl\games\archive\KillTheKingGame.class

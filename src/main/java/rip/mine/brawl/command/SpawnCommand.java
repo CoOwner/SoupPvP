@@ -31,6 +31,7 @@ public class SpawnCommand {
 			sender.teleport(Bukkit.getWorld("world").getSpawnLocation());
 			Timer.timerPlayersMap.remove(sender.getUniqueId());
 			profile.setSpawnProt(true);
+			sender.setMetadata("JumpDamage", new FixedMetadataValue(Brawl.getInstance(), null));
 		} else {
 			if (sh.spectatingEvent(sender.getUniqueId())) {
 				sh.removeEvent(sender.getUniqueId(), true);

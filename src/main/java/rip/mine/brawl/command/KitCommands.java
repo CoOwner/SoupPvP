@@ -9,6 +9,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import rip.mine.brawl.util.CC_SOUP;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.util.CC;
 import rip.mine.pivot.util.StringUtil;
@@ -37,6 +38,8 @@ public class KitCommands {
     	
     	Profile profile = Profile.getByUuid(sender.getUniqueId());
 
+    	Player player = (Player) sender.getPlayer();
+
         if (sender.hasMetadata("modmode")) {
             sender.sendMessage(ChatColor.RED + "You cannot apply a kit while in mod mode.");
             return;
@@ -46,8 +49,6 @@ public class KitCommands {
             if (kit.isDisabled()) {
                 sender.sendMessage(ChatColor.RED + "This kit is disabled");
                 sender.sendMessage(ChatColor.RED + "Reason: " + ChatColor.YELLOW + "unknown.");
-                sender.sendMessage(CC_SOUP.translate("&c&lTHIS KIT IS DISABLED, BUT YOU HAVE ACCESS TO IT SINCE YOU'RE OPPED."));
-                sender.sendMessage(CC_SOUP.translate("&7&oUse this at your own risk."));
                 return;
             }
         }
@@ -69,6 +70,10 @@ public class KitCommands {
     		return;
     	}
 
+        if (kit.isDisabled() && player.hasPermission("op")) {
+            sender.sendMessage(CC_SOUP.translate("&c&lTHIS KIT IS DISABLED, BUT YOU HAVE ACCESS TO IT SINCE YOU'RE OPPED."));
+            sender.sendMessage(CC_SOUP.translate("&7&oUse this at your own risk."));
+        }
     	kit.applyKit(sender);
     }
 
@@ -103,6 +108,7 @@ public class KitCommands {
         
         profile.setSelectedKit(null);
         PlayerUtils.resetInventory(sender, GameMode.SURVIVAL);
+        XPBarTimer.remove(sender.getPlayer());
         ph.addSpawnItems(sender);
         sender.sendMessage(ChatColor.YELLOW + "Your kit has been cleared.");
     }

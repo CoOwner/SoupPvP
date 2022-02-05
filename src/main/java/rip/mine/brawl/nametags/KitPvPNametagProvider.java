@@ -53,5 +53,5 @@ public class KitPvPNametagProvider extends NametagProvider {
         Profile profile = Profile.getByPlayer(toRefresh);
 
         return createNametag(profile.getLeaderboardPrefix("", " ") + prefix, suffix);
-    }
+    }   
 }

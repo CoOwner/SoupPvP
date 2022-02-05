@@ -84,7 +84,7 @@ import java.util.UUID;
 	
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
 					broadcast(CC.YELLOW + "Starting the " + CC.BLUE + getLongName() + CC.YELLOW + " event in " + CC.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + CC.YELLOW + '.');
-//					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
+//					broadcast(CC.B_GOLD + "EVENT " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");
 					break;
 				default:
 					break;
@@ -106,7 +106,7 @@ import java.util.UUID;
 		this.setPickupDrops(true);
 		this.setBlocks(Arrays.asList(Material.SNOW_BLOCK));
 		broadcast(CC.YELLOW + "The event " + CC.BLUE + getLongName() + CC.YELLOW + " has started. " + CC.GOLD + '(' + getPlayers().size() + '/' + getMaxPlayers() + ')');
-//		broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has now started.");				
+//		broadcast(CC.B_GOLD + "EVENT " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has now started.");				
 		
 	}
 

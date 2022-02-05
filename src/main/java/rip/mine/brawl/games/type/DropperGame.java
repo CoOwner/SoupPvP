@@ -88,7 +88,7 @@ import java.util.concurrent.ThreadLocalRandom;
 	
 					playSound(Sound.NOTE_PIANO, 1L, 1L);
 					broadcast(CC.YELLOW + "Starting the " + CC.BLUE + getLongName() + CC.YELLOW + " event in " + CC.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + CC.YELLOW + '.');
-//					broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
+//					broadcast(CC.B_GOLD + "EVENT " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " will start in " + ChatColor.GOLD + TimeUtils.formatIntoDetailedString(getTimer()) + ChatColor.YELLOW + ".");				
 					break;
 				default:
 					break;
@@ -127,7 +127,7 @@ import java.util.concurrent.ThreadLocalRandom;
 	
 	public void setup() {
 		this.state = GameState.STARTED;
-		broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has started.");
+		broadcast(CC.B_GOLD + "EVENT " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has started.");
 		teleport(this.getLocation("Jump"), GamePlayerState.ALIVE);
 		clearInventory(false);
 		for(UUID uuid : this.players.keySet()) {

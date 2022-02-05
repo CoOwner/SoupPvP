@@ -99,7 +99,6 @@ C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\min
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\listener\ProtectListener.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\profile\tasks\RemovePlayerTask.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\settings\buttons\TimeButton.java
-C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\kit\type\additions\Runner.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\match\gui\button\PostMatchDataItemButton.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\util\NmsUtils.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\games\commands\GameDisqualifyCommand.java
@@ -189,6 +188,7 @@ C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\min
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\listener\ToolInteractListener.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\teams\commands\TeamAcceptCommand.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\bounties\BountiesMenu.java
+C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\kit\archive\Gambler.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\command\StatsCommand.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\teams\commands\TeamChatCommand.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\settings\buttons\GlobalChatButton.java
@@ -246,6 +246,7 @@ C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\min
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\scoreboard\KitPvPScoreboardConfiguration.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\command\DoomsdayCommand.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\command\KitCommands.java
+C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\map\MapRenderertest.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\match\loadouts\defaults\ArcadeLoadout.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\games\Game.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\games\type\TagGame.java
@@ -256,7 +257,6 @@ C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\min
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\settings\buttons\AllowSpectatorButton.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\teams\commands\TeamInvitesCommand.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\util\NumberUtil.java
-C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\kit\type\additions\Gambler.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\kit\type\additions\Vortex.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\arena\Arena.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\leaderboards\LeaderboardManager.java
@@ -309,6 +309,7 @@ C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\min
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\match\data\WrappedItemStack.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\teams\commands\TeamInviteCommand.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\util\MathUtil.java
+C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\kit\type\additions\Sprinter.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\match\gui\button\PostMatchDataOpponentButton.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\settings\buttons\DeathMessageButton.java
 C:\Users\fifor\OneDrive\Documents\Projects\MineRIP\SoupPvP\src\main\java\rip\mine\brawl\deathmessage\trackers\BurnTracker.java

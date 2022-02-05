@@ -5,468 +5,71 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3c54f8b0-82a7-4fc8-b907-431e4f604645" name="Changes" comment="just pushing massive stuff">
-      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/brawl-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/config.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/fontWidths.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/plugin.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/BrawlConstants.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/arena/Arena.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/arena/ArenaHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/bounties/BountiesMenu$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/bounties/BountiesMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/AchievementCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/ArenaCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/BountyCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/ChestCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/CoinsCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/CustomTimerCreateCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/DoomsdayCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/DuelAcceptCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/DuelArenaCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/DuelCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/EmilyIsABitch.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KillstreakCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KitCommands.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KothCommands.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/LeaderboardsCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/RegionCommands.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/SaveCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/SetSpawnCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/SettingCommands.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/SpawnCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/SpawnEventsCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/SpectatorCommands.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/StatModifyCommands.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/StatsCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/TagMeCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/ViewMatchInvCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/WarpCommands.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/params/ChallengerParameterType$Challenger.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/params/ChallengerParameterType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/params/EventParameterType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/params/KitParameterType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/params/StatSlotParameterType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/params/TagParameterType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/params/UsernameParameterType$Username.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/params/UsernameParameterType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/params/WarpParameterType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/database/FlatFileJsonDataHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/database/KitsDatabase.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/database/MongoUtils.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/DeathMessageHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/event/CustomPlayerDamageEvent.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/event/PlayerKilledEvent.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/listeners/DamageListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/objects/Damage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/objects/MobDamage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/objects/PlayerDamage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/ArrowTracker$ArrowDamage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/ArrowTracker$ArrowDamageByMob.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/ArrowTracker$ArrowDamageByPlayer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/ArrowTracker.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/BurnTracker$BurnDamage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/BurnTracker$BurnDamageByPlayer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/BurnTracker.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/EntityTracker$EntityDamage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/EntityTracker.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/FallTracker$FallDamage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/FallTracker$FallDamageByPlayer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/FallTracker.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/GeneralTracker$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/GeneralTracker$GeneralDamage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/GeneralTracker.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/PVPTracker$PVPDamage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/PVPTracker.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/VoidTracker$VoidDamage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/VoidTracker$VoidDamageByPlayer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/trackers/VoidTracker.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/util/MobUtil.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/deathmessage/util/UnknownDamage.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/Game$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/Game$2.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/Game.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/GameHandler$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/GameHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/GamePlayerInvite.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/GamePlayerState.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/GameState.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/GameTeam.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/ArchiveGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/DuoBracketsGame$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/DuoBracketsGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/KillTheKingGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/TeamDeathmatchGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/TheBridgeGame$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/TheBridgeGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/ThimbleGame$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/ThimbleGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/WoolGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/commands/GameCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/commands/GameDisqualifyCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/commands/GameForceStartCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/commands/GameJoinCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/commands/GameLeaveCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/commands/GamePartnerCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/commands/GameSpectateCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/commands/GameStartCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/commands/GameStopCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/maps/GameMap.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/maps/GameMapHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/menu/GameMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/menu/buttons/GameButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/EliminationGame$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/EliminationGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OMAGame$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OMAGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/SumoGame$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/SumoGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/TeamEliminationGame$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/TeamEliminationGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/TeamSumoGame$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/TeamSumoGame.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/KillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/KillStreakManager.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/AttackDogsKillStreak$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/AttackDogsKillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/EggStrikeKillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/FullRepair2KillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/FullRepairKillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/GappleKillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/GrandmaStewKillStreak$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/GrandmaStewKillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/MushroomCowKillStreak$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/MushroomCowKillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/NukeKillStreak$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/NukeKillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/RegionVKillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/SnowBombsKillStreak$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/SnowBombsKillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/Speed3KillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/WitherBowKillStreak.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/Kit.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/KitHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/Rank.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/archive/Kangaroo.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/archive/Snail.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/archive/Viper.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/command/BukkitCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/command/CommandManager.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/item/Armor.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/item/Items.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/menu/KitSelectMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/menu/button/KitButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/objects/VortexObject$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/objects/VortexObject.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/randomizer/KitRandomizerMenu$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/randomizer/KitRandomizerMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/stats/KitStatistics.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/stats/MetaProperty.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Avatar$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Avatar$2.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Avatar.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Barbarian.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Chemist.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Copycat.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Dwarf$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Dwarf.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Fisherman.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Gambler$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Gambler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Grappler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Hulk.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Kidnapper.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Ninja$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Ninja.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Palioxis.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Runner.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Shadow$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Shadow$2.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Shadow$XLocation.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Shadow.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Spiderman$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Spiderman.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Stomper.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Switcher.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Tamer$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Tamer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Vampire$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Vampire.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Vortex.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Warrior.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Wither$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Wither.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/defaults/Archer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/defaults/Pro.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/defaults/PvP.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/koth/Koth.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/koth/KothRunnable.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/koth/commands/KOTHDeactivateCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/koth/commands/KOTHTimeCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/CachedStats.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/LeaderboardManager$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/LeaderboardManager.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/LeaderboardType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/Leaderboards$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/Leaderboards$2.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/Leaderboards.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/StatSlot.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/Stats.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/gui/GlobalStatisticsButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/gui/LeaderboardsMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/gui/StatisticButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/gui/YourStatisticButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/menu/LeaderboardCategories$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/menu/LeaderboardCategories.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/menu/LeaderboardMenu$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/menu/LeaderboardMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/npc/NPCCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/npc/NPCHandler$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/npc/NPCHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/BountyListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ConnectionListener$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ConnectionListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ElevatorSignListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/GameListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ItemListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/KitListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/KothListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/MapListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/MatchRestrictionListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/MoveListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/NPCListeners.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$2.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$DeathData.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PlayerInteractListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ProfileAchievementListeners.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ProfileListeners$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ProfileListeners$2.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ProfileListeners.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ProtectListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/RepairSignListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ResetInventoryListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/SoupListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/SpawnListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/SpectatorListener$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/SpectatorListener$2.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/SpectatorListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/StrengthNerfListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ToolInteractListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/VoidGlitchFixListener.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/EloRangeTask.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/Match.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/MatchHandler$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/MatchHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/MatchStartLoadingBar.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/MatchState.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/PlayerMatchInvite.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/PlayerRematchInvite.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/Rematch.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/data/PostMatchData.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/data/WrappedItemStack.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/events/EloSearchExpireEvent.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/gui/PostMatchDataMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/gui/button/LoadoutDuelButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/gui/button/PostMatchDataHealthButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/gui/button/PostMatchDataItemButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/gui/button/PostMatchDataOpponentButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/gui/duel/DuelMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/MatchLoadout.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/CustomLoadoutData.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/CustomPart.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/CustomPartFactory.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/ItemPart.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/functions/AmountPartFunction.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/functions/EnabledPartFunction.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/functions/ItemPartFunction.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/values/CustomBooleanValue.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/values/CustomEnchantmentValue.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/values/CustomItemValue.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/builder/values/CustomValue.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/defaults/ArcadeLoadout.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/defaults/EliteLoadout.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/defaults/HGLoadout.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/defaults/NoDebuffLoadout.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/defaults/RefillLoadout.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/defaults/SpeedLoadout.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/defaults/SumoLoadout.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/defaults/TankLoadout.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/gui/button/LoadoutRankedButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/gui/button/LoadoutUnrankedButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/gui/menu/RankedLoadoutSelectionMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/match/loadouts/gui/menu/UnrankedLoadoutSelectionMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/nametags/KitPvPNametagProvider.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/Profile.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/ProfileChatType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/ProfileHandler$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/ProfileHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/RewardType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/achievement/ProfileAchievement.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/achievement/ProfileAchievementListeners.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/achievement/ProfileAchievementType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/achievement/menu/AchievementMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/achievement/menu/buttons/AchievementButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/stats/StatsMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/tasks/LoadPlayerTask.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/tasks/RemovePlayerTask.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/region/Region$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/region/Region$LocationRegionIterator.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/region/Region.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/region/RegionDirection$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/region/RegionDirection.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/region/RegionHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/region/RegionUtil.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/region/Tag.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/region/select/Selection.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/scoreboard/KitPvPScoreGetter.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/scoreboard/KitPvPScoreboardConfiguration$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/scoreboard/KitPvPScoreboardConfiguration.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/scoreboard/ScoreboardAnimation.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/scoreboard/ScoreboardPreset.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/scoreboard/constants/TimerSidebarProvider.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/SettingsMenu.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/AllowSpectatorButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/CustomTabButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/DeathMessageButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/DuelButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/GlobalChatButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/PrivateMessageButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/ScoreboardButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/ScoreboardPresetButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/SoundButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/SpectatorButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/TimeButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/settings/buttons/TimerOnScoreboardButton.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/spectator/SpectatorHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/tab/TabProvider.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/Team$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/Team.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamAcceptCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamAnnouncementCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamChatCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamCreateCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamDemoteCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamDisbandCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamHelpCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamInfoCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamInviteCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamInvitesCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamKickCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamLeaveCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamListCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamPromoteCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamRenameCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/commands/TeamUninviteCommand.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/events/FactionEvent.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/events/player/PlayerCreateFactionEvent.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/events/player/PlayerDisbandFactionEvent.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/events/player/PlayerJoinFactionEvent.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/events/player/PlayerLeaveFactionEvent.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/teams/type/PlayerTeam.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/PlayerTimer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/Timer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/TimerManager.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/TimerType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/cont/EnderpearlTimer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/cont/PvPTagTimer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/BackupUtils.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/BukkitUtils.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/CC_SOUP.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/Callback.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/DateTimeFormats.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/DurationFormatter.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/EntityHider$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/EntityHider$2.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/EntityHider$3.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/EntityHider$Policy.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/EntityHider.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/ExecutableNBTTag.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/FaceUtil$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/FaceUtil.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/ItemBuilder.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/ItemParts$ArmorPart.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/ItemParts$ArmorType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/ItemParts$SwordType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/ItemParts.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/ListUtils.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/MathUtil.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/NmsUtils.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/NumberUtil.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/NumbersFormat.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/SimpleFuture.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/SimpleOfflinePlayer$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/SimpleOfflinePlayer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/Style.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/TtlArrayList.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/TtlHashMap.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/UtilElo.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/VectorUtil.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/XPBarTimer$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/XPBarTimer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$BlockData.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ItemData.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$NoteColor.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$OrdinaryColor.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ParticleColor.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ParticleColorException.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ParticleData.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ParticleDataException.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ParticlePacket$PacketInstantiationException.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ParticlePacket$PacketSendingException.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ParticlePacket$VersionIncompatibleException.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ParticlePacket.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ParticleProperty.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect$ParticleVersionException.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/AdvancedParticleEffect.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/ParticleEffect$ReflectionUtilities.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/util/particles/ParticleEffect.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/warps/Warp.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/warps/WarpHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/maven-archiver/pom.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/createdFiles.lst" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/inputFiles.lst" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/map/MapRenderertest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/Brawl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/Brawl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KitCommands.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KitCommands.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KothCommands.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KothCommands.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/StatsCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/StatsCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/deathmessage/listeners/DamageListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/deathmessage/listeners/DamageListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/Game.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/SpawnCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/SpawnCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/GameHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/GameHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/archive/TheBridgeGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/archive/TheBridgeGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/archive/ThimbleGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/archive/ThimbleGame.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/commands/GameForceStartCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/commands/GameForceStartCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/commands/GameJoinCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/commands/GameJoinCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/BedWarsGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/BedWarsGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/BlockPartyGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/BlockPartyGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/DeathRaceGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/DeathRaceGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/DropperGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/DropperGame.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/OITCGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/OITCGame.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/OMAGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/OMAGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/killstreak/KillStreakManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/killstreak/KillStreakManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/killstreak/impl/NukeKillStreak.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/killstreak/impl/NukeKillStreak.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/ParkourGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/ParkourGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/SpleefGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/SpleefGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/SumoFFAGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/SumoFFAGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/ThimbleGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/ThimbleGame.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/Kit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/Kit.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/KitHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/KitHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/Rank.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/Rank.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/randomizer/KitRandomizerMenu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/randomizer/KitRandomizerMenu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Dwarf.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Dwarf.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Enchanter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Enchanter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Frostbite.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Frostbite.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Hades.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Hades.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Ironman.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Ironman.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Kangaroo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Kangaroo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/ShapeShifter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/ShapeShifter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Snail.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Snail.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Viper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Viper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Barbarian.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Barbarian.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Chemist.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Chemist.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Gambler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Gambler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Mario.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Mario.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Runner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Sprinter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Switcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Switcher.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Tank.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Tank.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/ConnectionListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/ConnectionListener.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PVPListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PVPListener.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PlayerInteractListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PlayerInteractListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/nametags/KitPvPNametagProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/nametags/KitPvPNametagProvider.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/profile/Profile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/profile/Profile.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/profile/ProfileHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/profile/ProfileHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/scoreboard/KitPvPScoreGetter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/scoreboard/KitPvPScoreGetter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/scoreboard/ScoreboardAnimation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/scoreboard/ScoreboardAnimation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/tab/TabProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/tab/TabProvider.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/config.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/config.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/brawl-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/target/brawl-1.0-SNAPSHOT.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KitCommands.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KitCommands.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/SpawnCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/SpawnCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/GameHandler$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/GameHandler$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/TheBridgeGame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/TheBridgeGame$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/ThimbleGame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/archive/ThimbleGame$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/Kit.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/Kit.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/Rank.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/Rank.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/randomizer/KitRandomizerMenu.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/randomizer/KitRandomizerMenu.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Barbarian.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Barbarian.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Chemist.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Chemist.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Gambler$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Gambler.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Runner.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Switcher.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Switcher.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ConnectionListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ConnectionListener.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$DeathData.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$DeathData.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PlayerInteractListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PlayerInteractListener.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/Profile.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/Profile.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-archiver/pom.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-archiver/pom.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/inputFiles.lst" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -570,5 +173,16 @@
     <MESSAGE value="push for me to work when im at resort later" />
     <MESSAGE value="just pushing massive stuff" />
     <option name="LAST_COMMIT_MESSAGE" value="just pushing massive stuff" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PVPListener.java</url>
+          <line>123</line>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

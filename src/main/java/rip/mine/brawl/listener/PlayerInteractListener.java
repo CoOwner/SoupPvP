@@ -36,6 +36,7 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import rip.mine.pivot.cosmetics.CosmeticMenu;
 import rip.mine.pivot.util.CC;
 
 import java.util.List;
@@ -159,7 +160,10 @@ public class PlayerInteractListener implements Listener {
 
 			} else if(meta.getDisplayName().equals(ChatColor.GOLD + "Gold Shop" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.GOLD_INGOT) {
 
-				player.sendMessage(CC.RED + "The gold shop is being worked on...");
+				new CosmeticMenu(player).openInventory();
+				player.sendMessage(CC.RED + "The shop is temporarily disabled.");
+				player.sendMessage(CC.GRAY + "We've opened the cosmetics GUI for you.");
+//				player.sendMessage(CC.GRAY + "We've opened the " + CC.YELLOW + "coin" + CC.GRAY + " shop for you until then.");
 
 			} else if(meta.getDisplayName().equals(ChatColor.AQUA + "1v1" + ChatColor.GRAY + " (Right Click)") && event.getItem().getType() == Material.EYE_OF_ENDER) {
 

@@ -2,6 +2,7 @@ package rip.mine.brawl.kit.type.additions;
 
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
+import lombok.Getter;
 import rip.mine.brawl.Brawl;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -32,13 +33,14 @@ import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.brawl.util.particles.ParticleEffect;
 import rip.mine.spartan.util.ItemBuilder;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 
 public class Chemist extends Kit {
+
+    @Getter
+    private final HashMap<UUID, Integer> killCounter = new HashMap<>();
 
     @Override
     public Material getIcon() {
@@ -65,7 +67,8 @@ public class Chemist extends Kit {
 
     @Override
     public void onSelect(Player player) {
-
+        killCounter.remove(player.getUniqueId());
+        killCounter.put(player.getUniqueId(), 0);
     }
 
     @Override
@@ -95,12 +98,30 @@ public class Chemist extends Kit {
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
+
+        int remainingUses = killCounter.get(player.getKiller().getUniqueId()) + 1;
+        killCounter.replace(player.getKiller().getUniqueId(), remainingUses);
+
         if (player.getKiller() != null) {
             if (this.hasEquipped(player.getKiller())) {
                 Player killer = player.getKiller();
                 killer.getInventory().setItem(2, ItemBuilder.of(Material.POTION).data((short) 16428).amount(2).build());
-                killer.getInventory().setItem(3, ItemBuilder.of(Material.POTION).data((short) 16420).amount(1).build());
+//                killer.getInventory().setItem(3, ItemBuilder.of(Material.POTION).data((short) 16420).amount(1).build());
                 killer.updateInventory();
+            }
+        }
+
+        killCounter.replace(player.getUniqueId(), remainingUses);
+
+        if (killCounter.get(player.getUniqueId()) == 3) {
+            if (player.getKiller() != null) {
+                if (this.hasEquipped(player.getKiller())) {
+                    Player killer = player.getKiller();
+                    killer.getInventory().setItem(3, ItemBuilder.of(Material.POTION).data((short) 16420).amount(1).build());
+                    killer.updateInventory();
+                    killCounter.remove(player.getUniqueId());
+                    killCounter.put(player.getUniqueId(), 0);
+                }
             }
         }
     }

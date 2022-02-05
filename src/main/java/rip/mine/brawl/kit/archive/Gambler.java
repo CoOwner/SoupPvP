@@ -1,4 +1,4 @@
-package rip.mine.brawl.kit.type.additions;
+package rip.mine.brawl.kit.archive;
 
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
