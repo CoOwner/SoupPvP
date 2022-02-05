@@ -36,6 +36,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.projectiles.ProjectileSource;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.util.CC;
 import rip.mine.pivot.util.PlayerUtil;
@@ -139,6 +140,7 @@ public class PVPListener implements Listener {
         dead.setExp(0.0F);
         dead.setLevel(0);
         event.setDroppedExp(0);
+        XPBarTimer.remove(dead.getPlayer());
 
         event.setDeathMessage(null);
 
@@ -277,7 +279,7 @@ public class PVPListener implements Listener {
 
 
                 if (deathData != null) {
-                    if (++deathData.count >= 3) {
+                    if (++deathData.count >= 5) {
                         if (System.currentTimeMillis() < deathData.lastDeath) {
                             killer.sendMessage(CC_SOUP.translate("&c&lWarning! &eYou have killed &4" + dead.getName() + " &e" + deathData.count + " times in a row. No statistics were changed."));
 
