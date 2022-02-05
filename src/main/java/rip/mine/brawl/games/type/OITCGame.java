@@ -2,6 +2,7 @@ package rip.mine.brawl.games.type;
 
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
+import lombok.Getter;
 import org.bukkit.event.entity.EntityDamageEvent;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.games.Game;
@@ -34,6 +35,7 @@ import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.rank.Rank;
 import rip.mine.pivot.util.CC;
 import rip.mine.pivot.util.TimeUtil;
+import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.spartan.util.PlayerUtils;
 import rip.mine.spartan.util.TimeUtils;
 
@@ -50,6 +52,9 @@ public class OITCGame extends Game {
 		this.setLocationsNeeded(Arrays.asList("SpectatorLobby", "Lobby"));
 		this.setCoins(250);
 	}
+
+	@Getter
+	private final HashMap<UUID, Integer> deathCount = new HashMap<>();
 
 	private HashMap<UUID, Integer> killsMap;
 	
@@ -68,6 +73,12 @@ public class OITCGame extends Game {
 			Player player = Bukkit.getPlayer(uuid);
 			if(player != null && this.players.get(uuid) == GamePlayerState.ALIVE) {
 				player.teleport(getLocation());
+				player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 20 * 6, 200));
+				player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 20 * 5, 0));
+				player.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, 20 * 6, 200));
+
+				deathCount.remove(player.getUniqueId());
+				deathCount.put(player.getUniqueId(), 1);
 			}
 		}
 		this.setTimer(5);
@@ -87,6 +98,7 @@ public class OITCGame extends Game {
 					Timer.addTimer(player, "Invincibility", TimeUnit.SECONDS.toMillis(3L), false);
 					Bukkit.getScheduler().runTaskLater(Brawl.getInstance(), () -> {
 						player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 64, 0));
+						player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 64, 1));
 						((CraftPlayer) player).getHandle().getDataWatcher().watch(9, (byte) 0);
 					}, 4L);
 					Bukkit.getScheduler().runTaskLater(Brawl.getInstance(), () -> {
@@ -99,20 +111,20 @@ public class OITCGame extends Game {
 	
 	public void apply(Player player) {
 		PlayerUtils.resetInventory(player, GameMode.SURVIVAL);
-		ItemStack item = new ItemStack(Material.BOW);
+		ItemStack item = new ItemStack(Material.IRON_SPADE);
 		ItemMeta meta = item.getItemMeta();
-		
+
 		meta.spigot().setUnbreakable(true);
 		item.setItemMeta(meta);
 		player.getInventory().addItem(item);
-		
-		item = new ItemStack(Material.WOOD_PICKAXE);
+
+		item = new ItemStack(Material.BOW);
 		meta = item.getItemMeta();
 		meta.spigot().setUnbreakable(true);
 		item.setItemMeta(meta);
 		player.getInventory().addItem(item);
 		((CraftPlayer) player).getHandle().getDataWatcher().watch(9, (byte) 0);
-		player.getInventory().addItem(new ItemStack(Material.ARROW, 1));
+		player.getInventory().setItem(8, ItemBuilder.of(Material.ARROW).build());
 		player.updateInventory();
 	}
 	
@@ -163,7 +175,7 @@ public class OITCGame extends Game {
 			}
 		}
 		broadcast(CC.YELLOW + "The event " + CC.BLUE + getLongName() + CC.YELLOW + " has started. " + CC.GOLD + '(' + getPlayers().size() + '/' + getMaxPlayers() + ')');
-//		broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has now started.");				
+//		broadcast(CC.B_GOLD + "EVENT " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + getName() + ChatColor.YELLOW + " has now started.");				
 		
 	}
 
@@ -241,6 +253,7 @@ public class OITCGame extends Game {
 			LinkedHashMap<UUID, Integer> sortedPlayerCount = sortByValues(killsMap);
 			int index = 0;
 			lines.add(ChatColor.GRAY + ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH + TimerSidebarProvider.STRAIGHT_LINE + TimerSidebarProvider.STRAIGHT_LINE);
+			lines.add(CC.GOLD + "Leaderboard" + CC.GRAY + ':');
 			for (Map.Entry<UUID, Integer> entry : sortedPlayerCount.entrySet()) {
 				index++;
 				if (index > 5) {
@@ -249,7 +262,7 @@ public class OITCGame extends Game {
 				Player playerE = Bukkit.getPlayer(entry.getKey());
 				String text = (playerE.getName());
 				int textLength = text.length();
-				lines.add(ChatColor.GOLD.toString() + index + ". " + ChatColor.WHITE + text + ": " + ChatColor.GOLD + entry.getValue());
+				lines.add(ChatColor.GOLD.toString() + index + ". " + ChatColor.WHITE + text + CC.GRAY + " - " + ChatColor.RESET + entry.getValue());
 			}
 			if(Timer.hasTimer(player, "Thrust Jump") || Timer.hasTimer(player, "Invincibility")) {
 				lines.add(ChatColor.GRAY.toString() + ChatColor.STRIKETHROUGH.toString() + ChatColor.STRIKETHROUGH + TimerSidebarProvider.STRAIGHT_LINE + TimerSidebarProvider.STRAIGHT_LINE);
@@ -377,13 +390,15 @@ public class OITCGame extends Game {
 				event.getDrops().clear();
 				player.setExp(0.0F);
 				player.setLevel(0);
+				XPBarTimer.remove(player.getPlayer());
 
 				if(event.getEntity().getKiller() != null) {
 					this.addKill(event.getEntity().getKiller().getUniqueId());
-					event.getEntity().getKiller().getInventory().addItem(new ItemStack(Material.ARROW));
+					event.getEntity().getKiller().getInventory().setItem(8, ItemBuilder.of(Material.ARROW).build());
     				event.getEntity().getKiller().updateInventory();
     				event.getEntity().getKiller().sendMessage(CC.D_GREEN + "✔ " + CC.GREEN + "You have slain " + event.getEntity().getDisplayName() + CC.GREEN + " and received " + CC.B_GREEN + "+1 score " + CC.GREEN + "and and extra " + CC.B_GREEN + "arrow" + CC.GREEN + "!");
     				event.getEntity().sendMessage(CC.D_RED + "✘ " + CC.RED + "You were killed by " + event.getEntity().getKiller().getDisplayName() + CC.RED + '!');
+    				event.getEntity().sendMessage(CC.RED + "You have died " + CC.GOLD + deathCount.get(player.getUniqueId()) + CC.RED + " times!");
 
 					if (event.getEntity() instanceof CraftPlayer) {
     		            PacketPlayOutSpawnEntityWeather entityWeather = new PacketPlayOutSpawnEntityWeather(new EntityLightning(((CraftPlayer)event.getEntity()).getHandle().getWorld(), event.getEntity().getLocation().getX(), event.getEntity().getLocation().getY(), event.getEntity().getLocation().getZ(), true));
@@ -398,8 +413,10 @@ public class OITCGame extends Game {
     		            });
     		    	}
 					event.getEntity().getKiller().addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 5, 2));
-//					this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + event.getEntity().getName() + ChatColor.GRAY + "[" + getKills(event.getEntity().getUniqueId()) + ChatColor.GRAY + "]" + ChatColor.YELLOW + " killed by " + ChatColor.WHITE + event.getEntity().getKiller().getName() + ChatColor.GRAY + "[" + getKills(event.getEntity().getKiller().getUniqueId()) + ChatColor.GRAY + "]" + ChatColor.YELLOW + ".");
+//				then change to "has shot"	this.broadcast(CC.BLUE + '[' + this.getName() + ']' + ChatColor.GRAY + " [" + CC.WHITE + getKills(event.getEntity().getKiller().getUniqueId()) + ChatColor.GRAY + "] " + event.getEntity().getKiller().getDisplayName() + ChatColor.YELLOW + " has spooned " + ChatColor.WHITE + ChatColor.GRAY + " [" + CC.WHITE + getKills(event.getEntity().getUniqueId()) + ChatColor.GRAY + "] " + event.getEntity().getDisplayName() + ChatColor.YELLOW + ".");
 				}
+				int remainingUses = deathCount.get(player.getUniqueId()) + 1;
+				deathCount.replace(player.getUniqueId(), remainingUses);
 				this.respawn(event.getEntity().getUniqueId(), false);
 			}
 		}
@@ -436,7 +453,7 @@ public class OITCGame extends Game {
     		this.isWinner();
     	}
     	if(this.killsMap.get(uuid) == 19) {
-//    		this.broadcast(CC.B_GOLD + "Event " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " needs " + ChatColor.GOLD + "1" + ChatColor.YELLOW + " more kill to win!");
+//    		this.broadcast(CC.B_GOLD + "EVENT " + CC.D_GRAY + PivotConstants.SPLITTER + ' ' + ChatColor.WHITE + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " needs " + ChatColor.GOLD + "1" + ChatColor.YELLOW + " more kill to win!");
     		this.broadcast(CC.BD_RED + "Match Point! - " + CC.YELLOW + SimpleOfflinePlayer.getByUuid(uuid).getName() + ChatColor.YELLOW + " needs " + ChatColor.GOLD + "1" + ChatColor.YELLOW + " more kill to win!");
     		this.playSound(Sound.FIREWORK_TWINKLE, 1.0F, 1.0F);
     	}
