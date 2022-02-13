@@ -101,7 +101,7 @@ public class Barbarian extends Kit {
                     return;
                 }
 
-                player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 20 * 6, 1), true);
+                player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 20 * 6, 0), true);
 
                 Player closest = null;
                 double lastDistance = 0;
