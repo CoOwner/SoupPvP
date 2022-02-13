@@ -62,7 +62,7 @@ public class VortexObject {
                 continue;
             }
             s.setVelocity(this.i.getLocation().toVector().subtract(s.getLocation().toVector()).multiply(0.2).add(new Vector(0.0, 0.2, 0.0)));
-            ((Player) s).sendMessage(ChatColor.DARK_GRAY + "You have been sucked into a black hole!");
+            (s).sendMessage(ChatColor.DARK_GRAY + "You have been sucked into a black hole!");
             ((Player) s).addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 10, 10));
         }
         for (final Entity s : this.i.getNearbyEntities(1.0, 1.0, 1.0)) {
@@ -70,7 +70,7 @@ public class VortexObject {
                 if (!(s instanceof Damageable)) {
                     continue;
                 }
-                ((Damageable) s).damage(1.0);
+                ((Damageable) s).damage(2.5);
             }
         }
     }
