@@ -128,7 +128,7 @@ public class Warrior extends Kit {
                 return;
             }
 
-            if(player.getLocation().distance(target.getLocation()) > 4) {
+            if(player.getLocation().distance(target.getLocation()) > 5) {
                 player.sendMessage(ChatColor.RED + "The player you lastly hit is far away from you, since you couldn't get the timing right, you have to re-tag the player.");
 
                 this.lastHit.remove(player.getUniqueId());
@@ -155,7 +155,7 @@ public class Warrior extends Kit {
             Vector vector = loc.getDirection();
 
             Vector velocity = vector/*.subtract(target.getLocation().toVector())*/
-                    .multiply(0.8)
+                    .multiply(0.9)
                     .setY(1.7);
 
             Bukkit.getScheduler().runTask(Brawl.getInstance(), () -> target.setVelocity(velocity));
