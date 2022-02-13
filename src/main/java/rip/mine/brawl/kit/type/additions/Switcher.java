@@ -141,9 +141,6 @@ public class Switcher extends Kit {
                     }
                 }, 20L * 10);
 
-                Timer.addTimer(player.getUniqueId(), "Switcher", TimeUnit.SECONDS.toMillis(2), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Switcher", 2L, TimeUnit.SECONDS, Material.SNOW_BALL));
-                XPBarTimer.runXpBar(player, 2);
             }
         }
     }
@@ -157,10 +154,19 @@ public class Switcher extends Kit {
                 Player shooter = (Player) snowball.getShooter();
 
                 if(this.hasEquipped(shooter)) {
+
+                    if (rip.mine.brawl.timers.Timer.hasTimer(shooter, "Switcher")) {
+                        shooter.sendMessage(ChatColor.RED + "You have hit " + ChatColor.BOLD + event.getEntity().getDisplayName() + ChatColor.RED + ", but player wasn't switched due to you having a cooldown.");
+                        return;
+                    }
+
                     Location shooterLoc = shooter.getLocation();
                     shooter.teleport(event.getEntity());
                     event.getEntity().teleport(shooterLoc);
 
+                    Timer.addTimer(shooter.getUniqueId(), "Switcher", TimeUnit.SECONDS.toMillis(2), true);
+                    LunarClientAPI.getInstance().sendCooldown(shooter, new LCCooldown("Switcher", 2L, TimeUnit.SECONDS, Material.SNOW_BALL));
+                    XPBarTimer.runXpBar(shooter, 2);
                     shooter.sendMessage(ChatColor.YELLOW + "You've switched " + ChatColor.GOLD + (event.getEntity()).getName() + ChatColor.YELLOW + '!');
                     (event.getEntity()).sendMessage(ChatColor.YELLOW + "You were switched by " + ChatColor.GOLD + shooter.getName() + ChatColor.YELLOW + "!");
                 }
