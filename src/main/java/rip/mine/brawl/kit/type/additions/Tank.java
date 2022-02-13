@@ -95,7 +95,7 @@ public class Tank extends Kit {
 
     @Override
     public void onSelect(Player player) {
-//        player.setMaxHealth(20 * 4); // was for testing purposes
+        player.setMaxHealth(20 * 4);
     }
 
     @Override
