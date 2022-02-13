@@ -96,37 +96,6 @@ public class Chemist extends Kit {
     }
 
     @EventHandler
-    public void onDeath(PlayerDeathEvent event) {
-        Player player = event.getEntity();
-
-        int remainingUses = killCounter.get(player.getKiller().getUniqueId()) + 1;
-        killCounter.replace(player.getKiller().getUniqueId(), remainingUses);
-
-        if (player.getKiller() != null) {
-            if (this.hasEquipped(player.getKiller())) {
-                Player killer = player.getKiller();
-                killer.getInventory().setItem(2, ItemBuilder.of(Material.POTION).data((short) 16428).amount(2).build());
-//                killer.getInventory().setItem(3, ItemBuilder.of(Material.POTION).data((short) 16420).amount(1).build());
-                killer.updateInventory();
-            }
-        }
-
-        killCounter.replace(player.getUniqueId(), remainingUses);
-
-        if (killCounter.get(player.getUniqueId()) == 3) {
-            if (player.getKiller() != null) {
-                if (this.hasEquipped(player.getKiller())) {
-                    Player killer = player.getKiller();
-                    killer.getInventory().setItem(3, ItemBuilder.of(Material.POTION).data((short) 16420).amount(1).build());
-                    killer.updateInventory();
-                    killCounter.remove(player.getUniqueId());
-                    killCounter.put(player.getUniqueId(), 0);
-                }
-            }
-        }
-    }
-
-    @EventHandler
     public void onPlayerInteract(PlayerInteractEvent event) {
         Player player = event.getPlayer();
         ItemStack item = event.getItem();
@@ -164,11 +133,34 @@ public class Chemist extends Kit {
                     }
                 }
 
-                player.playSound(player.getLocation(), Sound.SPLASH, 1F, 1F);
                 thrownPotion.setMetadata("chemist", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId()));
                 Timer.addTimer(player.getUniqueId(), "Smoke Bomb", TimeUnit.SECONDS.toMillis(30), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Smoke Bomb", 30L, TimeUnit.SECONDS, Material.FIREWORK_CHARGE));
                 XPBarTimer.runXpBar(player, 30);
+            }
+        }
+    }
+
+    @EventHandler
+    public void onDeath(PlayerDeathEvent event) {
+        Player player = event.getEntity();
+        Player killer = player.getKiller();
+
+
+        if (killer != null) {
+            if (this.hasEquipped(killer)) {
+                killer.getInventory().setItem(2, ItemBuilder.of(Material.POTION).data((short) 16428).amount(2).build());
+//                killer.getInventory().setItem(3, ItemBuilder.of(Material.POTION).data((short) 16420).amount(1).build());
+                int remainingUses = killCounter.get(killer.getUniqueId()) + 1;
+                killCounter.replace(killer.getUniqueId(), remainingUses);
+                killer.updateInventory();
+
+                if (killCounter.get(killer.getUniqueId()) == 3) {
+                    killer.getInventory().setItem(3, ItemBuilder.of(Material.POTION).data((short) 16420).amount(1).build());
+                    killer.updateInventory();
+                    killCounter.remove(killer.getUniqueId());
+                    killCounter.put(killer.getUniqueId(), 0);
+                }
             }
         }
     }
