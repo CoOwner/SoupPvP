@@ -148,7 +148,7 @@ public class Avatar extends Kit {
         if(event.getEntity() instanceof Player) {
             if(this.hasEquipped((Player) event.getEntity())) {
                 if(event.getCause() == DamageCause.FALL) {
-                    event.setDamage(event.getDamage() / 2.0);
+                    event.setDamage(event.getDamage() / 2.2);
                 }
             }
         }
