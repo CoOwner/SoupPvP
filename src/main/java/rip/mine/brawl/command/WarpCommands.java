@@ -58,6 +58,9 @@ public class WarpCommands {
 		
 		if(warp.getKit() != null) {
 			warp.getKit().applyKit(sender);
+			if (sender.hasMetadata("CopyCat") && !profile.getSelectedKit().getName().equalsIgnoreCase("CopyCat")) {
+				sender.removeMetadata("CopyCat", Brawl.getInstance());
+			}
 		}
 		sender.sendMessage(ChatColor.YELLOW + "Warped to " + ChatColor.GOLD + warp.getName() + ChatColor.YELLOW + ".");
 		sender.teleport(warp.getLocation());

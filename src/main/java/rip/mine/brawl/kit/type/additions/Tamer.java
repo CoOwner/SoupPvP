@@ -53,8 +53,7 @@ public class Tamer extends Kit {
     public List<String> getDescription() {
         return Arrays.asList(
                 "Ride your horse into battle with",
-                "a perk of Regen V to you and your",
-                "horse after each kill.");
+                "a perk of knocking people away from you");
     }
 
 
@@ -280,18 +279,6 @@ public class Tamer extends Kit {
 
             if(entity != null) {
                 entity.remove();
-            }
-        }
-
-        Player killer = player.getKiller();
-
-        if(killer != null && this.hasEquipped(killer)) {
-            killer.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 5, 4), true);
-
-            Entity entity = this.horseMap.get(player.getUniqueId());
-
-            if(entity != null) {
-                ((Horse) entity).addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 5, 4), true);
             }
         }
     }

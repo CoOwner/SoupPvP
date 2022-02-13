@@ -113,9 +113,9 @@ public class Grappler extends Kit {
             hook.remove();
 
             player.playSound(player.getLocation(), Sound.FIREWORK_BLAST2, 1F, 1F);
-            Timer.addTimer(player.getUniqueId(), "Grappler", TimeUnit.SECONDS.toMillis(15), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Grappler", 15L, TimeUnit.SECONDS, Material.FISHING_ROD));
-            XPBarTimer.runXpBar(player, 15);
+            Timer.addTimer(player.getUniqueId(), "Grappler", TimeUnit.SECONDS.toMillis(10), true);
+            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Grappler", 10L, TimeUnit.SECONDS, Material.FISHING_ROD));
+            XPBarTimer.runXpBar(player, 10);
 
             grap.put(player.getUniqueId(), System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(5L));
         }

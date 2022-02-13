@@ -74,6 +74,61 @@ public abstract class Kit implements Listener, Comparable {
 
         player.getInventory().setHeldItemSlot(0);
 
+        Profile pd = Profile.getByUuid(player.getUniqueId());
+
+        pd.setCustomInv(false);
+        pd.setDuelMode(false);
+        pd.setLastKit(this);
+        pd.setSelectedKit(this);
+
+        pd.getStats().getKitStats(this).setUses(pd.getStats().getKitStats(this).getUses() + 1);
+
+        player.setWalkSpeed(0.2F); //speed change
+
+//        if(player.hasMetadata("CopyCat")) {
+//            player.removeMetadata("CopyCat", Brawl.getInstance());
+//        }
+
+        if (player.getMaxHealth() >= 21 && !pd.getSelectedKit().getName().equalsIgnoreCase("Tank")) {
+            player.setMaxHealth(20);
+        }
+        pd.save();
+    }
+
+    public final void applyKitnoMSG(Player player) {
+        player.getInventory().clear();
+        player.getInventory().setArmorContents(null);
+
+        for (PotionEffect potion : player.getActivePotionEffects()) {
+            player.removePotionEffect(potion.getType());
+        }
+
+        XPBarTimer.remove(player.getPlayer());
+        onSelect(player);
+
+        Armor armor = getArmor();
+        Items items = getItems();
+
+        if (armor != null) {
+            armor.apply(player);
+        }
+
+        if (items != null) {
+            player.getInventory().addItem(items.getItems());
+        }
+
+        if (getPotionEffects() != null) {
+            for (PotionEffect pe : getPotionEffects()) {
+                player.addPotionEffect(pe, true);
+            }
+        }
+
+        while (player.getInventory().firstEmpty() != -1) {
+            player.getInventory().addItem(new ItemStack(Material.MUSHROOM_SOUP));
+        }
+
+        player.getInventory().setHeldItemSlot(0);
+
         Profile pd =  Profile.getByUuid(player.getUniqueId());
 
         pd.setCustomInv(false);
@@ -88,6 +143,10 @@ public abstract class Kit implements Listener, Comparable {
 //        if(player.hasMetadata("CopyCat")) {
 //            player.removeMetadata("CopyCat", Brawl.getInstance());
 //        }
+
+        if (player.getMaxHealth() >= 21 && !pd.getSelectedKit().getName().equalsIgnoreCase("Tank")) {
+            player.setMaxHealth(20);
+        }
 
         pd.save();
     }

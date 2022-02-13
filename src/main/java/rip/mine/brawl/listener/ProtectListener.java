@@ -1,7 +1,10 @@
 package rip.mine.brawl.listener;
 
+import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
+import org.bukkit.entity.Horse;
 import org.bukkit.event.block.*;
+import org.bukkit.event.vehicle.VehicleExitEvent;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.games.Game;
 import rip.mine.brawl.games.GamePlayerState;
@@ -148,6 +151,19 @@ public class ProtectListener implements Listener {
             return;
         }
     }
+
+    @EventHandler
+    public void onVehicleExitEvent(VehicleExitEvent event) {
+        if (event.getVehicle() instanceof Horse) {
+            Horse horse = (Horse) event.getVehicle();
+            if (horse.getPassenger() instanceof Player) {
+                Player player = (Player) horse.getPassenger();
+                player.sendMessage(ChatColor.RED + "Your horse has been removed as you have left it.");
+                horse.remove();
+            }
+        }
+    }
+
 
     @EventHandler
     public void onPlayerInteractEntityEvent(PlayerInteractEntityEvent event) {

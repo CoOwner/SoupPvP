@@ -142,12 +142,15 @@ public class Mario extends Kit {
 
                 Fireball fireball = player.launchProjectile(Fireball.class);
                 
+                // Change speed
+                fireball.setVelocity(player.getLocation().getDirection().multiply(1.7));
+
                 // This allows the player to get marked as the killer if a player dies from a fireball
                 fireball.setShooter(player);
 
                 // Prevents fireball causing fire.
                 fireball.setIsIncendiary(false);
-                
+
                 // We assign this to prevent explosion damage in the listener below.
                 fireball.setMetadata("MamaMiaSpicyMeatball", new FixedMetadataValue(Brawl.getInstance(), true));
 
@@ -202,9 +205,9 @@ public class Mario extends Kit {
                     }
                 }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
 
-                Timer.addTimer(player.getUniqueId(), "Charge Up", TimeUnit.SECONDS.toMillis(2), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Charge Up", 2L, TimeUnit.SECONDS, Material.FIREBALL));
-                XPBarTimer.runXpBar(player, 2);
+                Timer.addTimer(player.getUniqueId(), "Charge Up", TimeUnit.SECONDS.toMillis(5), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Charge Up", 5L, TimeUnit.SECONDS, Material.FIREBALL));
+                XPBarTimer.runXpBar(player, 5);
             }
         }
     }
@@ -250,7 +253,7 @@ public class Mario extends Kit {
         }
 
         Bukkit.getScheduler().runTask(Brawl.getInstance(), killer::updateInventory);
-        killer.sendMessage(ChatColor.RED.toString() + ChatColor.BOLD + "LESS-A-GO! " + ChatColor.YELLOW + "You earned an extra fireball, you now have " + remainingUses + " fireball" + (remainingUses == 1 ? "" : "s") + " left.");
+        killer.sendMessage(ChatColor.RED.toString() + ChatColor.BOLD + "LESS-A-GO! " + ChatColor.YELLOW + "You earned an extra fireball, you now have " + remainingUses + " fireball" + (remainingUses == 1 ? "" : "s left."));
     }
 
 }

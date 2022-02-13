@@ -60,7 +60,7 @@ public class Fisherman extends Kit {
                 ItemBuilder.of(Material.GOLD_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).build(),
                 ItemBuilder.of(Material.IRON_CHESTPLATE).build(),
                 ItemBuilder.of(Material.IRON_LEGGINGS).build(),
-                ItemBuilder.of(Material.GOLD_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).build());
+                ItemBuilder.of(Material.GOLD_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).enchant(Enchantment.DEPTH_STRIDER, 3).build());
     }
 
 
@@ -81,9 +81,9 @@ public class Fisherman extends Kit {
                     return;
                 }
                 event.getCaught().teleport(player);
-                Timer.addTimer(player.getUniqueId(), "Fisherman", TimeUnit.SECONDS.toMillis(15), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Fisherman", 15L, TimeUnit.SECONDS, Material.FISHING_ROD));
-                XPBarTimer.runXpBar(player, 15);
+                Timer.addTimer(player.getUniqueId(), "Fisherman", TimeUnit.SECONDS.toMillis(20), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Fisherman", 20L, TimeUnit.SECONDS, Material.FISHING_ROD));
+                XPBarTimer.runXpBar(player, 20);
             }
         }
     }

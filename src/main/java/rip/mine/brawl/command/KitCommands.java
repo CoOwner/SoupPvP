@@ -74,7 +74,12 @@ public class KitCommands {
             sender.sendMessage(CC_SOUP.translate("&c&lTHIS KIT IS DISABLED, BUT YOU HAVE ACCESS TO IT SINCE YOU'RE OPPED."));
             sender.sendMessage(CC_SOUP.translate("&7&oUse this at your own risk."));
         }
+
     	kit.applyKit(sender);
+        
+        if (sender.hasMetadata("CopyCat") && !profile.getSelectedKit().getName().equalsIgnoreCase("CopyCat")) {
+            sender.removeMetadata("CopyCat", Brawl.getInstance());
+        }
     }
 
     @Command(names = "kit toggle", permission = "op")
@@ -91,25 +96,29 @@ public class KitCommands {
 
     @Command(names = {"clearkit", "nokit", "removekit", "resetkit", "ck", "rk"}, permission = "")
     public static void clearKit(Player sender) {
-    	
-    	Profile profile = Profile.getByUuid(sender.getUniqueId());
-    	
-    	if (profile.getSelectedKit() == null) {
+
+        Profile profile = Profile.getByUuid(sender.getUniqueId());
+
+        if (profile.getSelectedKit() == null) {
             sender.sendMessage(ChatColor.RED + "You do not have a kit equipped!");
             return;
-    	}
-    	
+        }
+
         if (!profile.isSpawnProt()) {
-        	sender.sendMessage(ChatColor.RED + "You must have spawn protection to clear your kit.");
+            sender.sendMessage(ChatColor.RED + "You must have spawn protection to clear your kit.");
             return;
         }
-        
+
         ProfileHandler ph = Brawl.getInstance().getProfileHandler();
-        
+
         profile.setSelectedKit(null);
         PlayerUtils.resetInventory(sender, GameMode.SURVIVAL);
         XPBarTimer.remove(sender.getPlayer());
         ph.addSpawnItems(sender);
         sender.sendMessage(ChatColor.YELLOW + "Your kit has been cleared.");
+
+        if (sender.hasMetadata("CopyCat")) {
+            sender.removeMetadata("CopyCat", Brawl.getInstance());
+        }
     }
 }

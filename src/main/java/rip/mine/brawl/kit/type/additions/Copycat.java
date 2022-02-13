@@ -1,5 +1,6 @@
 package rip.mine.brawl.kit.type.additions;
 
+import org.bukkit.plugin.Plugin;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -80,18 +81,15 @@ public class Copycat extends Kit {
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
 
-        if(player.hasMetadata("CopyCat")) {
-            player.removeMetadata("CopyCat", Brawl.getInstance());
-        }
-
         Player killer = player.getKiller();
 
         if(killer != null && killer.hasMetadata("CopyCat")) {
             Profile profile = Profile.getByUuid(player.getUniqueId());
-            player.playSound(player.getLocation(), Sound.CAT_MEOW, 1F, 1F);
 
-            if(profile.getSelectedKit() != null) {
-                profile.getSelectedKit().applyKit(killer);
+            killer.playSound(killer.getLocation(), Sound.CAT_MEOW, 1F, 1F);
+
+            if (profile.getSelectedKit() != null) {
+                profile.getSelectedKit().applyKitnoMSG(killer);
             }
 
             Bukkit.getScheduler().runTaskLater(Brawl.getInstance(), () -> {
@@ -99,6 +97,18 @@ public class Copycat extends Kit {
                 killerProfile.setLastKit(this);
                 killerProfile.save();
             }, 10L);
+
+            Bukkit.getScheduler().scheduleSyncDelayedTask(Brawl.getInstance(), new Runnable() {
+                public void run() {
+                    if (player.hasMetadata("CopyCat")) {
+                        player.playSound(player.getLocation(), Sound.CAT_HISS, 1F, 1F);
+                    }
+                }
+            }, 40L);
+        }
+
+        if(player.hasMetadata("CopyCat")) {
+            player.removeMetadata("CopyCat", Brawl.getInstance());
         }
     }
 

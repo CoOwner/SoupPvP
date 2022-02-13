@@ -1,5 +1,6 @@
 package rip.mine.brawl.kit.menu.button;
 
+import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.stats.KitStatistics;
 import rip.mine.brawl.profile.Profile;
@@ -109,6 +110,9 @@ public class KitButton extends Button {
 
         if (player.hasPermission("kit." + kit.getName())) {
             kit.applyKit(player);
+            if (player.hasMetadata("CopyCat") && !kitPvPProfile.getSelectedKit().equals("CopyCat")) {
+                player.removeMetadata("CopyCat", Brawl.getInstance());
+            }
             player.closeInventory();
         } else if (!player.hasPermission("kit." + kit.getName())) {
             if (kit.isFree()) {

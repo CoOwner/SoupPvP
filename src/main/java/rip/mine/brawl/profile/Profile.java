@@ -56,7 +56,7 @@ public class Profile {
     @Getter private static Map<UUID, Profile> profiles = new HashMap<>();
 
     private UUID uuid;
-    public static final double MIN_PERCENT_FOR_ASSIST = 50.25;
+    public static final double MIN_PERCENT_FOR_ASSIST = 25.25;
     private List<ProfileAchievement> achievements;
     private List<Game> games;
     @Setter private String name;
@@ -200,12 +200,8 @@ public class Profile {
 //                            "for dealing " + ChatColor.AQUA + ChatColor.BOLD + percent + "%" + ChatColor.YELLOW + " of the damage to " + ChatColor.GOLD + getPlayer().getDisplayName() + ChatColor.YELLOW + ".");
 
                     damager.sendMessage(CC.B_GREEN + "ASSIST! " + CC.GRAY + percent + "% on " + getPlayer().getDisplayName() + CC.AQUA + " +1C" + ' ' + CC.GOLD + '+' + tok + 'g');
-                    if (PlayerUtil.getVersion(killer) == 47) {
-                        killer.sendTitle(String.valueOf(Title.DEFAULT_FADE_IN), CC_SOUP.translate("&a&lYou got an assist"));
-                    } else {
-                        LunarClientAPI.getInstance().sendTitle(killer, TitleType.TITLE, CC_SOUP.translate("&a&lYou got an assist"), Duration.ofMillis(5000));
-                        LunarClientAPI.getInstance().sendTitle(killer, TitleType.SUBTITLE, CC_SOUP.translate(killer.getDisplayName() + "&7&o has assisted you on " + getPlayer().getDisplayName()), Duration.ofMillis(6000));
-                    }
+                    LunarClientAPI.getInstance().sendTitle(killer, TitleType.TITLE, CC_SOUP.translate("&a&lYou got an assist"), Duration.ofMillis(5000));
+                    LunarClientAPI.getInstance().sendTitle(killer, TitleType.SUBTITLE, CC_SOUP.translate(killer.getDisplayName() + "&7&o has assisted you on " + getPlayer().getDisplayName()), Duration.ofMillis(6000));
 
                     profile.setCoins(profile.getCoins() + finalTokens);
                 }

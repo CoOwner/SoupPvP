@@ -198,7 +198,7 @@ public class Shadow extends Kit {
                 }
             }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
 
-            player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1F, 1F);
+            player.playSound(player.getLocation(), Sound.ENDERDRAGON_WINGS, 1F, 1F);
             Timer.addTimer(player.getUniqueId(), "Shadow", TimeUnit.SECONDS.toMillis(60), true);
             LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Shadow", 60L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
             XPBarTimer.runXpBar(player, 60);

@@ -4,6 +4,7 @@ import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
 import org.bukkit.*;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -185,6 +186,16 @@ public class Dwarf extends Kit {
         }
     }
 
+    @EventHandler
+    public void onEntityDamage(EntityDamageEvent event) {
+        if(event.getEntity() instanceof Player) {
+            if(this.hasEquipped((Player) event.getEntity())) {
+                if(event.getCause() == EntityDamageEvent.DamageCause.FALL) {
+                    event.setDamage(event.getDamage() / 3.0);
+                }
+            }
+        }
+    }
     @Override
     public Items getItems() {
         return new Items(ItemBuilder.of(Material.GOLD_AXE).name(ChatColor.GOLD + "Dwarf's Axe").enchant(Enchantment.DAMAGE_ALL, 3).enchant(Enchantment.DURABILITY, 10).addToLore(ChatColor.YELLOW + "Launch players").build());

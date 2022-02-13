@@ -2,6 +2,7 @@ package rip.mine.brawl.kit.type.additions;
 
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
+import lombok.Getter;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -29,10 +30,15 @@ import rip.mine.pivot.util.trail.ParticleEffect;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 public class Ninja extends Kit {
+
+    @Getter
+    private final HashMap<UUID, Integer> shurikenUses = new HashMap<>();
 
     @Override
     public Material getIcon() {
@@ -51,7 +57,8 @@ public class Ninja extends Kit {
     @Override
     public PotionEffect[] getPotionEffects() {
         return new PotionEffect[]{
-                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 1)};
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1),
+                new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 1)};
     }
 
     @Override
@@ -61,8 +68,10 @@ public class Ninja extends Kit {
 
     @Override
     public void onSelect(Player player) {
-
+        shurikenUses.remove(player.getUniqueId());
+        shurikenUses.put(player.getUniqueId(), 4);
     }
+
 
     @Override
     public Armor getArmor() {
@@ -77,7 +86,7 @@ public class Ninja extends Kit {
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.NETHER_STAR).name(ChatColor.YELLOW + "Shuriken" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GRAY + "Right-click to throw a shuriken").addToLore(ChatColor.GRAY + "that makes people go blind.").build()
+                ItemBuilder.of(Material.NETHER_STAR).name(ChatColor.YELLOW + "Shuriken" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GRAY + "Right-click to throw a shuriken").addToLore(ChatColor.GRAY + "that makes people go blind.").amount(4).build()
         );
     }
 
@@ -101,6 +110,18 @@ public class Ninja extends Kit {
                     item.setDurability((short) (Math.min(item.getType().getMaxDurability(), item.getDurability() - 30)));
                 }
             }
+            int remainingUses = shurikenUses.get(killer.getUniqueId()) + 4;
+            shurikenUses.replace(killer.getUniqueId(), remainingUses);
+
+            for (ItemStack itemStack : killer.getInventory()) {
+                if(itemStack != null && itemStack.getType() == Material.NETHER_STAR) {
+                    itemStack.setAmount(Math.max(1, remainingUses));
+                    break;
+                }
+            }
+
+            Bukkit.getScheduler().runTask(Brawl.getInstance(), killer::updateInventory);
+            killer.sendMessage(ChatColor.GRAY.toString() + ChatColor.BOLD + "JUSTU! " + ChatColor.YELLOW + "You earned an extra shuriken star, you now have " + remainingUses + " shuriken" + (remainingUses == 1 ? "" : "s left."));
 
             killer.updateInventory();
         }
@@ -114,6 +135,11 @@ public class Ninja extends Kit {
         if((event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) && item != null && item.getType() == Material.NETHER_STAR && this.hasEquipped(player)) {
             if (RegionUtil.inSpawn(player)) {
                 player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!"); //this.hasEquipped(player), will add that once im done testing out some shit. (If you right click leaderboard it says the message to the left)
+                return;
+            }
+
+            if (shurikenUses.get(player.getUniqueId()) < 1) {
+                player.sendMessage(ChatColor.RED + "You have ran out of shurikens, get a kill to recharge!");
                 return;
             }
 
@@ -165,9 +191,14 @@ public class Ninja extends Kit {
                 }
             }.runTaskTimer(Brawl.getInstance(), 1L, 1L);
 
-            Timer.addTimer(player.getUniqueId(), "Shuriken", TimeUnit.SECONDS.toMillis(25), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Shuriken", 25L, TimeUnit.SECONDS, Material.NETHER_STAR));
-            XPBarTimer.runXpBar(player, 25);
+            int remainingUses = shurikenUses.get(player.getUniqueId()) - 1;
+            item.setAmount(Math.max(1, remainingUses));
+
+            shurikenUses.replace(player.getUniqueId(), remainingUses);
+            Timer.addTimer(player.getUniqueId(), "Shuriken", TimeUnit.SECONDS.toMillis(10), true);
+            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Shuriken", 10L, TimeUnit.SECONDS, Material.NETHER_STAR));
+            XPBarTimer.runXpBar(player, 10);
+            Bukkit.getScheduler().runTask(Brawl.getInstance(), player::updateInventory);
         }
 
     }

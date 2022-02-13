@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.menu.button.KitButton;
+import rip.mine.brawl.profile.Profile;
 import rip.mine.brawl.util.CC_SOUP;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -84,7 +85,12 @@ public class KitRandomizerMenu extends Menu {
 
             @Override
             public void clicked(Player player, int slot, ClickType clickType) {
+                Profile profile = Profile.getByUuid(player.getUniqueId());
+
                 kit.applyKit(player);
+                if (player.hasMetadata("CopyCat") && !profile.getSelectedKit().getName().equalsIgnoreCase("CopyCat")) {
+                    player.removeMetadata("CopyCat", Brawl.getInstance());
+                }
                 player.closeInventory();
             }
         });

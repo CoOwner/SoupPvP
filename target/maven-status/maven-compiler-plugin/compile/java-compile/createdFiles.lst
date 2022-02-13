@@ -230,6 +230,7 @@ rip\mine\brawl\listener\SoupListener.class
 rip\mine\brawl\util\ListUtils.class
 rip\mine\brawl\kit\type\additions\Grappler.class
 rip\mine\brawl\listener\ProfileListeners$2.class
+rip\mine\brawl\kit\type\additions\Copycat$1.class
 rip\mine\brawl\profile\achievement\ProfileAchievementListeners.class
 rip\mine\brawl\kit\type\additions\Dwarf.class
 rip\mine\brawl\listener\ProfileAchievementListeners.class

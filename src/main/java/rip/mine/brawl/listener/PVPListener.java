@@ -123,7 +123,6 @@ public class PVPListener implements Listener {
 
         if (event.getCause() == DamageCause.FALL && !event.getEntity().hasMetadata("JumpDamage") && game.isNofalldamage()) {
             event.setCancelled(true);
-            return;
         }
 
         if (event.getCause() == DamageCause.FALL && event.getEntity().hasMetadata("JumpDamage")) {
@@ -146,13 +145,6 @@ public class PVPListener implements Listener {
 
         dead.setVelocity(new Vector(0, 0, 0));
 
-        for (Iterator<UUID> it = Timer.timerPlayersMap.keySet().iterator(); it.hasNext(); ) {
-            UUID key = it.next();
-            for (Iterator<String> iter = Timer.timerPlayersMap.get(key).timerMap.keySet().iterator(); iter.hasNext(); ) {
-                String name = iter.next();
-                Timer.removeTimer(key, name);
-            }
-        }
         Profile pd = Profile.getByUuid(dead.getUniqueId());
 
         Match match = Brawl.getInstance().getMatchHandler().getMatch(dead);
@@ -246,6 +238,8 @@ public class PVPListener implements Listener {
             LunarClientAPI.getInstance().clearCooldown(dead, new LCCooldown("enderpearl", 0L, TimeUnit.MICROSECONDS, Material.WATER));
 
             if (killer != null && killer != dead) {
+                pd.applyAssists(killer, 5); //gives the assist.
+
                 if(killer.getPassenger() != null && killer.getPassenger().getUniqueId().equals(dead.getUniqueId())) {
                     killer.setPassenger(null);
                     killer.eject();
@@ -256,7 +250,7 @@ public class PVPListener implements Listener {
 
                     System.out.println("Skipped kill! player:" + dead.getName()
                             + ", killer:" + killer.getName()
-                            + ", same ip:" + dead.getAddress().getAddress().getHostAddress());
+                            + ", same ip:" /*+ dead.getAddress().getAddress().getHostAddress()*/);
 
                     for (Player player2 : Bukkit.getOnlinePlayers()) {
                         if (player2.hasPermission(PivotConstants.STAFF_PERMISSION)) {
@@ -305,7 +299,6 @@ public class PVPListener implements Listener {
                 }
 
                 Brawl.getInstance().getProfileHandler().kill(killer, dead);
-                pd.applyAssists(killer, 5); //gives the assist.
 
                 Profile profile = Profile.getByUuid(killer.getUniqueId());
 
@@ -321,7 +314,8 @@ public class PVPListener implements Listener {
             Kit selectedKit = pd.getSelectedKit();
             if (selectedKit != null) {
                 if(killer != null) {
-                    dead.sendMessage(CC_SOUP.translate("&cYou have been killed by " + killer.getDisplayName() + " &c[" + NumbersFormat.HEALTH_FORMAT.format((killer).getHealth()) + "&c❤] using &f" + selectedKit.getName() + "&c kit."));
+                    Profile profile = Profile.getByUuid(killer.getUniqueId());
+                    dead.sendMessage(CC_SOUP.translate("&cYou have been killed by " + killer.getDisplayName() + " &c[" + NumbersFormat.HEALTH_FORMAT.format((killer).getHealth()) + "&c❤] using &f" + profile.getSelectedKit().getName() + "&c kit."));
                 }
 
                 pd.getStats().getKitStats(selectedKit).setDeaths(pd.getStats().getKitStats(selectedKit).getDeaths() + 1);
