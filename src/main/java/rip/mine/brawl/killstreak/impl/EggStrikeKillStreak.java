@@ -62,7 +62,7 @@ public class EggStrikeKillStreak extends KillStreak implements Listener {
                         continue;
                     }
 
-                    player.damage(0);
+                    player.damage(4);
                     player.setHealth(Math.min(player.getHealth() - 4.0, 0));
 
                     hit.add(player.getUniqueId());

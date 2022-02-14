@@ -129,7 +129,7 @@ public class StatsCommand {
         sender.sendMessage(ChatColor.YELLOW + "You have reset " + ChatColor.AQUA + profile.getName() + "'s " + ChatColor.YELLOW + " stats.");
     }
 
-    @Command(names = { "leaderboards", "lb", "statstop", "toplb" } , permission = "")
+    @Command(names = { "leaderboards", "lb", "statstop", "stats top", "toplb" } , permission = "")
     public static void statsTop(Player sender, @Param(name = "stat", defaultValue = "kills") StatSlot val) {
     	Map.Entry<UUID, Double>[] top = Leaderboards.retrieve(val);
 

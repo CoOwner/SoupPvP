@@ -22,7 +22,7 @@ public class KillStreakManager {
         this.registerKillStreaks(
                 new FullRepairKillStreak(), new RegionVKillStreak(), new GappleKillStreak(),
                 new AttackDogsKillStreak(), new FullRepair2KillStreak(), new MushroomCowKillStreak(), new EggStrikeKillStreak(),
-                new Speed3KillStreak(), new GrandmaStewKillStreak(), new SnowBombsKillStreak(),
+                new Speed3KillStreak(), new GrandmaStewKillStreak(), /*new SnowBombsKillStreak(),*/
                 new WitherBowKillStreak(), new NukeKillStreak()
         );
     }

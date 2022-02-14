@@ -150,6 +150,10 @@ public class ConnectionListener implements Listener {
 
         XPBarTimer.remove(player);
 
+        if (pd.getSelectedKit() != null) {
+            pd.setLastKit(pd.getSelectedKit());
+        }
+
         GameHandler gh = Brawl.getInstance().getGameHandler();
         Game game = gh.getActiveGame();
         if(gh.getActiveGame() != null && game.getPlayers().containsKey(event.getPlayer().getUniqueId()) && game.getPlayers().get(event.getPlayer().getUniqueId()) != GamePlayerState.REMOVED) {

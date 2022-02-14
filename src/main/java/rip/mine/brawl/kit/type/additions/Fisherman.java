@@ -76,13 +76,13 @@ public class Fisherman extends Kit {
                     return;
                 }
 
-                if (Timer.hasTimer(player, "Fisherman")) {
-                    player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Fisherman"), true) + ChatColor.RED + " before using this again!");
+                if (Timer.hasTimer(player, "Chain Hook")) {
+                    player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Chain Hook"), true) + ChatColor.RED + " before using this again!");
                     return;
                 }
                 event.getCaught().teleport(player);
-                Timer.addTimer(player.getUniqueId(), "Fisherman", TimeUnit.SECONDS.toMillis(20), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Fisherman", 20L, TimeUnit.SECONDS, Material.FISHING_ROD));
+                Timer.addTimer(player.getUniqueId(), "Chain Hook", TimeUnit.SECONDS.toMillis(20), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Chain Hook", 20L, TimeUnit.SECONDS, Material.FISHING_ROD));
                 XPBarTimer.runXpBar(player, 20);
             }
         }
@@ -92,7 +92,7 @@ public class Fisherman extends Kit {
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.DIAMOND_SWORD).build(),
-                ItemBuilder.of(Material.FISHING_ROD).enchant(Enchantment.DURABILITY, 5).name(ChatColor.BLUE + "Fishing Rod" + ChatColor.GRAY + " (Right Click)").addToLore("Right Click players to pull them towards you.", ChatColor.GRAY.toString()).build());
+                ItemBuilder.of(Material.FISHING_ROD).enchant(Enchantment.DURABILITY, 5).name(ChatColor.BLUE + "Chain Hook" + ChatColor.GRAY + " (Right Click)").addToLore("Drag a targetted enemy to you.", ChatColor.GRAY.toString()).build());
     }
 
     @Override

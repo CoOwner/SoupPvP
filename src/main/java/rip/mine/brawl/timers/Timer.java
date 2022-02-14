@@ -144,7 +144,7 @@ public class Timer {
     		if(timerType.isAnnounce()) {
     			Player player = Bukkit.getPlayer(uuid);
 	    		if(player != null) {
-	    			player.sendMessage(ChatColor.YELLOW + "You can now use " + ChatColor.GOLD + ability + ChatColor.YELLOW + " again.");
+					player.sendMessage(ChatColor.GREEN + "You can now use " + ChatColor.BOLD + ability + ChatColor.GREEN + " again.");
 	    		}
     		}
     	}
@@ -165,7 +165,7 @@ public class Timer {
     	if(!timerType.getAbility().equalsIgnoreCase("Invincibility")) {
     		if(timerType.isAnnounce()) {
     			if(player != null) {
-    				player.sendMessage(ChatColor.YELLOW + "You can now use " + ChatColor.GOLD + ability + ChatColor.YELLOW + " again.");
+					player.sendMessage(ChatColor.GREEN + "You can now use " + ChatColor.BOLD + ability + ChatColor.GREEN + " again.");
     			}
     	}
     	}
