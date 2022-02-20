@@ -1,8 +1,8 @@
 package rip.mine.brawl.command;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.nethandler.shared.LCPacketWaypointAdd;
-import com.lunarclient.bukkitapi.object.LCWaypoint;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.nethandler.shared.LCPacketWaypointAdd;
+//import com.lunarclient.bukkitapi.object.LCWaypoint;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.koth.Koth;
 import rip.mine.brawl.region.Region;
@@ -52,7 +52,7 @@ public class KothCommands {
 
 		for (Player player : Bukkit.getOnlinePlayers()) {
 //			System.out.println(player.getPlayer() + name + region.getCenter().getX() + region.getCenter().getY() + region.getCenter().getZ());
-			LunarClientAPI.getInstance().sendWaypoint(player.getPlayer(), new LCWaypoint(name, (int) region.getCenter().getX(), (int) region.getCenter().getY(), (int) region.getCenter().getZ(), "world", 12345, true, true));
+//			LunarClientAPI.getInstance().sendWaypoint(player.getPlayer(), new LCWaypoint(name, (int) region.getCenter().getX(), (int) region.getCenter().getY(), (int) region.getCenter().getZ(), "world", 12345, true, true));
 		}
 	}
 }

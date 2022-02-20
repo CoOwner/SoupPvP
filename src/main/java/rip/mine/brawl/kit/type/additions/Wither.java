@@ -2,8 +2,8 @@ package rip.mine.brawl.kit.type.additions;
 
 
 import com.google.common.collect.Lists;
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -138,7 +138,7 @@ public class Wither extends Kit {
                 }.runTaskTimer(Brawl.getInstance(), 5L, 5L);
 
                 Timer.addTimer(player.getUniqueId(), "Wither", TimeUnit.SECONDS.toMillis(35), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Wither", 35L, TimeUnit.SECONDS, Material.EGG));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Wither", 35L, TimeUnit.SECONDS, Material.EGG));
                 XPBarTimer.runXpBar(player, 35);
             }
         }

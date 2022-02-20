@@ -1,7 +1,7 @@
 package rip.mine.brawl.timers.cont;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.BrawlConstants;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.games.Game;
@@ -107,9 +107,9 @@ public class PvPTagTimer implements Listener {
                         return;
                     }
                     PlayerTimer.addCooldown("pvpTag", p, BrawlConstants.SPAWN_TAG_TIMER);
-                    LunarClientAPI.getInstance().sendCooldown(p, new LCCooldown("pvpTag", 15L, TimeUnit.SECONDS, Material.DIAMOND_SWORD));
+//                    LunarClientAPI.getInstance().sendCooldown(p, new LCCooldown("pvpTag", 15L, TimeUnit.SECONDS, Material.DIAMOND_SWORD));
                     PlayerTimer.addCooldown("pvpTag", d, BrawlConstants.SPAWN_TAG_TIMER);
-                    LunarClientAPI.getInstance().sendCooldown(d, new LCCooldown("pvpTag", 15L, TimeUnit.SECONDS, Material.DIAMOND_SWORD));
+//                    LunarClientAPI.getInstance().sendCooldown(d, new LCCooldown("pvpTag", 15L, TimeUnit.SECONDS, Material.DIAMOND_SWORD));
                 }
             }
         }
@@ -119,7 +119,7 @@ public class PvPTagTimer implements Listener {
     public void onDeath(PlayerDeathEvent e) {
         if (e.getEntity() != null) {
             PlayerTimer.removeCooldown("pvpTag", e.getEntity());
-            LunarClientAPI.getInstance().clearCooldown(e.getEntity(), new LCCooldown("pvpTag", 0L, TimeUnit.MICROSECONDS, Material.DIAMOND_SWORD));
+//            LunarClientAPI.getInstance().clearCooldown(e.getEntity(), new LCCooldown("pvpTag", 0L, TimeUnit.MICROSECONDS, Material.DIAMOND_SWORD));
             Profile kitPvPProfile = Profile.getByUuid(e.getEntity().getUniqueId());
             kitPvPProfile.getStats().set(StatSlot.CURRENT_STREAK, 0);
             //kitPvPProfile.setCurrentKit(null);
@@ -130,7 +130,7 @@ public class PvPTagTimer implements Listener {
     public void onJoin(PlayerJoinEvent e) {
         if (e.getPlayer().isDead()) {
             PlayerTimer.removeCooldown("pvpTag", e.getPlayer());
-            LunarClientAPI.getInstance().clearCooldown(e.getPlayer(), new LCCooldown("pvpTag", 0L, TimeUnit.MICROSECONDS, Material.DIAMOND_SWORD));
+//            LunarClientAPI.getInstance().clearCooldown(e.getPlayer(), new LCCooldown("pvpTag", 0L, TimeUnit.MICROSECONDS, Material.DIAMOND_SWORD));
         }
     }
 

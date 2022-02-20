@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -165,7 +165,7 @@ public class Switcher extends Kit {
                     event.getEntity().teleport(shooterLoc);
 
                     Timer.addTimer(shooter.getUniqueId(), "Switcher", TimeUnit.SECONDS.toMillis(2), true);
-                    LunarClientAPI.getInstance().sendCooldown(shooter, new LCCooldown("Switcher", 2L, TimeUnit.SECONDS, Material.SNOW_BALL));
+//                    LunarClientAPI.getInstance().sendCooldown(shooter, new LCCooldown("Switcher", 2L, TimeUnit.SECONDS, Material.SNOW_BALL));
                     XPBarTimer.runXpBar(shooter, 2);
                     shooter.sendMessage(ChatColor.YELLOW + "You've switched " + ChatColor.GOLD + (event.getEntity()).getName() + ChatColor.YELLOW + '!');
                     (event.getEntity()).sendMessage(ChatColor.YELLOW + "You were switched by " + ChatColor.GOLD + shooter.getName() + ChatColor.YELLOW + "!");

@@ -3,8 +3,8 @@ package rip.mine.brawl.kit.type.additions;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -224,7 +224,7 @@ public class Tamer extends Kit {
                 }.runTaskTimer(Brawl.getInstance(), 1L, 1L);
 
                 Timer.addTimer(player.getUniqueId(), "Tamer", TimeUnit.SECONDS.toMillis(30), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Tamer", 30L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Tamer", 30L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
                 XPBarTimer.runXpBar(player, 30);
             }
         }

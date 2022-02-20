@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
@@ -113,7 +113,7 @@ public class Hulk extends Kit {
                 rightClicked.playSound(player.getLocation(), Sound.ANVIL_LAND, 1f, 1f);
 
                 Timer.addTimer(player.getUniqueId(), "Hulk", TimeUnit.SECONDS.toMillis(15), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Hulk", 15L, TimeUnit.SECONDS, Material.FIREWORK));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Hulk", 15L, TimeUnit.SECONDS, Material.FIREWORK));
                 XPBarTimer.runXpBar(player, 15);
             }
         }

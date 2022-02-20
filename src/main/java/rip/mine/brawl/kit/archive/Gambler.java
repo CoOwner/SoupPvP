@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.archive;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -160,7 +160,7 @@ public class Gambler extends Kit {
                 player.addPotionEffect(new PotionEffect(randomType, 20 * ThreadLocalRandom.current().nextInt(5, 15), ThreadLocalRandom.current().nextInt(2)));
 
                 Timer.addTimer(player.getUniqueId(), "Gambler", TimeUnit.SECONDS.toMillis(10), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Gambler", 10L, TimeUnit.SECONDS, Material.FIREWORK));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Gambler", 10L, TimeUnit.SECONDS, Material.FIREWORK));
                 XPBarTimer.runXpBar(player, 10);
             }
         }

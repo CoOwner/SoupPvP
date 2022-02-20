@@ -70,6 +70,7 @@ public class Brawl extends JavaPlugin {
     @Getter private KitsDatabase kitsDatabase;
     @Getter private ProfileHandler profileHandler;
     @Getter private ArenaHandler arenaHandler;
+    @Setter @Getter private Koth activeKoter;
     @Setter @Getter private Koth activeKoth;
     @Getter private GameMapHandler mapHandler;
     @Getter private SpectatorHandler spectatorHandler;

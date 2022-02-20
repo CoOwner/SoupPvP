@@ -1,8 +1,8 @@
 package rip.mine.brawl.kit.type.additions;
 
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -152,7 +152,7 @@ public class Barbarian extends Kit {
 
                 player.playSound(player.getLocation(), Sound.SLIME_WALK2, 1F, 1F);
                 Timer.addTimer(player.getUniqueId(), "Silverfish Swarm", TimeUnit.SECONDS.toMillis(35), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Silverfish Swarm", 35L, TimeUnit.SECONDS, Material.EGG));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Silverfish Swarm", 35L, TimeUnit.SECONDS, Material.EGG));
                 XPBarTimer.runXpBar(player, 35);
             }
         }

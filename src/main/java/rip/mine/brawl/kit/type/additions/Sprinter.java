@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
@@ -131,7 +131,7 @@ public class Sprinter extends Kit {
 
                 player.playSound(player.getLocation(), Sound.FIREWORK_BLAST, 1F, 1F);
                 Timer.addTimer(player.getUniqueId(), "Sprinter", TimeUnit.SECONDS.toMillis(15), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Sprinter", 15L, TimeUnit.SECONDS, Material.FIREWORK));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Sprinter", 15L, TimeUnit.SECONDS, Material.FIREWORK));
                 XPBarTimer.runXpBar(player, 15);
             }
         }

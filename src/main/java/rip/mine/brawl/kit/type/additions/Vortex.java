@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -122,7 +122,7 @@ public class Vortex extends Kit {
                     item.setPickupDelay(Integer.MAX_VALUE);
                     item.setVelocity(player.getEyeLocation().getDirection().multiply(1.2));
                     Timer.addTimer(player.getUniqueId(), "Singularity", TimeUnit.SECONDS.toMillis(35), true);
-                    LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Singularity", 35L, TimeUnit.SECONDS, Material.OBSIDIAN));
+//                    LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Singularity", 35L, TimeUnit.SECONDS, Material.OBSIDIAN));
                     XPBarTimer.runXpBar(player, 35);
                     Bukkit.getServer().getScheduler().scheduleSyncDelayedTask(Brawl.getInstance(), () -> {
                         new VortexObject(player, item.getLocation().add(0.0, 2.0, 0.0), item);

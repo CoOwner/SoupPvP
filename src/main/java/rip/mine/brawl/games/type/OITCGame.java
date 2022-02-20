@@ -1,7 +1,7 @@
 package rip.mine.brawl.games.type;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import lombok.Getter;
 import org.bukkit.event.entity.EntityDamageEvent;
 import rip.mine.brawl.Brawl;
@@ -368,7 +368,7 @@ public class OITCGame extends Game {
 		        	}
 					Timer.addTimer(player.getUniqueId(), "Thrust Jump", TimeUnit.SECONDS.toMillis(5), true);
 					XPBarTimer.runXpBar(player, 5);
-					LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Thrust Jump", 5L, TimeUnit.SECONDS, Material.FEATHER));
+//					LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Thrust Jump", 5L, TimeUnit.SECONDS, Material.FEATHER));
 					player.setVelocity(event.getPlayer().getEyeLocation().getDirection().multiply(1.9));
 //            player.playSound(player.getLocation(), Sound.FIREWORK_LARGE_BLAST2, 5F, 1F);
 					player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 1F, 1F);

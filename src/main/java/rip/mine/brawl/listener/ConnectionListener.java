@@ -1,10 +1,10 @@
 package rip.mine.brawl.listener;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCNotification;
-import com.lunarclient.bukkitapi.object.LCWaypoint;
-import com.lunarclient.bukkitapi.object.MinimapStatus;
-import com.lunarclient.bukkitapi.object.TitleType;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCNotification;
+//import com.lunarclient.bukkitapi.object.LCWaypoint;
+//import com.lunarclient.bukkitapi.object.MinimapStatus;
+//import com.lunarclient.bukkitapi.object.TitleType;
 import org.bukkit.metadata.FixedMetadataValue;
 import rip.mine.brawl.BrawlConstants;
 import rip.mine.brawl.Brawl;
@@ -117,18 +117,18 @@ public class ConnectionListener implements Listener {
         p.getActivePotionEffects().clear();
         kitPvPProfile.setLastKit(kitPvPProfile.getSelectedKit());
 //        p.sendMessage(CC.translate("&7&o*This is a beta, report bugs*"));
-        LunarClientAPI.getInstance().sendTitle(p, TitleType.TITLE, CC_SOUP.translate("&6&lMine.RIP &e&lSoupPvP"), Duration.ofMillis(5000));
-        LunarClientAPI.getInstance().sendTitle(p, TitleType.SUBTITLE, CC_SOUP.translate("&7&oSeason 1"), Duration.ofMillis(5700));
-        LunarClientAPI.getInstance().setCompetitiveGame(p, true);
-        LunarClientAPI.getInstance().setMinimapStatus(p, MinimapStatus.NEUTRAL);
-        LunarClientAPI.getInstance().sendNotification(p, new LCNotification("Welcome to MineRIP", Duration.ofSeconds(3L)));
+//        LunarClientAPI.getInstance().sendTitle(p, TitleType.TITLE, CC_SOUP.translate("&6&lMine.RIP &e&lSoupPvP"), Duration.ofMillis(5000));
+//        LunarClientAPI.getInstance().sendTitle(p, TitleType.SUBTITLE, CC_SOUP.translate("&7&oSeason 1"), Duration.ofMillis(5700));
+//        LunarClientAPI.getInstance().setCompetitiveGame(p, true);
+//        LunarClientAPI.getInstance().setMinimapStatus(p, MinimapStatus.NEUTRAL);
+//        LunarClientAPI.getInstance().sendNotification(p, new LCNotification("Welcome to MineRIP", Duration.ofSeconds(3L)));
 //        LunarClientAPI.getInstance().sendWaypoint(p, new LCWaypoint("Spawn", Bukkit.getWorld("world").getSpawnLocation(), 22000, true));
 
         Koth koth = Brawl.getInstance().getActiveKoth();
 
         if (koth != null) {
             Region region = Brawl.getInstance().getRegionHandler().getRegion("koth_" + koth.getKothName().toLowerCase());
-            LunarClientAPI.getInstance().sendWaypoint(p, new LCWaypoint(koth.getKothName(), (int) region.getCenter().getX(), (int) region.getCenter().getY(), (int) region.getCenter().getZ(), "world", 12345, true, true));
+//            LunarClientAPI.getInstance().sendWaypoint(p, new LCWaypoint(koth.getKothName(), (int) region.getCenter().getX(), (int) region.getCenter().getY(), (int) region.getCenter().getZ(), "world", 12345, true, true));
         }
 
         if (kitPvPProfile.getBounty() >= 1) {

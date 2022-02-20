@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -254,7 +254,7 @@ public class Avatar extends Kit {
                 }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
 
 	        	Timer.addTimer(player.getUniqueId(), "Water Gun", TimeUnit.SECONDS.toMillis(30), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Water Gun", 30L, TimeUnit.SECONDS, Material.WATER));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Water Gun", 30L, TimeUnit.SECONDS, Material.WATER));
                 XPBarTimer.runXpBar(player, 30);
             }
         }
@@ -271,7 +271,7 @@ public class Avatar extends Kit {
             }
 
             Timer.addTimer(player.getUniqueId(), "Avatar Jump", TimeUnit.SECONDS.toMillis(15), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Avatar Jump", 15L, TimeUnit.SECONDS, Material.FEATHER));
+//            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Avatar Jump", 15L, TimeUnit.SECONDS, Material.FEATHER));
             player.setVelocity(event.getPlayer().getEyeLocation().getDirection().multiply(1.9));
 //            player.playSound(player.getLocation(), Sound.FIREWORK_LARGE_BLAST2, 5F, 1F);
             player.playSound(player.getLocation(), Sound.GHAST_FIREBALL, 1F, 1F);

@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import org.bukkit.*;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -177,7 +177,7 @@ public class Dwarf extends Kit {
                     player.playSound(event.getEntity().getLocation(), Sound.ZOMBIE_DEATH, 1f, 1f);
 
                     Timer.addTimer(damager.getUniqueId(), "Charge Up", TimeUnit.SECONDS.toMillis(10), true);
-                    LunarClientAPI.getInstance().sendCooldown(damager, new LCCooldown("Charge Up", 10L, TimeUnit.SECONDS, Material.GOLD_AXE));
+//                    LunarClientAPI.getInstance().sendCooldown(damager, new LCCooldown("Charge Up", 10L, TimeUnit.SECONDS, Material.GOLD_AXE));
                     XPBarTimer.runXpBar(damager, 10);
 
                     chargeup.put(damager.getUniqueId(), 0F); // reset

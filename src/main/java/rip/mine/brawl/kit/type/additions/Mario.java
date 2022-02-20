@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.command.KitCommands;
 import rip.mine.brawl.kit.Kit;
@@ -206,7 +206,7 @@ public class Mario extends Kit {
                 }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
 
                 Timer.addTimer(player.getUniqueId(), "Charge Up", TimeUnit.SECONDS.toMillis(5), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Charge Up", 5L, TimeUnit.SECONDS, Material.FIREBALL));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Charge Up", 5L, TimeUnit.SECONDS, Material.FIREBALL));
                 XPBarTimer.runXpBar(player, 5);
             }
         }

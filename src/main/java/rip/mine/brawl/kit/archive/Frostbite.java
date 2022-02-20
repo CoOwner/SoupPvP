@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.archive;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import org.bukkit.ChatColor;
 import org.bukkit.Color;
@@ -152,7 +152,7 @@ import java.util.concurrent.TimeUnit;
                     // which caused people to spam right click in the air and kill without a cooldown or using the item. monkaS - C0an
 
                     Timer.addTimer(player.getUniqueId(), "Frostbite", TimeUnit.SECONDS.toMillis(40), true);
-                    LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Frostbite", 40L, TimeUnit.SECONDS, Material.PACKED_ICE));
+//                    LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Frostbite", 40L, TimeUnit.SECONDS, Material.PACKED_ICE));
                     XPBarTimer.runXpBar(player, 40);
                     for (final Entity nearby : player.getNearbyEntities(3.0, 3.0, 3.0)) {
                         if (nearby instanceof Player) {

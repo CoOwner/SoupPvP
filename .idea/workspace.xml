@@ -4,32 +4,96 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3c54f8b0-82a7-4fc8-b907-431e4f604645" name="Changes" comment="Ninja now uses 4 stars (with a 10s cooldown instead of a whole 30 second cooldown) and on kill player gets 4 stars.">
-      <change afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Melon.java" afterDir="false" />
+    <list default="true" id="3c54f8b0-82a7-4fc8-b907-431e4f604645" name="Changes" comment="updates (backup)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/CoinsCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/CoinsCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KillstreakCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KillstreakCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/Brawl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/Brawl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KitCommands.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KitCommands.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/StatsCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/StatsCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/killstreak/KillStreakManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/killstreak/KillStreakManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/killstreak/impl/EggStrikeKillStreak.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/killstreak/impl/EggStrikeKillStreak.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/killstreak/impl/SnowBombsKillStreak.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/killstreak/impl/SnowBombsKillStreak.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KothCommands.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KothCommands.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/TagMeCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/TagMeCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/Game.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/commands/GameStopCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/commands/GameStopCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/OITCGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/games/type/OITCGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Frostbite.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Frostbite.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Gambler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Gambler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Hades.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Hades.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Kangaroo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/archive/Kangaroo.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Avatar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Avatar.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Barbarian.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Barbarian.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Chemist.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Chemist.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Dwarf.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Dwarf.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Fisherman.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Fisherman.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/BountyListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/BountyListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Grappler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Grappler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Hulk.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Hulk.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Kidnapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Kidnapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Mario.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Mario.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Melon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Melon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Ninja.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Ninja.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Shadow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Shadow.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Spiderman.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Spiderman.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Sprinter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Sprinter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Stomper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Stomper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Switcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Switcher.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Tamer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Tamer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Tank.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Tank.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Vampire.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Vampire.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Vortex.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Vortex.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Warrior.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Warrior.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Wither.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/kit/type/additions/Wither.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/leaderboards/npc/NPCCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/leaderboards/npc/NPCCommand.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/ConnectionListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/ConnectionListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/timers/Timer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/timers/Timer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/MoveListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/MoveListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/NPCListeners.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/NPCListeners.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PVPListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PVPListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PlayerInteractListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PlayerInteractListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/profile/Profile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/profile/Profile.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/scoreboard/KitPvPScoreGetter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/scoreboard/KitPvPScoreGetter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/timers/cont/EnderpearlTimer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/timers/cont/EnderpearlTimer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/timers/cont/PvPTagTimer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/rip/mine/brawl/timers/cont/PvPTagTimer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/brawl-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/target/brawl-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/CoinsCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/CoinsCommand.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KillstreakCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KillstreakCommand.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/StatsCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/StatsCommand.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/KillStreakManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/KillStreakManager.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/EggStrikeKillStreak.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/killstreak/impl/EggStrikeKillStreak.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/Brawl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KitCommands.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KitCommands.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KothCommands.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/KothCommands.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/TagMeCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/command/TagMeCommand.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/Game$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/Game$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/Game.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/Game.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/games/type/OITCGame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/archive/Kangaroo.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/archive/Kangaroo.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Avatar.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Avatar.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/BountyListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/BountyListener.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Barbarian.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Barbarian.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Chemist.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Chemist.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Dwarf.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Dwarf.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Fisherman.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Fisherman.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Grappler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Grappler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Hulk.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Hulk.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Kidnapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Kidnapper.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Mario.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Ninja.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Ninja.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Shadow.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Shadow.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Spiderman.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Spiderman.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Stomper.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Stomper.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Switcher.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Switcher.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Tamer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Tamer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Vampire.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Vampire.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Vortex.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Vortex.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Warrior.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Warrior.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Wither.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/kit/type/additions/Wither.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/npc/NPCCommand.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/leaderboards/npc/NPCCommand.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ConnectionListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/ConnectionListener.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/MoveListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/MoveListener.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/NPCListeners.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/NPCListeners.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$DeathData.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener$DeathData.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PVPListener.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PlayerInteractListener.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/listener/PlayerInteractListener.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/Profile.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/profile/Profile.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/scoreboard/KitPvPScoreGetter.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/scoreboard/KitPvPScoreGetter.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/Timer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/Timer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/cont/EnderpearlTimer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/cont/EnderpearlTimer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/cont/PvPTagTimer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/rip/mine/brawl/timers/cont/PvPTagTimer.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/maven-archiver/pom.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-archiver/pom.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/java-compile/inputFiles.lst" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -226,7 +290,14 @@
       <option name="project" value="LOCAL" />
       <updated>1644767102507</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="updates (backup)">
+      <created>1644873946633</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1644873946633</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -261,22 +332,7 @@
     <MESSAGE value="Tank fixed" />
     <MESSAGE value="updates ready for release" />
     <MESSAGE value="Ninja now uses 4 stars (with a 10s cooldown instead of a whole 30 second cooldown) and on kill player gets 4 stars." />
-    <option name="LAST_COMMIT_MESSAGE" value="Ninja now uses 4 stars (with a 10s cooldown instead of a whole 30 second cooldown) and on kill player gets 4 stars." />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/rip/mine/brawl/listener/PVPListener.java</url>
-          <line>128</line>
-          <option name="timeStamp" value="9" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/rip/mine/brawl/command/KitCommands.java</url>
-          <line>119</line>
-          <option name="timeStamp" value="10" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="updates (backup)" />
+    <option name="LAST_COMMIT_MESSAGE" value="updates (backup)" />
   </component>
 </project>

@@ -1,7 +1,7 @@
 package rip.mine.brawl.listener;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.TitleType;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.TitleType;
 import org.bukkit.GameMode;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
@@ -72,8 +72,8 @@ public class MoveListener implements Listener {
 
             if (ps.isSpawnProt() && !Tag.SPAWN.isTagged(event.getTo())) {
                 player.sendMessage(ChatColor.YELLOW + "Your safety has been removed");
-                LunarClientAPI.getInstance().sendTitle(player, TitleType.TITLE, CC_SOUP.translate("&a&lPVP Zone"), Duration.ofMillis(2000));
-                LunarClientAPI.getInstance().sendTitle(player, TitleType.SUBTITLE, CC_SOUP.translate("&7&oYou have left the safezone"), Duration.ofMillis(1200));
+//                LunarClientAPI.getInstance().sendTitle(player, TitleType.TITLE, CC_SOUP.translate("&a&lPVP Zone"), Duration.ofMillis(2000));
+//                LunarClientAPI.getInstance().sendTitle(player, TitleType.SUBTITLE, CC_SOUP.translate("&7&oYou have left the safezone"), Duration.ofMillis(1200));
 
                 ps.setSpawnProt(false);
                 event.getPlayer().closeInventory();

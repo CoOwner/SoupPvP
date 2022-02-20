@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -232,7 +232,7 @@ public class Spiderman extends Kit {
 
                 player.getLocation().getWorld().playSound(player.getLocation(), Sound.WITHER_SHOOT, 1F, 1F);
 	        	Timer.addTimer(player.getUniqueId(), "Spiderman", TimeUnit.SECONDS.toMillis(35), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Spiderman", 35L, TimeUnit.SECONDS, Material.WATER));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Spiderman", 35L, TimeUnit.SECONDS, Material.WATER));
                 XPBarTimer.runXpBar(player, 35);
             }
         }
@@ -249,7 +249,7 @@ public class Spiderman extends Kit {
             }
 
             Timer.addTimer(player.getUniqueId(), "Spiderman Jump", TimeUnit.SECONDS.toMillis(15), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Spiderman Jump", 15L, TimeUnit.SECONDS, Material.FEATHER));
+//            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Spiderman Jump", 15L, TimeUnit.SECONDS, Material.FEATHER));
             player.setVelocity(event.getPlayer().getEyeLocation().getDirection().multiply(1.9));
             player.playSound(player.getLocation(), Sound.FIREWORK_LARGE_BLAST2, 5F, 1F);
 

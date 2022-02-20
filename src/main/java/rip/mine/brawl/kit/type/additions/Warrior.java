@@ -2,8 +2,8 @@ package rip.mine.brawl.kit.type.additions;
 
 
 import com.google.common.collect.Maps;
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
@@ -161,7 +161,7 @@ public class Warrior extends Kit {
             Bukkit.getScheduler().runTask(Brawl.getInstance(), () -> target.setVelocity(velocity));
 
             Timer.addTimer(player.getUniqueId(), "Warrior", TimeUnit.SECONDS.toMillis(35), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Warrior", 35L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+//            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Warrior", 35L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
             XPBarTimer.runXpBar(player, 35);
 
         }

@@ -1,7 +1,7 @@
 package rip.mine.brawl.timers.cont;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.timers.PlayerTimer;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
@@ -38,7 +38,7 @@ public class EnderpearlTimer implements Listener {
                     return;
                 }
                 PlayerTimer.addCooldown("enderpearl", p, 16);
-                LunarClientAPI.getInstance().sendCooldown(p, new LCCooldown("enderpearl", 16L, TimeUnit.SECONDS, Material.ENDER_PEARL));
+//                LunarClientAPI.getInstance().sendCooldown(p, new LCCooldown("enderpearl", 16L, TimeUnit.SECONDS, Material.ENDER_PEARL));
             }
         }
     }

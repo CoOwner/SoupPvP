@@ -197,7 +197,8 @@ public class PlayerInteractListener implements Listener {
 
 			} else if(meta.getDisplayName().startsWith(ChatColor.YELLOW + "Previous Kit") && event.getItem().getType() == Material.WATCH) {
 				
-				if(this.hasCooldown(player, event)) return;
+				if(this.hasCooldown(player, event))
+					return;
 				if (profile.getLastKit() != null) {
 					Kit last = profile.getLastKit();
 					last.applyKit(player);

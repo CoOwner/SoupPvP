@@ -2,8 +2,9 @@ package rip.mine.brawl.listener;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
+import org.bukkit.block.BlockFace;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.games.Game;
 import rip.mine.brawl.games.GameHandler;
@@ -63,6 +64,11 @@ public class PVPListener implements Listener {
 				player.setVelocity(new Vector(player.getVelocity().getX(), 1.0, player.getVelocity().getZ()));
 				player.playSound(player.getLocation(), Sound.PISTON_EXTEND, 10.0f, 1.0f);	
 			}
+
+            if (event.getTo().getBlock().getRelative(BlockFace.SELF).getType() == Material.GOLD_PLATE) {
+                player.setVelocity(player.getLocation().getDirection().multiply(1.5));
+                player.setVelocity(new Vector(player.getVelocity().getX(), 2.5, player.getVelocity().getZ()));
+            }
 		}
 	}
 	
@@ -225,17 +231,17 @@ public class PVPListener implements Listener {
             //Remove timers on player after death.
             if (PlayerTimer.isOnCooldown("pvpTag", dead)) {
                 PlayerTimer.removeCooldown("pvpTag", dead);
-                LunarClientAPI.getInstance().clearCooldown(dead, new LCCooldown("pvpTag", 0L, TimeUnit.MICROSECONDS, Material.NAME_TAG));
+//                LunarClientAPI.getInstance().clearCooldown(dead, new LCCooldown("pvpTag", 0L, TimeUnit.MICROSECONDS, Material.NAME_TAG));
             }
 
             if (PlayerTimer.isOnCooldown("enderpearl", dead)) {
                 PlayerTimer.removeCooldown("enderpearl", dead);
-                LunarClientAPI.getInstance().clearCooldown(dead, new LCCooldown("enderpearl", 0L, TimeUnit.MICROSECONDS, Material.NAME_TAG));
+//                LunarClientAPI.getInstance().clearCooldown(dead, new LCCooldown("enderpearl", 0L, TimeUnit.MICROSECONDS, Material.NAME_TAG));
             }
 
             // You shouldn't have a cooldown for any of your kits once you die. - C0an.
             Timer.timerPlayersMap.remove(dead.getUniqueId());
-            LunarClientAPI.getInstance().clearCooldown(dead, new LCCooldown("enderpearl", 0L, TimeUnit.MICROSECONDS, Material.WATER));
+//            LunarClientAPI.getInstance().clearCooldown(dead, new LCCooldown("enderpearl", 0L, TimeUnit.MICROSECONDS, Material.WATER));
 
             if (killer != null && killer != dead) {
                 pd.applyAssists(killer, 5); //gives the assist.

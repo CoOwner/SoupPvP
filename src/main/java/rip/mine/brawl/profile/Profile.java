@@ -4,8 +4,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.TitleType;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.TitleType;
 import com.mongodb.BasicDBList;
 import com.mongodb.BasicDBObject;
 import com.mongodb.client.MongoCollection;
@@ -200,8 +200,8 @@ public class Profile {
 //                            "for dealing " + ChatColor.AQUA + ChatColor.BOLD + percent + "%" + ChatColor.YELLOW + " of the damage to " + ChatColor.GOLD + getPlayer().getDisplayName() + ChatColor.YELLOW + ".");
 
                     damager.sendMessage(CC.B_GREEN + "ASSIST! " + CC.GRAY + percent + "% on " + getPlayer().getDisplayName() + CC.AQUA + " +1C" + ' ' + CC.GOLD + '+' + tok + 'g');
-                    LunarClientAPI.getInstance().sendTitle(killer, TitleType.TITLE, CC_SOUP.translate("&a&lYou got an assist"), Duration.ofMillis(5000));
-                    LunarClientAPI.getInstance().sendTitle(killer, TitleType.SUBTITLE, CC_SOUP.translate(killer.getDisplayName() + "&7&o has assisted you on " + getPlayer().getDisplayName()), Duration.ofMillis(6000));
+//                    LunarClientAPI.getInstance().sendTitle(killer, TitleType.TITLE, CC_SOUP.translate("&a&lYou got an assist"), Duration.ofMillis(5000));
+//                    LunarClientAPI.getInstance().sendTitle(killer, TitleType.SUBTITLE, CC_SOUP.translate(killer.getDisplayName() + "&7&o has assisted you on " + getPlayer().getDisplayName()), Duration.ofMillis(6000));
 
                     profile.setCoins(profile.getCoins() + finalTokens);
                 }

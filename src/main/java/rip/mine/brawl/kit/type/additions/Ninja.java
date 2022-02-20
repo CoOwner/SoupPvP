@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import lombok.Getter;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
@@ -196,7 +196,7 @@ public class Ninja extends Kit {
 
             shurikenUses.replace(player.getUniqueId(), remainingUses);
             Timer.addTimer(player.getUniqueId(), "Shuriken", TimeUnit.SECONDS.toMillis(10), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Shuriken", 10L, TimeUnit.SECONDS, Material.NETHER_STAR));
+//            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Shuriken", 10L, TimeUnit.SECONDS, Material.NETHER_STAR));
             XPBarTimer.runXpBar(player, 10);
             Bukkit.getScheduler().runTask(Brawl.getInstance(), player::updateInventory);
         }

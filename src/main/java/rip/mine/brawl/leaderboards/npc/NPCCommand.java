@@ -1,11 +1,11 @@
 package rip.mine.brawl.leaderboards.npc;
 
 import rip.mine.brawl.Brawl;
-import net.citizensnpcs.api.CitizensAPI;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import rip.mine.pivot.Pivot;
 import rip.mine.spartan.command.Command;
 
 import java.util.ArrayList;
@@ -36,7 +36,7 @@ public class NPCCommand {
     public static void despawnNearNPCS(Player player) {
 
         for (Entity npc : getNearByEntities(player.getLocation(), 3)) {
-            CitizensAPI.getNPCRegistry().getNPC(npc).destroy();
+            Pivot.INSTANCE.getNpc().delete();
         }
 
         player.sendMessage(ChatColor.GREEN + "NPC's within a 3 block radius of your location have been despawned!");

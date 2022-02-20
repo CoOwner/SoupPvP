@@ -170,7 +170,6 @@ public abstract class Game implements Listener {
 
 	public void addRewards() {
 		if(Brawl.getInstance().getGameHandler().getPlayers().size() <= Brawl.getInstance().getGameHandler().getActiveGame().getMinPlayers()) {
-
 			for(UUID uuid : winners) {
 				Player player = Bukkit.getPlayer(uuid);
 				player.sendMessage(ChatColor.YELLOW + "Your stats were updated but you have not received any rewards.");

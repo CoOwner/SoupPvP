@@ -165,6 +165,7 @@ public class KitPvPScoreGetter implements ScoreGetter {
         if (killStreak >= 1) {
             lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKillstreak&7: &f" + killStreak + '/' + killStreakmax);
         }
+        lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6CPS&7: &f" + profile.getCps());
 
         if (profile.getBounty() >= 1) {
             lines.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&aBounty&7: &f" + Style.DOUBLE_FORMAT.format(profile.getBounty()));

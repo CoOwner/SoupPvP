@@ -117,9 +117,10 @@ public class KitCommands {
         ph.addSpawnItems(sender);
         sender.sendMessage(ChatColor.YELLOW + "Your kit has been cleared.");
 
-        if (sender.getMaxHealth() >= 21 && !profile.getSelectedKit().getName().equalsIgnoreCase("Tank")) {
+        if (sender.getHealth() >= 21 && !profile.getSelectedKit().getName().equalsIgnoreCase("Tank")) {
             sender.setMaxHealth(20);
         }
+
         if (sender.hasMetadata("CopyCat")) {
             sender.removeMetadata("CopyCat", Brawl.getInstance());
         }

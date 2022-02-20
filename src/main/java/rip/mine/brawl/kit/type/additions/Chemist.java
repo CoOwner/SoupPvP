@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import lombok.Getter;
 import rip.mine.brawl.Brawl;
 import org.bukkit.Bukkit;
@@ -135,7 +135,7 @@ public class Chemist extends Kit {
 
                 thrownPotion.setMetadata("chemist", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId()));
                 Timer.addTimer(player.getUniqueId(), "Smoke Bomb", TimeUnit.SECONDS.toMillis(30), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Smoke Bomb", 30L, TimeUnit.SECONDS, Material.FIREWORK_CHARGE));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Smoke Bomb", 30L, TimeUnit.SECONDS, Material.FIREWORK_CHARGE));
                 XPBarTimer.runXpBar(player, 30);
             }
         }

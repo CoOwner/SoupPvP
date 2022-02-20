@@ -1,7 +1,7 @@
 package rip.mine.brawl.games.commands;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCWaypoint;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCWaypoint;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.games.GameHandler;
 import rip.mine.brawl.games.GameState;

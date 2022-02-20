@@ -4,9 +4,9 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.profile.Profile;
 import rip.mine.brawl.profile.stats.StatsMenu;
 import rip.mine.brawl.region.RegionUtil;
-import net.citizensnpcs.api.event.NPCRightClickEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import rip.mine.pivot.nms.npc.NPC;
 
 /**
  * Created by Chris
@@ -21,20 +21,20 @@ public class NPCListeners implements Listener {
         this.plugin = plugin;
     }
 
-    @EventHandler
-    public void onNPCInteractEvent(NPCRightClickEvent event) {
-        if (RegionUtil.inSpawn(event.getClicker())) {
-            String name = event.getNPC().getName().toLowerCase();
-
-            if (name.toLowerCase().contains(" kills")) {
-                new StatsMenu(Profile.getByUuid(plugin.getNpcHandler().getFirstKills())).openMenu(event.getClicker());
-            } else if (name.contains(" deaths")) {
-                new StatsMenu(Profile.getByUuid(plugin.getNpcHandler().getFirstStreak())).openMenu(event.getClicker());
-            } else if (name.contains(" elo")) {
-                new StatsMenu(Profile.getByUuid(plugin.getNpcHandler().getFirstElo())).openMenu(event.getClicker());
-            }
-        }
-    }
+//    @EventHandler
+//    public void onNPCInteractEvent(NPC event) {
+//        if (RegionUtil.inSpawn(event.getClicker())) {
+//            String name = event.getNPC().getName().toLowerCase();
+//
+//            if (name.toLowerCase().contains(" kills")) {
+//                new StatsMenu(Profile.getByUuid(plugin.getNpcHandler().getFirstKills())).openMenu(event.getClicker());
+//            } else if (name.contains(" deaths")) {
+//                new StatsMenu(Profile.getByUuid(plugin.getNpcHandler().getFirstStreak())).openMenu(event.getClicker());
+//            } else if (name.contains(" elo")) {
+//                new StatsMenu(Profile.getByUuid(plugin.getNpcHandler().getFirstElo())).openMenu(event.getClicker());
+//            }
+//        }
+//    }
 
     /*
     @EventHandler

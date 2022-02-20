@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.archive;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
@@ -116,7 +116,7 @@ import java.util.concurrent.TimeUnit;
                         player.getWorld().playSound(player.getLocation(), Sound.BLAZE_HIT, 1.0f, 1.0f);
                         this.playHadesEffect(player);
                         Timer.addTimer(player.getUniqueId(), "Hades", TimeUnit.SECONDS.toMillis(40), true);
-                        LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Hades", 40L, TimeUnit.SECONDS, Material.BLAZE_POWDER));
+//                        LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Hades", 40L, TimeUnit.SECONDS, Material.BLAZE_POWDER));
                         XPBarTimer.runXpBar(player, 40);
                     } else {
                         player.sendMessage(ChatColor.RED + "You cannot use hades here!");

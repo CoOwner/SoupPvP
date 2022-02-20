@@ -2,8 +2,8 @@ package rip.mine.brawl.kit.type.additions;
 
 
 import com.google.common.collect.Maps;
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -114,7 +114,7 @@ public class Grappler extends Kit {
 
             player.playSound(player.getLocation(), Sound.FIREWORK_BLAST2, 1F, 1F);
             Timer.addTimer(player.getUniqueId(), "Grappler", TimeUnit.SECONDS.toMillis(10), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Grappler", 10L, TimeUnit.SECONDS, Material.FISHING_ROD));
+//            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Grappler", 10L, TimeUnit.SECONDS, Material.FISHING_ROD));
             XPBarTimer.runXpBar(player, 10);
 
             grap.put(player.getUniqueId(), System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(5L));

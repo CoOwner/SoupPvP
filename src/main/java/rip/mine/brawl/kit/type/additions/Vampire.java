@@ -2,8 +2,8 @@ package rip.mine.brawl.kit.type.additions;
 
 
 import com.google.common.collect.Lists;
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.Brawl;
 import net.minecraft.server.v1_8_R3.MinecraftServer;
 import org.bukkit.ChatColor;
@@ -175,7 +175,7 @@ public class Vampire extends Kit {
 
             player.getLocation().getWorld().playSound(player.getLocation(), Sound.BAT_TAKEOFF, 1F, 1F);
             Timer.addTimer(player.getUniqueId(), "Bat Blast", TimeUnit.SECONDS.toMillis(45), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Bat Blast", 45L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+//            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Bat Blast", 45L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
             XPBarTimer.runXpBar(player, 45);
         }
     }

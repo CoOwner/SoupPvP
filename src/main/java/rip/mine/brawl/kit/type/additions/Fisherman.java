@@ -1,7 +1,7 @@
 package rip.mine.brawl.kit.type.additions;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
+//import com.lunarclient.bukkitapi.LunarClientAPI;
+//import com.lunarclient.bukkitapi.object.LCCooldown;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -82,7 +82,7 @@ public class Fisherman extends Kit {
                 }
                 event.getCaught().teleport(player);
                 Timer.addTimer(player.getUniqueId(), "Chain Hook", TimeUnit.SECONDS.toMillis(20), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Chain Hook", 20L, TimeUnit.SECONDS, Material.FISHING_ROD));
+//                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Chain Hook", 20L, TimeUnit.SECONDS, Material.FISHING_ROD));
                 XPBarTimer.runXpBar(player, 20);
             }
         }
