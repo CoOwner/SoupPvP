@@ -1,5 +1,6 @@
 package rip.mine.brawl;
 
+import org.bukkit.plugin.PluginManager;
 import rip.mine.brawl.arena.ArenaHandler;
 import rip.mine.brawl.command.params.*;
 import rip.mine.brawl.command.params.UsernameParameterType.Username;
@@ -19,11 +20,12 @@ import rip.mine.brawl.leaderboards.LeaderboardManager;
 import rip.mine.brawl.leaderboards.Leaderboards;
 import rip.mine.brawl.leaderboards.StatSlot;
 import rip.mine.brawl.leaderboards.npc.NPCHandler;
-import rip.mine.brawl.map.MapRenderertest;
+import rip.mine.brawl.listener.*;
 import rip.mine.brawl.match.MatchHandler;
 import rip.mine.brawl.nametags.KitPvPNametagProvider;
 import rip.mine.brawl.profile.Profile;
 import rip.mine.brawl.profile.ProfileHandler;
+import rip.mine.brawl.profile.achievement.ProfileAchievementListeners;
 import rip.mine.brawl.region.RegionHandler;
 import rip.mine.brawl.region.Tag;
 import rip.mine.brawl.scoreboard.KitPvPScoreboardConfiguration;
@@ -95,6 +97,17 @@ public class Brawl extends JavaPlugin {
         spectatorHandler = new SpectatorHandler(this);
         this.arenaHandler = new ArenaHandler(this);
 
+        registerManagersAndBasics();
+
+//        ClassUtils.getClassesInPackage(this, "rip.mine.brawl.listener").stream().filter(Listener.class::isAssignableFrom).forEach(clazz -> {
+//            try {
+//                Bukkit.getPluginManager().registerEvents((Listener) clazz.newInstance(), this);
+//            } catch (InstantiationException | IllegalAccessException e) {
+//                e.printStackTrace();
+//            }
+//        });
+
+
         gameHandler = new GameHandler();
         kitHandler = new KitHandler();
         this.killStreakManager = new KillStreakManager(this);
@@ -125,14 +138,6 @@ public class Brawl extends JavaPlugin {
         
 
         FrozenCommandHandler.registerAll(this);
-
-        ClassUtils.getClassesInPackage(this, "rip.mine.brawl.listener").stream().filter(Listener.class::isAssignableFrom).forEach(clazz -> {
-            try {
-                Bukkit.getPluginManager().registerEvents((Listener) clazz.newInstance(), this);
-            } catch (InstantiationException | IllegalAccessException e) {
-                e.printStackTrace();
-            }
-        });
 
 
         FrozenCommandHandler.registerParameterType(Kit.class, new KitParameterType());
@@ -214,6 +219,37 @@ public class Brawl extends JavaPlugin {
         Arrays.asList(ChatColor.DARK_PURPLE + "Saved all players to Mongo.", ChatColor.DARK_AQUA + "Players: " + ChatColor.WHITE + Profile.getProfiles().size(), ChatColor.DARK_AQUA + "Elapsed: " + ChatColor.WHITE + time2 + "ms", ChatColor.DARK_AQUA + "Errors: " + ChatColor.WHITE + 0)
                 .forEach(Brawl.getInstance()::sendOPMessage);
         System.out.println("Saved " + saved + " profiles to Mongo in " + time2 + "ms.");
+    }
+
+    private void registerManagersAndBasics() {
+        registerListeners();
+    }
+
+    private void registerListeners() {
+        PluginManager pm = this.getServer().getPluginManager();
+        pm.registerEvents(new BountyListener(), this);
+        pm.registerEvents(new ConnectionListener(), this);
+        pm.registerEvents(new ElevatorSignListener(), this);
+        pm.registerEvents(new GameListener(), this);
+//        pm.registerEvents(new ItemListener(), this);
+        pm.registerEvents(new KitListener(), this);
+        pm.registerEvents(new KothListener(), this);
+        pm.registerEvents(new MatchRestrictionListener(), this);
+        pm.registerEvents(new MoveListener(), this);
+        pm.registerEvents(new NPCListeners(this), this);
+        pm.registerEvents(new PlayerInteractListener(), this);
+        pm.registerEvents(new ProfileAchievementListeners(), this);
+        pm.registerEvents(new ProfileListeners(), this);
+        pm.registerEvents(new ProtectListener(), this);
+        pm.registerEvents(new PVPListener(), this);
+        pm.registerEvents(new RepairSignListener(), this);
+        pm.registerEvents(new ResetInventoryListener(), this);
+        pm.registerEvents(new SoupListener(), this);
+        pm.registerEvents(new SpawnListener(), this);
+        pm.registerEvents(new SpectatorListener(), this);
+        pm.registerEvents(new StrengthNerfListener(), this);
+        pm.registerEvents(new ToolInteractListener(), this);
+        pm.registerEvents(new VoidGlitchFixListener(), this);
     }
 
 
