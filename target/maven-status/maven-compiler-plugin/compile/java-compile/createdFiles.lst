@@ -107,7 +107,6 @@ rip\mine\brawl\util\particles\AdvancedParticleEffect.class
 rip\mine\brawl\util\particles\AdvancedParticleEffect$ParticleDataException.class
 rip\mine\brawl\command\params\UsernameParameterType$Username.class
 rip\mine\brawl\leaderboards\Leaderboards$1.class
-rip\mine\brawl\listener\MapListener.class
 rip\mine\brawl\match\data\PostMatchData.class
 rip\mine\brawl\listener\ItemListener.class
 rip\mine\brawl\teams\commands\TeamCreateCommand.class

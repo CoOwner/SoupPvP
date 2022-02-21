@@ -348,12 +348,12 @@ public class ProfileHandler {
 
 
         if (pd.getStats().get(StatSlot.CURRENT_STREAK) >= 10) {
-		
-			for(Player player2 : Bukkit.getOnlinePlayers()) {
+
+//			for(Player player2 : Bukkit.getOnlinePlayers()) {
 				
-				player2.sendMessage(ChatColor.WHITE + player.getDisplayName() + ChatColor.YELLOW + " has ended " + ChatColor.GOLD + dead.getName() + ChatColor.YELLOW + " killstreak of " + ChatColor.GOLD + (int)pd.getStats().get(StatSlot.CURRENT_STREAK) + ChatColor.YELLOW + ".");
+//				player2.sendMessage(ChatColor.WHITE + player.getDisplayName() + ChatColor.YELLOW + " has ended " + ChatColor.GOLD + dead.getName() + ChatColor.YELLOW + " killstreak of " + ChatColor.GOLD + (int)pd.getStats().get(StatSlot.CURRENT_STREAK) + ChatColor.YELLOW + ".");
 				
-			}
+//			}
 			 ksEnded = true;
 		}
 
