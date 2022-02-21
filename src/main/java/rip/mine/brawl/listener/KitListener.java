@@ -79,13 +79,6 @@ public class KitListener implements Listener {
         e.setCancelled(true);
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.NORMAL)
-    public void onItemDamage(PlayerItemDamageEvent e) {
-        if (30 < ThreadLocalRandom.current().nextInt(100)) {
-            e.setCancelled(true);
-        }
-    }
-
     @EventHandler
     public void onWeather(WeatherChangeEvent e) {
         e.setCancelled(true);
