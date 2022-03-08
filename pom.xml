@@ -44,21 +44,19 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/libs/patched.jar</systemPath>
         </dependency>
-        <!--
         <dependency>
-            <groupId>net.mineaus.modsuite</groupId>
+            <groupId>net.orbitgames.mod</groupId>
             <artifactId>ModSuite</artifactId>
             <version>1.0-SNAPSHOT</version>
             <scope>system</scope>
-            <systemPath>${project.basedir}/libs/ModSuite-1.0-SNAPSHOT.jar</systemPath>
+            <systemPath>${project.basedir}/libs/StaffUtils-BUILD-f753de4.jar</systemPath>
         </dependency>
-        !-->
-        <dependency>
-            <groupId>rip.mine</groupId>
-            <artifactId>pivot</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>provided</scope>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>rip.mine</groupId>-->
+<!--            <artifactId>pivot</artifactId>-->
+<!--            <version>1.0-SNAPSHOT</version>-->
+<!--            <scope>provided</scope>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>rip.mine</groupId>
             <artifactId>protocollib</artifactId>
@@ -80,18 +78,26 @@
 <!--            <version>1.0-SNAPSHOT</version>-->
 <!--            <scope>provided</scope>-->
 <!--        </dependency>-->
-        <dependency>
-            <groupId>rip.mine</groupId>
-            <artifactId>spartan</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>provided</scope>
-        </dependency>
         <!-- Last version w/ 1.7_v4 nms support, don't want to use any possibly new api methods -->
+<!--        <dependency>-->
+<!--            <groupId>com.gmail.filoghost.holographicdisplays</groupId>-->
+<!--            <artifactId>holographicdisplays-api</artifactId>-->
+<!--            <version>2.2.7-20180327.195640-7</version>-->
+<!--            <scope>provided</scope>-->
+<!--        </dependency>-->
         <dependency>
-            <groupId>com.gmail.filoghost.holographicdisplays</groupId>
-            <artifactId>holographicdisplays-api</artifactId>
-            <version>2.2.7-20180327.195640-7</version>
-            <scope>provided</scope>
+            <groupId>net.orbitgames.pivot</groupId>
+            <artifactId>Pivot</artifactId>
+            <version>1.0.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/PivotSpigot-BUILD-055da75.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>net.orbitgames.spartan</groupId>
+            <artifactId>Spartan</artifactId>
+            <version>1.0.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/Spartan-BUILD-a83fc9e.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>mkremins</groupId>
@@ -137,7 +143,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.5.1</version>
+                <version>3.8.1</version>
                 <executions>
                     <execution>
                         <id>default-compile</id>
