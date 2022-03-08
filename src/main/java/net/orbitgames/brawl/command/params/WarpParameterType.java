@@ -1,0 +1,40 @@
+package net.orbitgames.brawl.command.params;
+
+import net.orbitgames.brawl.Brawl;
+import net.orbitgames.brawl.warps.Warp;
+import net.orbitgames.spartan.command.ParameterType;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.bukkit.ChatColor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.util.StringUtil;
+
+public class WarpParameterType implements ParameterType<Warp> {
+
+    @Override
+    public Warp transform(CommandSender commandSender, String s) {
+    	Warp warp = Brawl.getInstance().getWarpHandler().getWarp(s.replace(" ", "").toLowerCase());
+    	if(warp != null) {
+    		return warp;
+    	}
+
+        commandSender.sendMessage(ChatColor.RED + "Error: No warp '" + s + "' could be found.");
+        return null;
+    }
+
+    @Override
+    public List<String> tabComplete(Player player, Set<String> set, String s) {
+        List<String> tab = new ArrayList<>();
+
+        Brawl.getInstance().getWarpHandler().getWarps().keySet()
+                .stream().filter(warp -> StringUtil.startsWithIgnoreCase(warp, s))
+                .map(warp -> warp.replace(" ", ""))
+                .collect(Collectors.toCollection(() -> tab));
+        return tab;
+    }
+}
